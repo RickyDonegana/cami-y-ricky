@@ -1005,7 +1005,8 @@
       fotosPreboda: [],
 
       // Álbum compartido (Google Fotos) para el día de la boda
-      albumUrl: "",
+      albumUrl: "https://photos.app.goo.gl/N6zcZHoMbyu3icjX6",
+      albumAbre: "2027-04-17", // el botón del álbum se activa este día
 
       // Contactos para consultas (WhatsApp, número en formato internacional sin + ni espacios)
       contactos: [
@@ -1594,7 +1595,10 @@
       $("#preboda-gallery").innerHTML = fotos.map((src, i) => `<img src="${src}" alt="Cami y Ricky, preboda ${i + 1}" loading="lazy" />`).join("");
     }
 
-    function initFotos() { setLink($("#btn-album"), CONFIG.albumUrl); }
+    function initFotos() {
+      const abierto = modoPrevia || new Date() >= new Date(CONFIG.albumAbre + "T00:00:00-03:00");
+      setLink($("#btn-album"), abierto ? CONFIG.albumUrl : "");
+    }
 
     function initContactos() {
       $("#contactos").innerHTML = CONFIG.contactos.map(c => {
