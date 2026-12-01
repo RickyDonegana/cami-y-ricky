@@ -397,7 +397,9 @@
     }
 
     /* ---------- Mejoras de experiencia ---------- */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+    .ornament.reveal { transform: scaleX(.4); }
+    .ornament.reveal.in { transform: none; }
     .reveal.in { opacity: 1; transform: none; }
     .nav-desktop a.active { border-color: var(--ink); color: var(--ink); }
     .nav-desktop a.locked, .mobile-menu a.locked { color: var(--soft); }
@@ -609,7 +611,7 @@
         <div class="lema">
           <p class="lema-label">Nuestro lema</p>
           <p class="lema-texto">«A dondequiera que tú fueres, iré yo, y dondequiera que vivieres, viviré. Tu pueblo será mi pueblo, y tu Dios mi Dios.»</p>
-          <cite>Rut 1:16 · RVR1960</cite>
+          <cite>Rut 1:16</cite>
         </div>
 
         <div class="hero-actions">
@@ -665,7 +667,7 @@
           <h2 class="sec-title">Nuestra preboda</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
           <p class="phrase">Antes del «sí», un camino recorrido de la mano. Les compartimos un pedacito de nuestra historia, que también tiene mucho de ustedes.</p>
-          <p class="verse">«El cordón de tres hilos no se rompe fácilmente.»<cite>Eclesiastés 4:12 · RV2020</cite></p>
+          <p class="verse">«El cordón de tres hilos no se rompe fácilmente.»<cite>Eclesiastés 4:12</cite></p>
         </div>
         <div class="module-content">
           <div id="preboda-gallery" class="gallery"></div>
@@ -947,8 +949,6 @@
             <details><summary>¿Hay bebidas con alcohol?</summary><p>Sí, va a haber cerveza y vino.</p></details>
             <details><summary>¿Se pueden sacar fotos en la ceremonia?</summary><p>¡Sí! Solo les pedimos que en los momentos más íntimos guarden el celular y los vivan con nosotros.</p></details>
             <details><summary>¿El lugar es accesible?</summary><p>Sí, la quinta tiene acceso para personas mayores y con movilidad reducida.</p></details>
-            <details><summary>¿Pueden ir los chicos?</summary><p>Solo los chicos de la familia. Gracias por entenderlo.</p></details>
-            <details><summary>¿Puedo ir con alguien que no está en la invitación?</summary><p>Te pedimos que no: los lugares están pensados según la lista de invitados.</p></details>
             <details><summary>Confirmé, pero al final no puedo ir. ¿Qué hago?</summary><p>Avisanos a nosotros lo antes posible.</p></details>
             <details><summary>¿Hay dress code?</summary><p>Sí, formal. Todos los detalles están en <a href="#ubicacion">Vestimenta</a>.</p></details>
             <details><summary>¿Puedo hacer el regalo en efectivo el día del casamiento?</summary><p>Sí, claro, no hay ningún problema.</p></details>
@@ -1090,6 +1090,7 @@
         ["Baño", "Toallas y toallones", 50000],
         ["Baño", "Set de accesorios de baño", 35000],
         ["Baño", "Cortina y alfombra de baño", 30000],
+        ["Living", "Smart TV 50 pulgadas", 700000],
         ["Living", "Almohadones", 40000],
         ["Living", "Alfombra", 120000],
         ["Living", "Espejo", 80000],
@@ -1099,7 +1100,6 @@
         ["Limpieza", "Tender de ropa", 45000],
         ["Limpieza", "Kit de limpieza", 35000],
         ["Muebles", "Sommier y colchón 2 plazas", 700000],
-        ["Muebles", "Smart TV 50 pulgadas", 700000],
         ["Muebles", "Sillón de 3 cuerpos", 600000],
         ["Muebles", "Mesa de comedor y 4 sillas", 450000],
         ["Muebles", "Cómoda", 250000],
@@ -1235,7 +1235,18 @@
       revealObs.observe(el);
     }
     function initReveal() {
-      $$(".sec-head, .module-content > *, .std-text, .std-video, footer > *").forEach(observarReveal);
+      // Cada sección entra en cascada: número, título, adorno, frase y versículo, uno detrás del otro.
+      $$(".sec-head").forEach(h => [...h.children].forEach((el, i) => { el.style.setProperty("--d", (i * 0.12) + "s"); observarReveal(el); }));
+      $$(".module-content > *, .std-text, .std-video, footer > *").forEach(observarReveal);
+      escalonar(".rule, .faq details, .data-row");
+    }
+    /* Elementos de una misma lista aparecen escalonados */
+    function escalonar(sel) {
+      $$(sel).forEach(el => {
+        const hermanos = [...el.parentElement.children].filter(x => x.matches(sel));
+        el.style.setProperty("--d", (Math.min(hermanos.indexOf(el), 8) * 0.07) + "s");
+        observarReveal(el);
+      });
     }
 
     /* Sección activa en el menú */
@@ -1672,6 +1683,9 @@
       if (rm.pct) return Math.round(falta * rm.pct / 100 / 1000) * 1000 || Math.round(falta * rm.pct / 100);
       return Math.min(falta, Math.round(Number(rm.otro) || 0));
     }
+    /* Separador de miles mientras se escribe: 100000 → 100.000 */
+    const soloDigitos = t => String(t || "").replace(/\D/g, "").replace(/^0+/, "").slice(0, 10);
+    const miles = t => { const d = soloDigitos(t); return d ? Number(d).toLocaleString("es-AR") : ""; };
     const montoTexto = () => { const v = montoRegalo(); return v > 0 ? (rm.moneda === "USD" ? "US$ " + v.toLocaleString("es-AR") : pesos(v)) : "—"; };
 
     /* Abre la app de Mercado Pago si está instalada; si no, la web. No precarga datos: el alias ya queda copiado. */
@@ -1701,7 +1715,7 @@
       if (rm.paso === 1) {
         const montoLibre = `
           <div class="field"><label for="rm-otro">${usd ? "Monto en dólares" : "Monto en pesos"}</label>
-            <input type="number" id="rm-otro" inputmode="decimal" min="1" step="any" value="${esc(rm.otro)}" placeholder="${usd ? "Ej: 50" : "Ej: 20000"}" /></div>`;
+            <input type="text" id="rm-otro" inputmode="numeric" autocomplete="off" value="${esc(miles(rm.otro))}" placeholder="${usd ? "Ej: 50" : "Ej: 20.000"}" /></div>`;
         cuerpo = p && !usd ? `
           <p class="rm-step">¿Cómo querés regalarlo?</p>
           <div class="field"><div class="choice-row">
@@ -1715,7 +1729,7 @@
               <button type="button" data-pct="0" aria-pressed="${!rm.pct}">Otro monto</button>
             </div>
             ${!rm.pct ? `<div class="field" style="margin-top:12px"><label for="rm-otro">¿Cuánto querés aportar?</label>
-              <input type="number" id="rm-otro" inputmode="numeric" min="1" max="${falta}" step="1" value="${esc(rm.otro)}" placeholder="Ej: 10000" /></div>` : ""}` : ""}
+              <input type="text" id="rm-otro" inputmode="numeric" autocomplete="off" value="${esc(miles(rm.otro))}" placeholder="Ej: 10.000" /></div>` : ""}` : ""}
           <p class="rm-monto" id="rm-monto" style="margin-top:20px">${montoTexto()}</p>` : `
           <p class="rm-step">¿Cuánto querés regalar?</p>${montoLibre}`;
         cuerpo += `
@@ -1835,7 +1849,9 @@
       });
       modal.addEventListener("input", e => {
         if (e.target.id === "rm-otro") {
-          rm.otro = e.target.value;
+          rm.otro = soloDigitos(e.target.value);
+          const conPuntos = miles(rm.otro);
+          if (e.target.value !== conPuntos) { e.target.value = conPuntos; e.target.setSelectionRange(conPuntos.length, conPuntos.length); }
           const m = $("#rm-monto"); if (m) m.textContent = montoTexto();
         }
       });
