@@ -278,6 +278,16 @@
     .gallery img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border: 1px solid var(--line); }
 
     /* ---------- Mesas ---------- */
+    .mesa-buscar { margin-top: 24px; text-align: center; }
+    .mesa-buscar label { display: block; font-size: 11px; letter-spacing: .18em; margin-bottom: 10px; }
+    .mesa-row { display: flex; gap: 8px; max-width: 460px; margin: 0 auto; }
+    .mesa-row input { flex: 1; min-width: 0; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); background: var(--paper); font: inherit; font-size: 17px; }
+    .mesa-row input:focus { outline: 2px solid var(--ink); outline-offset: 1px; background: #fff; }
+    .mesa-res { margin: 18px auto 0; max-width: 460px; text-align: center; padding: 18px; border: 1px solid var(--ink); background: #fff; }
+    .mesa-res h4 { font-family: var(--display); font-weight: 500; font-size: 28px; margin: 0 0 6px; }
+    .mesa-res p { margin: 0; color: var(--muted); }
+    .mesa-res ul { list-style: none; padding: 0; margin: 12px 0 0; font-size: 17px; line-height: 1.6; }
+    .table-dot.mia, .head-table.mia { background: var(--ink); color: #fff; box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--ink); }
     .floor { border: 1px solid var(--line); padding: 18px 12px; background: var(--paper); }
     .floor-label { text-align: center; font-family: var(--caps); font-size: 10px; letter-spacing: .2em; color: var(--muted); }
     .floor-grid { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 10px; margin: 16px 0; align-items: stretch; }
@@ -666,7 +676,7 @@
           <div class="sec-num">I</div>
           <h2 class="sec-title">Nuestra preboda</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
-          <p class="phrase">Antes del «sí», un camino recorrido de la mano. Les compartimos un pedacito de nuestra historia, que también tiene mucho de ustedes.</p>
+          <p class="phrase">Antes del «sí», un camino recorrido de la mano. Les compartimos un pedacito de nuestra historia.</p>
           <p class="verse">«El cordón de tres hilos no se rompe fácilmente.»<cite>Eclesiastés 4:12</cite></p>
         </div>
         <div class="module-content">
@@ -685,7 +695,7 @@
           <div class="sec-num">II</div>
           <h2 class="sec-title">Nuestro día</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
-          <p class="phrase">Cada momento de este día lo pensamos imaginándolos ahí. Acá está todo, para que no te pierdas nada de lo que preparamos con tanto amor.</p>
+          <p class="phrase">Pensamos cada momento de este día imaginándolos ahí. Acá está todo, para que no te pierdas nada.</p>
           <p class="verse">«Este es el día que hizo Jehová; nos gozaremos y alegraremos en él.»<cite>Salmo 118:24</cite></p>
         </div>
         <div class="module-content">
@@ -696,7 +706,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22a2 2 0 002-2h-4a2 2 0 002 2zM18 16V11a6 6 0 00-5-5.9V4a1 1 0 00-2 0v1.1A6 6 0 006 11v5l-2 2h16z"/></svg>
                 Guardar el cronograma con alarmas
               </a>
-              <p class="hint" style="max-width:440px;margin:12px auto 0">Cada momento del día te avisa a la hora justa, y además te recordamos una semana, un día y una hora antes. En iPhone tocá «Agregar todo».</p>
+              <p class="hint" style="max-width:440px;margin:12px auto 0">Te avisa en cada momento del día y te lo recuerda antes. En iPhone, tocá «Agregar todo».</p>
             </div>
           </div>
         </div>
@@ -820,7 +830,7 @@
           <div class="sec-num">V</div>
           <h2 class="sec-title">Regalos</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
-          <p class="phrase">El regalo más lindo es que estés. Si además querés acompañarnos, todo lo que recibamos va a un mismo fondo para celebrar esta fiesta y empezar juntos nuestra nueva casa.</p>
+          <p class="phrase">El regalo más lindo es que estés. Si además querés acompañarnos, todo suma para esta fiesta y para nuestra nueva casa.</p>
           <p class="verse">«Con sabiduría se edificará la casa, y con prudencia se afirmará.»<cite>Proverbios 24:3</cite></p>
         </div>
 
@@ -844,7 +854,7 @@
           <div class="card framed" id="catalogo">
             <div class="center">
               <p class="caps muted" style="margin:0">Ayudanos a armar nuestra casa</p>
-              <p class="hint" style="max-width:520px;margin:10px auto 0">Arrancamos de cero en nuestro primer hogar. Elegí algo para regalarnos completo o aportá una parte. Todo suma al mismo fondo y lo usamos para lo que más necesitemos en esta nueva etapa.</p>
+              <p class="hint" style="max-width:520px;margin:10px auto 0">Arrancamos de cero en nuestro primer hogar. Regalanos algo completo o aportá una parte: todo va al mismo fondo.</p>
             </div>
             <div class="cat-filtros" id="cat-filtros" aria-label="Categorías"></div>
             <div class="cat-grid" id="cat-grid"></div>
@@ -877,10 +887,15 @@
               </div>
               <div class="head-table">Mesa de los novios</div>
             </div>
-            <div class="center" style="margin-top:24px">
-              <a id="btn-mesas" class="btn btn-dark" target="_blank" rel="noopener" aria-disabled="true" data-pronto="Las mesas se publican el 3 de abril. ¡Te avisamos por WhatsApp!">Consultar mi mesa</a>
-              <p class="hint" id="mesas-hint">La lista de mesas se publica el 3 de abril.</p>
-            </div>
+            <form id="form-mesa" class="mesa-buscar" novalidate>
+              <label for="mesa-q" class="caps muted">Buscá tu mesa</label>
+              <div class="mesa-row">
+                <input type="text" id="mesa-q" autocomplete="name" placeholder="Tu nombre y apellido" />
+                <button type="submit" class="btn btn-dark">Buscar</button>
+              </div>
+              <p class="hint center" id="mesas-hint" style="margin:10px 0 0">Las mesas se publican el 3 de abril.</p>
+            </form>
+            <div id="mesa-res" class="mesa-res hidden" role="status" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -895,7 +910,7 @@
           <div class="sec-num">VII</div>
           <h2 class="sec-title">La música</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
-          <p class="phrase">Este es tiempo de bailar. Vayan calentando con lo que va a sonar en la pista, que los queremos a todos en el centro.</p>
+          <p class="phrase">Este es tiempo de bailar. Vayan calentando con lo que va a sonar: los queremos a todos en la pista.</p>
           <p class="verse">«Tiempo de reír… y tiempo de bailar.»<cite>Eclesiastés 3:4</cite></p>
         </div>
         <div class="module-content">
@@ -913,7 +928,7 @@
           <div class="sec-num">VIII</div>
           <h2 class="sec-title">Fotos del día</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
-          <p class="phrase">Queremos ver este día también a través de sus ojos. Cada foto que compartan es un recuerdo que vamos a guardar para siempre.</p>
+          <p class="phrase">Queremos ver este día también a través de sus ojos. Cada foto que compartan la vamos a guardar para siempre.</p>
           <p class="verse">«Grandes cosas ha hecho Jehová con nosotros; estaremos alegres.»<cite>Salmo 126:3</cite></p>
         </div>
         <div class="module-content">
@@ -1054,7 +1069,7 @@
         { tanda: "Tercera tanda · 19 hs · de 2010 a hoy", titulo: "La última y nos vamos", url: "https://open.spotify.com/playlist/3gsf8xMhIk4VJKkKbff8Lr" }
       ],
 
-      mesas: { cantidad: 14, url: "" },
+      mesas: { cantidad: 14, publicar: "2027-04-03" },   // desde esta fecha se puede buscar la mesa
 
       // Fotos de la preboda: lista de rutas o links a las imágenes
       // Catálogo para la casa. La lista real se edita en la planilla (pestaña "Catálogo");
@@ -1087,7 +1102,6 @@
         ["Vajilla", "Cubiertos 24 piezas", 70000],
         ["Vajilla", "Copas x6", 35000],
         ["Vajilla", "Vasos x12", 30000],
-        ["Vajilla", "Tazas x6", 30000],
         ["Vajilla", "Platos de postre x6", 30000],
         ["Vajilla", "Fuentes para servir", 45000],
         ["Vajilla", "Jarra", 25000],
@@ -1131,7 +1145,6 @@
         ["Muebles", "Biblioteca", 150000],
         ["Muebles", "Sommier 2 plazas", 400000],
         ["Muebles", "Colchón 2 plazas", 400000],
-        ["Muebles", "Cama 2 plazas", 350000],
         ["Exterior", "Parrilla", 250000],
         ["Exterior", "Mesa y sillas de jardín", 300000],
         ["Exterior", "Herramientas básicas", 80000]
@@ -1939,13 +1952,47 @@
       // Numeración desde la mesa de los novios hacia la entrada:
       // la 1 a la derecha, la 2 a la izquierda, la 3 a la derecha, y así.
       const n = CONFIG.mesas.cantidad, filas = Math.ceil(n / 2);
-      const dot = i => i <= n ? `<div class="table-dot">${String(i).padStart(2, "0")}</div>` : `<div class="table-dot" style="visibility:hidden"></div>`;
+      const dot = i => i <= n ? `<div class="table-dot" id="mesa-dot-${i}">${String(i).padStart(2, "0")}</div>` : `<div class="table-dot" style="visibility:hidden"></div>`;
       const izq = [], der = [];
       for (let f = filas - 1; f >= 0; f--) { der.push(dot(2 * f + 1)); izq.push(dot(2 * f + 2)); }
       $("#tables-left").innerHTML = izq.join("");
       $("#tables-right").innerHTML = der.join("");
-      setLink($("#btn-mesas"), CONFIG.mesas.url);
-      if (CONFIG.mesas.url) $("#mesas-hint").classList.add("hidden");
+      $(".head-table").id = "mesa-dot-novios";
+
+      // Buscador: cada invitado ve solo su propia mesa (nunca la lista completa).
+      const abiertas = () => modoPrevia || new Date() >= new Date(CONFIG.mesas.publicar + "T00:00:00-03:00");
+      if (abiertas()) $("#mesas-hint").textContent = "Escribilo como figura en tu invitación.";
+      const res = $("#mesa-res");
+      const mostrar = html => { res.innerHTML = html; res.classList.remove("hidden"); };
+      $("#form-mesa").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!abiertas()) { toast("Las mesas se publican el 3 de abril. ¡Te avisamos por WhatsApp!", 4000); return; }
+        const q = $("#mesa-q").value.trim();
+        if (q.split(/\s+/).length < 2) { mostrar(`<p>Escribí tu nombre y tu apellido.</p>`); return; }
+        if (!CONFIG.appsScriptUrl) return;
+        const btn = $("button[type=submit]", e.target);
+        btn.disabled = true; btn.textContent = "Buscando…";
+        $$(".table-dot.mia, .head-table.mia").forEach(x => x.classList.remove("mia"));
+        try {
+          const r = await fetch(CONFIG.appsScriptUrl + "?accion=mesa&q=" + encodeURIComponent(q));
+          const d = await r.json();
+          if (d.estado === "ok") {
+            const novios = String(d.mesa).toLowerCase() === "novios";
+            const titulo = novios ? "Mesa de los novios" : `Mesa ${d.mesa}`;
+            mostrar(`<p class="caps" style="font-size:11px;letter-spacing:.18em">${esc(d.nombre)}, tu lugar es en la</p><h4>${titulo}</h4>
+              ${d.companeros && d.companeros.length ? `<p>La compartís con:</p><ul>${d.companeros.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}`);
+            const el = $("#mesa-dot-" + (novios ? "novios" : d.mesa));
+            if (el) el.classList.add("mia");
+            res.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } else if (d.estado === "sin_mesa") mostrar(`<p>Todavía no tenemos tu mesa asignada. ¡Volvé a fijarte en unos días!</p>`);
+          else if (d.estado === "varios") mostrar(`<p>Encontramos más de una persona con ese nombre. Probá con tu nombre y apellido completos.</p>`);
+          else mostrar(`<p>No te encontramos. Probá escribiéndolo como figura en tu invitación, o escribinos desde <a href="#consultas">Consultas</a>.</p>`);
+        } catch (err) {
+          mostrar(`<p>No pudimos buscar tu mesa. Probá de nuevo en un rato.</p>`);
+        } finally {
+          btn.disabled = false; btn.textContent = "Buscar";
+        }
+      });
     }
 
     function initMusica() {
