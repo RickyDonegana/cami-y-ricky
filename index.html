@@ -287,6 +287,8 @@
     .mesa-res h4 { font-family: var(--display); font-weight: 500; font-size: 28px; margin: 0 0 6px; }
     .mesa-res p { margin: 0; color: var(--muted); }
     .mesa-res ul { list-style: none; padding: 0; margin: 12px 0 0; font-size: 17px; line-height: 1.6; }
+    .mesa-opciones { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+    .firma { font-family: var(--script); font-size: 34px; line-height: 1.2; margin: 14px 0 18px; }
     .table-dot.mia, .head-table.mia { background: var(--ink); color: #fff; box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--ink); }
     .floor { border: 1px solid var(--line); padding: 18px 12px; background: var(--paper); }
     .floor-label { text-align: center; font-family: var(--caps); font-size: 10px; letter-spacing: .2em; color: var(--muted); }
@@ -890,7 +892,7 @@
             <form id="form-mesa" class="mesa-buscar" novalidate>
               <label for="mesa-q" class="caps muted">Buscá tu mesa</label>
               <div class="mesa-row">
-                <input type="text" id="mesa-q" autocomplete="name" placeholder="Tu nombre y apellido" />
+                <input type="text" id="mesa-q" autocomplete="name" placeholder="Tu nombre" />
                 <button type="submit" class="btn btn-dark">Buscar</button>
               </div>
               <p class="hint center" id="mesas-hint" style="margin:10px 0 0">Las mesas se publican el 3 de abril.</p>
@@ -933,7 +935,9 @@
         </div>
         <div class="module-content">
           <div class="card framed center">
-            <p style="margin-top:0">Subí tus fotos y videos al álbum compartido. Vamos a poder verlos todos juntos.</p>
+            <p class="caps muted" style="margin:0;font-size:11px;letter-spacing:.2em">Un pedido de nosotros</p>
+            <p class="phrase" style="font-size:20px;margin:14px auto 0">Ese día vamos a estar tan metidos en vivirlo que muchas cosas no las vamos a ver. Por eso les pedimos algo: antes de irse a dormir, suban todo lo que hayan sacado. Las fotos lindas, las movidas, las del baile, los videos. Todo. Así, cuando lo miremos, vamos a revivir el día a través de ustedes.</p>
+            <p class="firma">Cami y Ricky</p>
             <a id="btn-album" class="btn btn-dark" target="_blank" rel="noopener" aria-disabled="true" data-pronto="El álbum se abre el día del casamiento, el 17 de abril.">Ir al álbum compartido</a>
           </div>
         </div>
@@ -1961,37 +1965,50 @@
 
       // Buscador: cada invitado ve solo su propia mesa (nunca la lista completa).
       const abiertas = () => modoPrevia || new Date() >= new Date(CONFIG.mesas.publicar + "T00:00:00-03:00");
-      if (abiertas()) $("#mesas-hint").textContent = "Escribilo como figura en tu invitación.";
+      if (abiertas()) $("#mesas-hint").textContent = "Con tu nombre alcanza. Si hay varios, elegís el tuyo.";
       const res = $("#mesa-res");
       const mostrar = html => { res.innerHTML = html; res.classList.remove("hidden"); };
-      $("#form-mesa").addEventListener("submit", async e => {
-        e.preventDefault();
-        if (!abiertas()) { toast("Las mesas se publican el 3 de abril. ¡Te avisamos por WhatsApp!", 4000); return; }
-        const q = $("#mesa-q").value.trim();
-        if (q.split(/\s+/).length < 2) { mostrar(`<p>Escribí tu nombre y tu apellido.</p>`); return; }
-        if (!CONFIG.appsScriptUrl) return;
-        const btn = $("button[type=submit]", e.target);
-        btn.disabled = true; btn.textContent = "Buscando…";
+      const pintar = d => {
         $$(".table-dot.mia, .head-table.mia").forEach(x => x.classList.remove("mia"));
+        if (d.estado === "ok") {
+          const novios = String(d.mesa).toLowerCase() === "novios";
+          const titulo = novios ? "Mesa de los novios" : `Mesa ${esc(d.mesa)}`;
+          mostrar(`<p class="caps" style="font-size:11px;letter-spacing:.18em">${esc(d.nombre)}, tu lugar es en la</p><h4>${titulo}</h4>
+            ${d.companeros && d.companeros.length ? `<p>La compartís con:</p><ul>${d.companeros.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}`);
+          const el = $("#mesa-dot-" + (novios ? "novios" : d.mesa));
+          if (el) el.classList.add("mia");
+        } else if (d.estado === "elegir") {
+          mostrar(`<p>¿Cuál sos vos?</p><div class="mesa-opciones">${d.opciones.map(o =>
+            `<button type="button" class="btn btn-light btn-small" data-mesa-id="${esc(o.id)}">${esc(o.nombre)}</button>`).join("")}</div>`);
+        } else if (d.estado === "sin_mesa") mostrar(`<p>Todavía no tenemos tu mesa asignada. ¡Volvé a fijarte en unos días!</p>`);
+        else if (d.estado === "corto") mostrar(`<p>Escribí al menos tres letras de tu nombre.</p>`);
+        else if (d.estado === "muchos") mostrar(`<p>Hay muchas personas con ese nombre. Sumá tu apellido.</p>`);
+        else mostrar(`<p>No te encontramos. Probá escribiéndolo como figura en tu invitación, o escribinos desde <a href="#consultas">Consultas</a>.</p>`);
+        res.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      };
+      const consultar = async (params, btn) => {
+        if (!abiertas()) { toast("Las mesas se publican el 3 de abril. ¡Te avisamos por WhatsApp!", 4000); return; }
+        if (!CONFIG.appsScriptUrl) return;
+        const texto = btn.textContent;
+        btn.disabled = true; btn.textContent = "Buscando…";
         try {
-          const r = await fetch(CONFIG.appsScriptUrl + "?accion=mesa&q=" + encodeURIComponent(q));
-          const d = await r.json();
-          if (d.estado === "ok") {
-            const novios = String(d.mesa).toLowerCase() === "novios";
-            const titulo = novios ? "Mesa de los novios" : `Mesa ${d.mesa}`;
-            mostrar(`<p class="caps" style="font-size:11px;letter-spacing:.18em">${esc(d.nombre)}, tu lugar es en la</p><h4>${titulo}</h4>
-              ${d.companeros && d.companeros.length ? `<p>La compartís con:</p><ul>${d.companeros.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}`);
-            const el = $("#mesa-dot-" + (novios ? "novios" : d.mesa));
-            if (el) el.classList.add("mia");
-            res.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          } else if (d.estado === "sin_mesa") mostrar(`<p>Todavía no tenemos tu mesa asignada. ¡Volvé a fijarte en unos días!</p>`);
-          else if (d.estado === "varios") mostrar(`<p>Encontramos más de una persona con ese nombre. Probá con tu nombre y apellido completos.</p>`);
-          else mostrar(`<p>No te encontramos. Probá escribiéndolo como figura en tu invitación, o escribinos desde <a href="#consultas">Consultas</a>.</p>`);
+          const r = await fetch(CONFIG.appsScriptUrl + "?accion=mesa&" + params);
+          pintar(await r.json());
         } catch (err) {
           mostrar(`<p>No pudimos buscar tu mesa. Probá de nuevo en un rato.</p>`);
         } finally {
-          btn.disabled = false; btn.textContent = "Buscar";
+          btn.disabled = false; btn.textContent = texto;
         }
+      };
+      $("#form-mesa").addEventListener("submit", e => {
+        e.preventDefault();
+        const q = $("#mesa-q").value.trim();
+        if (q.replace(/\s/g, "").length < 3) { mostrar(`<p>Escribí al menos tres letras de tu nombre.</p>`); return; }
+        consultar("q=" + encodeURIComponent(q), $("button[type=submit]", e.target));
+      });
+      res.addEventListener("click", e => {
+        const b = e.target.closest("[data-mesa-id]"); if (!b) return;
+        consultar("id=" + encodeURIComponent(b.dataset.mesaId), b);
       });
     }
 

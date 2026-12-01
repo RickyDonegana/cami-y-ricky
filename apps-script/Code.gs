@@ -25,7 +25,7 @@ function doGet(e) {
     return json_({ ok: true, recaudado: totalAprobado_() });
   }
   if (accion === "mesa") {
-    return json_(buscarMesa_(String(e.parameter.q || "")));
+    return json_(buscarMesa_(String(e.parameter.q || ""), String(e.parameter.id || "")));
   }
   if (accion === "catalogo") {
     return json_({ ok: true, recaudado: totalAprobado_(), productos: catalogo_() });
@@ -164,32 +164,48 @@ function catalogo_() {
 }
 
 /**
- * Busca la mesa de un invitado por nombre y apellido (hoja Invitados: B Apellido, C Nombre, I Confirmación, L Mesa).
- * Devuelve solo su mesa y quiénes la comparten: nunca la lista completa de mesas.
+ * Busca la mesa de un invitado (hoja Invitados: B Apellido, C Nombre, I Confirmación, L Mesa).
+ * - ?accion=mesa&q=Belén → si hay una sola coincidencia devuelve su mesa; si hay varias, las opciones para elegir.
+ * - ?accion=mesa&id=... → la mesa de la opción elegida.
+ * Nunca devuelve la lista completa: solo la mesa de esa persona y quiénes la comparten.
  */
-function buscarMesa_(q) {
-  const norm = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9ñ ]/g, " ").trim();
-  const tokens = norm(q).split(/\s+/).filter(Boolean);
-  if (tokens.length < 2) return { ok: true, estado: "no" };
+function buscarMesa_(q, id) {
+  const norm = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9ñ ]/g, " ").trim();
   const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Invitados");
   if (!hoja) return { ok: true, estado: "no" };
-  const filas = hoja.getDataRange().getValues().slice(1)
-    .filter(f => String(f[2] || "").trim() && String(f[8] || "").trim() !== "No asiste");
-  const apellidoVisible = a => /^\(/.test(String(a || "").trim()) ? "" : String(a || "").trim();
-  const nombreCompleto = f => (String(f[2]).trim() + " " + apellidoVisible(f[1])).trim();
-  // Cada palabra buscada tiene que coincidir con una palabra del nombre o apellido (o ser su comienzo, desde 3 letras).
-  const coincide = f => {
-    const palabras = norm(f[2] + " " + apellidoVisible(f[1])).split(/\s+/);
-    return tokens.every(t => palabras.some(p => p === t || (t.length >= 3 && p.indexOf(t) === 0)));
+  const filas = hoja.getDataRange().getValues()
+    .map((f, i) => ({ f: f, fila: i + 1 }))
+    .slice(1)
+    .filter(x => String(x.f[2] || "").trim() && String(x.f[8] || "").trim() !== "No asiste");
+  const apellido = a => /^\(/.test(String(a || "").trim()) ? "" : String(a || "").trim();
+  const completo = x => (String(x.f[2]).trim() + " " + apellido(x.f[1])).trim();
+  // Código de cada opción: fila + huella del nombre, para que no se puedan recorrer las filas una por una.
+  const codigo = x => x.fila + "-" + Utilities.base64EncodeWebSafe(
+    Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, "mesas-cami-ricky|" + x.fila + "|" + completo(x))).slice(0, 10);
+
+  const resultado = x => {
+    const mesa = String(x.f[11]).trim();
+    if (!mesa) return { ok: true, estado: "sin_mesa", nombre: String(x.f[2]).trim() };
+    const companeros = filas.filter(y => y !== x && String(y.f[11]).trim() === mesa).map(completo);
+    return { ok: true, estado: "ok", nombre: String(x.f[2]).trim(), mesa: mesa, companeros: companeros };
   };
-  const hallados = filas.filter(coincide);
+
+  if (id) {
+    const x = filas.find(y => codigo(y) === id);
+    return x ? resultado(x) : { ok: true, estado: "no" };
+  }
+
+  const tokens = norm(q).split(/\s+/).filter(Boolean);
+  if (!tokens.length || (tokens.length === 1 && tokens[0].length < 3)) return { ok: true, estado: "corto" };
+  // Cada palabra buscada tiene que coincidir con una palabra del nombre o apellido (o ser su comienzo, desde 3 letras).
+  const hallados = filas.filter(x => {
+    const palabras = norm(x.f[2] + " " + apellido(x.f[1])).split(/\s+/);
+    return tokens.every(t => palabras.some(p => p === t || (t.length >= 3 && p.indexOf(t) === 0)));
+  });
   if (!hallados.length) return { ok: true, estado: "no" };
-  const mesas = [...new Set(hallados.map(f => String(f[11]).trim()))];
-  if (hallados.length > 1 && mesas.length > 1) return { ok: true, estado: "varios" };
-  const yo = hallados[0], mesa = String(yo[11]).trim();
-  if (!mesa) return { ok: true, estado: "sin_mesa", nombre: String(yo[2]).trim() };
-  const companeros = filas.filter(f => f !== yo && String(f[11]).trim() === mesa).map(nombreCompleto);
-  return { ok: true, estado: "ok", nombre: String(yo[2]).trim(), mesa: mesa, companeros: companeros };
+  if (hallados.length === 1) return resultado(hallados[0]);
+  if (hallados.length > 10) return { ok: true, estado: "muchos" };
+  return { ok: true, estado: "elegir", opciones: hallados.map(x => ({ id: codigo(x), nombre: completo(x) })) };
 }
 
 /** Agrega al encabezado las columnas nuevas que falten (sin tocar los datos). */
