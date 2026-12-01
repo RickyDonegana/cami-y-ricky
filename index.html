@@ -751,8 +751,8 @@
                 <div class="data-row"><div><span class="k">Alias · Mercado Pago</span><span class="v mono" data-bank="ars.alias"></span></div><button type="button" class="btn btn-light btn-small" data-copy="ars.alias">Copiar</button></div>
                 <div class="data-row"><div><span class="k">CVU</span><span class="v mono" data-bank="ars.cvu"></span></div><button type="button" class="btn btn-light btn-small" data-copy="ars.cvu">Copiar</button></div>
                 <div class="data-row"><div><span class="k">Titular</span><span class="v" data-bank="ars.titular"></span></div></div>
-                <a id="link-mp-ars" class="btn btn-dark btn-block" style="margin-top:18px" target="_blank" rel="noopener">Transferir con Mercado Pago</a>
-                <p class="hint center">Se abre Mercado Pago con nuestros datos ya cargados.</p>
+                <a id="btn-open-mp-ars" href="https://www.mercadopago.com.ar/" target="_blank" rel="noopener" class="btn btn-dark btn-block" style="margin-top:18px">Copiar alias y abrir Mercado Pago</a>
+                <p class="hint center">También podés transferir desde cualquier banco con el alias o el CVU.</p>
               </div>
 
               <div id="panel-usd" role="tabpanel" aria-labelledby="tab-usd" class="hidden">
@@ -970,13 +970,12 @@
 
       // Fondo común de regalos
       fondo: {
-        meta: 6000000,          // Meta en pesos
+        meta: 8000000,          // Meta en pesos
         recaudadoInicial: 0     // Se usa si todavía no hay Apps Script conectado
       },
 
       cuentas: {
-        ars: { alias: "rickydonegana.mp", cvu: "0000003100062113507784", titular: "Ricardo Atilio Donegana Gutierrez",
-               linkPago: "https://mpago.la/1YxHfAo" },
+        ars: { alias: "rickydonegana.mp", cvu: "0000003100062113507784", titular: "Ricardo Atilio Donegana Gutierrez" },
         usd: { alias: "rickydonegana.usd.mp", cbu: "3220001888045913350017", titular: "Ricardo Atilio Donegana Gutierrez" }
       },
 
@@ -1490,8 +1489,11 @@
         });
       }));
 
-      // Pesos: link de pago de Mercado Pago (abre la app con los datos cargados)
-      setLink($("#link-mp-ars"), CONFIG.cuentas.ars.linkPago);
+      // Pesos: solo transferencia al alias (sin comisión). No usar links de pago ni checkout: cobran comisión.
+      $("#btn-open-mp-ars").addEventListener("click", () => {
+        copiar(CONFIG.cuentas.ars.alias);
+        toast("Alias copiado. En Mercado Pago tocá «Transferir» y pegalo.");
+      });
 
       // Dólares: copiar alias y abrir Mercado Pago
       // El link a mercadopago.com.ar abre la app si está instalada (y la web si no).
