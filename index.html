@@ -145,6 +145,20 @@
       font-family: var(--display); font-style: italic; font-size: 21px; line-height: 1.5; color: var(--ink-2);
       max-width: 560px; margin: 0 auto;
     }
+    .verse { font-family: var(--display); font-style: italic; font-size: 17px; line-height: 1.5; color: var(--muted); max-width: 520px; margin: 18px auto 0; }
+    .verse cite { display: block; margin-top: 6px; font-style: normal; font-family: var(--caps); font-size: 10px; letter-spacing: .2em; color: var(--soft); }
+    .lema { margin: 30px auto 0; max-width: 520px; padding: 22px 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .lema .lema-label { font-family: var(--caps); font-size: 10px; letter-spacing: .3em; color: var(--soft); margin: 0 0 10px; }
+    .lema p.lema-texto { font-family: var(--display); font-style: italic; font-size: 23px; line-height: 1.45; color: var(--ink); margin: 0; }
+    .lema cite { display: block; margin-top: 10px; font-style: normal; font-family: var(--caps); font-size: 11px; letter-spacing: .2em; color: var(--ink-2); }
+    .faq { max-width: 640px; margin: 0 auto; }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq details:first-child { border-top: 1px solid var(--line); }
+    .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 2px; font-family: var(--display); font-size: 21px; line-height: 1.3; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-family: var(--body); font-size: 24px; color: var(--muted); flex: none; transition: transform .2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { margin: 0 2px 18px; color: var(--ink-2); font-size: 17px; }
     .phrase cite { display: block; margin-top: 8px; font-style: normal; font-family: var(--caps); font-size: 11px; letter-spacing: .2em; color: var(--soft); }
 
     /* ---------- Portada ---------- */
@@ -566,6 +580,7 @@
     <a href="#mesas">Mesas</a>
     <a href="#musica">Música</a>
     <a href="#fotos">Fotos del día</a>
+    <a href="#preguntas">Preguntas frecuentes</a>
     <a href="#consultas">Consultas</a>
   </div>
 
@@ -591,10 +606,11 @@
           <div><span class="n" id="cd-seconds">–</span><span class="l">Seg</span></div>
         </div>
 
-        <p class="phrase" style="margin-top:26px">
-          «El cordón de tres hilos no se rompe fácilmente.»
-          <cite>Eclesiastés 4:12 · RV2020</cite>
-        </p>
+        <div class="lema">
+          <p class="lema-label">Nuestro lema</p>
+          <p class="lema-texto">«A dondequiera que tú fueres, iré yo, y dondequiera que vivieres, viviré. Tu pueblo será mi pueblo, y tu Dios mi Dios.»</p>
+          <cite>Rut 1:16 · RVR1960</cite>
+        </div>
 
         <div class="hero-actions">
           <div class="agendar">
@@ -648,7 +664,8 @@
           <div class="sec-num">I</div>
           <h2 class="sec-title">Nuestra preboda</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
-          <p class="phrase">Antes del «sí», un camino recorrido de la mano. Les compartimos un pedacito de nuestra historia.</p>
+          <p class="phrase">Antes del «sí», un camino recorrido de la mano. Les compartimos un pedacito de nuestra historia, que también tiene mucho de ustedes.</p>
+          <p class="verse">«El cordón de tres hilos no se rompe fácilmente.»<cite>Eclesiastés 4:12 · RV2020</cite></p>
         </div>
         <div class="module-content">
           <div id="preboda-gallery" class="gallery"></div>
@@ -666,7 +683,8 @@
           <div class="sec-num">II</div>
           <h2 class="sec-title">Nuestro día</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
-          <p class="phrase">Queremos disfrutar cada momento con ustedes, porque compartir este día es un regalo que Dios nos dio.</p>
+          <p class="phrase">Cada momento de este día lo pensamos imaginándolos ahí. Acá está todo, para que no te pierdas nada de lo que preparamos con tanto amor.</p>
+          <p class="verse">«Este es el día que hizo Jehová; nos gozaremos y alegraremos en él.»<cite>Salmo 118:24</cite></p>
         </div>
         <div class="module-content">
           <div class="card framed">
@@ -693,6 +711,7 @@
           <h2 class="sec-title">Ubicación y vestimenta</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
           <p class="phrase">Este lugar va a ser especial porque ustedes van a estar ahí. Los esperamos con las puertas y el corazón abiertos.</p>
+          <p class="verse">«Jehová guardará tu salida y tu entrada desde ahora y para siempre.»<cite>Salmo 121:8</cite></p>
         </div>
 
         <div class="module-content">
@@ -719,6 +738,7 @@
               <p class="caps muted center" style="margin:0">Código de vestimenta</p>
               <p class="dress-title center">Formal</p>
               <p class="phrase center" style="font-size:19px;margin-top:8px">Vengan con su mejor ropa de fiesta: la celebración es nuestra, y también de ustedes.</p>
+              <p class="verse center" style="margin-top:10px">«Y sobre todas estas cosas vestíos de amor, que es el vínculo perfecto.»<cite>Colosenses 3:14</cite></p>
               <div style="margin-top:22px">
                 <div class="rule">
                   <span class="swatch" style="background:#B3261E;color:#fff" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
@@ -756,6 +776,7 @@
           <h2 class="sec-title">Confirmá tu asistencia</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
           <p class="phrase">Cada lugar en la mesa tiene un nombre, y cada nombre una historia con nosotros. Contanos si vas a estar.</p>
+          <p class="verse">«¡Mirad cuán bueno y cuán delicioso es habitar los hermanos juntos en armonía!»<cite>Salmo 133:1</cite></p>
         </div>
 
         <div class="module-content">
@@ -798,6 +819,7 @@
           <h2 class="sec-title">Regalos</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
           <p class="phrase">El regalo más lindo es que estés. Si además querés acompañarnos, todo lo que recibamos va a un mismo fondo para celebrar esta fiesta y empezar juntos nuestra nueva casa.</p>
+          <p class="verse">«Con sabiduría se edificará la casa, y con prudencia se afirmará.»<cite>Proverbios 24:3</cite></p>
         </div>
 
         <div class="module-content stack">
@@ -840,6 +862,7 @@
           <h2 class="sec-title">Encontrá tu lugar</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
           <p class="phrase">Pensamos cada mesa con amor, para que compartas la tarde rodeado de gente que queremos.</p>
+          <p class="verse">«…comían juntos con alegría y sencillez de corazón.»<cite>Hechos 2:46</cite></p>
         </div>
         <div class="module-content">
           <div class="card framed">
@@ -870,7 +893,8 @@
           <div class="sec-num">VII</div>
           <h2 class="sec-title">La música</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
-          <p class="phrase">«Todo tiene su tiempo»… y este es tiempo de bailar. Vayan calentando con lo que va a sonar en la pista.<cite>Eclesiastés 3</cite></p>
+          <p class="phrase">Este es tiempo de bailar. Vayan calentando con lo que va a sonar en la pista, que los queremos a todos en el centro.</p>
+          <p class="verse">«Tiempo de reír… y tiempo de bailar.»<cite>Eclesiastés 3:4</cite></p>
         </div>
         <div class="module-content">
           <div class="card framed" id="playlists"></div>
@@ -888,11 +912,46 @@
           <h2 class="sec-title">Fotos del día</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
           <p class="phrase">Queremos ver este día también a través de sus ojos. Cada foto que compartan es un recuerdo que vamos a guardar para siempre.</p>
+          <p class="verse">«Grandes cosas ha hecho Jehová con nosotros; estaremos alegres.»<cite>Salmo 126:3</cite></p>
         </div>
         <div class="module-content">
           <div class="card framed center">
             <p style="margin-top:0">Subí tus fotos y videos al álbum compartido. Vamos a poder verlos todos juntos.</p>
             <a id="btn-album" class="btn btn-dark" target="_blank" rel="noopener" aria-disabled="true" data-pronto="El álbum se abre el día del casamiento, el 17 de abril.">Ir al álbum compartido</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PREGUNTAS FRECUENTES
+         ===================================================================== -->
+    <section id="preguntas" class="section" data-unlock="2027-01-17">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Preguntas frecuentes</h2>
+          <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
+          <p class="phrase">Juntamos las dudas más comunes para que llegues tranquilo y solo te ocupes de disfrutar.</p>
+          <p class="verse">«Por nada estéis afanosos…»<cite>Filipenses 4:6</cite></p>
+        </div>
+        <div class="module-content">
+          <div class="faq">
+            <details><summary>¿A qué hora conviene llegar?</summary><p>A las 13 hs, puntual, para no perderte la recepción. La ceremonia empieza a las 14 hs en punto.</p></details>
+            <details><summary>¿Hasta qué hora es?</summary><p>La celebración termina a las 20 hs.</p></details>
+            <details><summary>¿La ceremonia y la fiesta son en el mismo lugar?</summary><p>Sí, todo es en Quinta Querandí y al aire libre.</p></details>
+            <details><summary>¿Qué pasa si llueve?</summary><p>Quedate tranquilo: la quinta tiene un salón techado.</p></details>
+            <details><summary>¿Hay estacionamiento?</summary><p>Sí, es gratis y tiene lugar para 90 autos.</p></details>
+            <details><summary>¿Cómo conviene llegar?</summary><p>No hay transporte organizado. Te recomendamos ir en auto propio o compartir el viaje. En <a href="#ubicacion">Ubicación</a> tenés los botones para abrir la ruta.</p></details>
+            <details><summary>¿Llevo algo por el clima?</summary><p>Por las dudas, un abrigo liviano para la tarde y protector solar.</p></details>
+            <details><summary>¿Hay opciones de menú especiales?</summary><p>Sí: celíaco (sin TACC), vegetariano y vegano. Elegilo al <a href="#confirmar">confirmar tu asistencia</a>.</p></details>
+            <details><summary>¿Hay bebidas con alcohol?</summary><p>Sí, va a haber cerveza y vino.</p></details>
+            <details><summary>¿Se pueden sacar fotos en la ceremonia?</summary><p>¡Sí! Solo les pedimos que en los momentos más íntimos guarden el celular y los vivan con nosotros.</p></details>
+            <details><summary>¿El lugar es accesible?</summary><p>Sí, la quinta tiene acceso para personas mayores y con movilidad reducida.</p></details>
+            <details><summary>¿Pueden ir los chicos?</summary><p>Solo los chicos de la familia. Gracias por entenderlo.</p></details>
+            <details><summary>¿Puedo ir con alguien que no está en la invitación?</summary><p>Te pedimos que no: los lugares están pensados según la lista de invitados.</p></details>
+            <details><summary>Confirmé, pero al final no puedo ir. ¿Qué hago?</summary><p>Avisanos a nosotros lo antes posible.</p></details>
+            <details><summary>¿Hay dress code?</summary><p>Sí, formal. Todos los detalles están en <a href="#ubicacion">Vestimenta</a>.</p></details>
+            <details><summary>¿Puedo hacer el regalo en efectivo el día del casamiento?</summary><p>Sí, claro, no hay ningún problema.</p></details>
           </div>
         </div>
       </div>
@@ -907,6 +966,7 @@
           <h2 class="sec-title">¿Dudas o consultas?</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
           <p class="phrase">Si necesitás algo, escribiles a quienes nos acompañan en la organización. Te van a ayudar con mucho cariño.</p>
+          <p class="verse">«En todo tiempo ama el amigo.»<cite>Proverbios 17:17</cite></p>
         </div>
         <div class="grid-2" id="contactos"></div>
       </div>
@@ -1721,7 +1781,9 @@
     function initCatalogo() {
       $("#cat-filtros").addEventListener("click", e => {
         const b = e.target.closest("[data-cat]"); if (!b) return;
-        catalogo.filtro = b.dataset.cat; catalogo.expandido = false; pintarCatalogo();
+        catalogo.filtro = b.dataset.cat; catalogo.expandido = false;
+        if (b.dataset.cat === "Todos") catalogo.productos.forEach(p => { p.azar = Math.random(); });
+        pintarCatalogo();
       });
       $("#cat-mas").addEventListener("click", e => {
         if (e.target.closest("[data-cat-mas]")) { catalogo.expandido = true; pintarCatalogo(); }
