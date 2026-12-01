@@ -317,6 +317,14 @@
     .prod .btn { margin-top: auto; width: 100%; }
     .prod .prod-pie { margin-top: 14px; width: 100%; }
     .prod.reservado .prod-ico, .prod.reservado h4, .prod.reservado .precio { opacity: .45; }
+    .aporte-libre { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .aporte-libre .btn { flex: none; }
+    .rm-pasos { display: flex; justify-content: center; gap: 8px; margin: 14px 0 0; }
+    .rm-pasos span { width: 26px; height: 2px; background: var(--line); }
+    .rm-pasos span.on { background: var(--ink); }
+    .rm-acciones { display: flex; gap: 10px; margin-top: 22px; }
+    .rm-acciones .btn { flex: 1; }
+    .rm-volver { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; font-size: 15px; display: block; margin: 14px auto 0; }
     .badge { display: inline-block; font-family: var(--caps); font-size: 9px; letter-spacing: .18em; border: 1px solid var(--ink); padding: 6px 10px; }
     .cat-vacio { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 18px 0; }
     @media (min-width: 700px) { .cat-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } .prod h4 { font-size: 21px; } }
@@ -526,11 +534,11 @@
         <span class="ring">C&amp;R</span>
       </a>
       <nav class="nav-desktop" aria-label="Secciones">
+        <a href="#preboda">Preboda</a>
+        <a href="#cronograma">Cronograma</a>
         <a href="#ubicacion">Ubicación</a>
         <a href="#confirmar">Confirmar</a>
-        <a href="#preboda">Preboda</a>
         <a href="#regalos">Regalos</a>
-        <a href="#cronograma">Cronograma</a>
         <a href="#mesas">Mesas</a>
         <a href="#musica">Música</a>
         <a href="#fotos">Fotos</a>
@@ -549,11 +557,11 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
     <a href="#inicio">Inicio</a>
+    <a href="#preboda">Nuestra preboda</a>
+    <a href="#cronograma">Cronograma</a>
     <a href="#ubicacion">Ubicación y vestimenta</a>
     <a href="#confirmar">Confirmar asistencia</a>
-    <a href="#preboda">Nuestra preboda</a>
     <a href="#regalos">Regalos</a>
-    <a href="#cronograma">Cronograma</a>
     <a href="#mesas">Mesas</a>
     <a href="#musica">Música</a>
     <a href="#fotos">Fotos del día</a>
@@ -631,12 +639,56 @@
     </section>
 
     <!-- =====================================================================
-         I · UBICACIÓN Y VESTIMENTA
+         I · NUESTRA PREBODA
+         ===================================================================== -->
+    <section id="preboda" class="section" data-unlock="2027-01-17">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-num">I</div>
+          <h2 class="sec-title">Nuestra preboda</h2>
+          <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
+          <p class="phrase">Antes del «sí», un camino recorrido de la mano. Les compartimos un pedacito de nuestra historia.</p>
+        </div>
+        <div class="module-content">
+          <div id="preboda-gallery" class="gallery"></div>
+          <div id="preboda-empty" class="card center"><p class="muted" style="margin:0">Muy pronto vamos a compartir acá las fotos de nuestra preboda.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         II · CRONOGRAMA
+         ===================================================================== -->
+    <section id="cronograma" class="section" data-unlock="2027-01-17">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-num">II</div>
+          <h2 class="sec-title">El cronograma de nuestro día</h2>
+          <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
+          <p class="phrase">Queremos disfrutar cada momento con ustedes, porque compartir este día es un regalo que Dios nos dio.</p>
+        </div>
+        <div class="module-content">
+          <div class="card framed">
+            <ol class="timeline" id="timeline"></ol>
+            <div class="center" style="margin-top:28px">
+              <a href="/cronograma.ics" id="link-ics-cronograma" class="btn btn-dark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22a2 2 0 002-2h-4a2 2 0 002 2zM18 16V11a6 6 0 00-5-5.9V4a1 1 0 00-2 0v1.1A6 6 0 006 11v5l-2 2h16z"/></svg>
+                Guardar el cronograma con alarmas
+              </a>
+              <p class="hint" style="max-width:440px;margin:12px auto 0">Cada momento del día te avisa a la hora justa, y además te recordamos una semana, un día y una hora antes. En iPhone tocá «Agregar todo».</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         III · UBICACIÓN Y VESTIMENTA
          ===================================================================== -->
     <section id="ubicacion" class="section" data-unlock="2027-01-17">
       <div class="wrap">
         <div class="sec-head">
-          <div class="sec-num">I</div>
+          <div class="sec-num">III</div>
           <h2 class="sec-title">Ubicación y vestimenta</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
           <p class="phrase">Este lugar va a ser especial porque ustedes van a estar ahí. Los esperamos con las puertas y el corazón abiertos.</p>
@@ -694,12 +746,12 @@
     </section>
 
     <!-- =====================================================================
-         II · CONFIRMACIÓN DE ASISTENCIA
+         IV · CONFIRMACIÓN DE ASISTENCIA
          ===================================================================== -->
     <section id="confirmar" class="section" data-unlock="2027-01-17">
       <div class="wrap">
         <div class="sec-head">
-          <div class="sec-num">II</div>
+          <div class="sec-num">IV</div>
           <h2 class="sec-title">Confirmá tu asistencia</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
           <p class="phrase">Cada lugar en la mesa tiene un nombre, y cada nombre una historia con nosotros. Contanos si vas a estar.</p>
@@ -736,30 +788,12 @@
     </section>
 
     <!-- =====================================================================
-         III · NUESTRA PREBODA
-         ===================================================================== -->
-    <section id="preboda" class="section" data-unlock="2027-01-17">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="sec-num">III</div>
-          <h2 class="sec-title">Nuestra preboda</h2>
-          <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
-          <p class="phrase">Antes del «sí», un camino recorrido de la mano. Les compartimos un pedacito de nuestra historia.</p>
-        </div>
-        <div class="module-content">
-          <div id="preboda-gallery" class="gallery"></div>
-          <div id="preboda-empty" class="card center"><p class="muted" style="margin:0">Muy pronto vamos a compartir acá las fotos de nuestra preboda.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         IV · REGALOS
+         V · REGALOS
          ===================================================================== -->
     <section id="regalos" class="section" data-unlock="2027-01-17">
       <div class="wrap">
         <div class="sec-head">
-          <div class="sec-num">IV</div>
+          <div class="sec-num">V</div>
           <h2 class="sec-title">Regalos</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
           <p class="phrase">El regalo más lindo es que estés. Si además querés acompañarnos, todo lo que recibamos va a un mismo fondo para celebrar esta fiesta y empezar juntos nuestra nueva casa.</p>
@@ -774,6 +808,14 @@
             <p class="hint" id="fund-pct" style="margin-top:10px">&nbsp;</p>
           </div>
 
+          <div class="card framed aporte-libre">
+            <div>
+              <p class="caps muted" style="margin:0">Aporte libre</p>
+              <p class="hint" style="margin:6px 0 0">Del monto que quieras, en pesos o en dólares.</p>
+            </div>
+            <button type="button" class="btn btn-dark" data-aporte-libre>Hacer un aporte</button>
+          </div>
+
           <div class="card framed" id="catalogo">
             <div class="center">
               <p class="caps muted" style="margin:0">Ayudanos a armar nuestra casa</p>
@@ -782,103 +824,6 @@
             <div class="cat-filtros" id="cat-filtros" aria-label="Categorías"></div>
             <div class="cat-grid" id="cat-grid"></div>
             <div class="center" id="cat-mas" style="margin-top:18px"></div>
-          </div>
-
-          <p class="caps muted center" style="margin-top:28px;margin-bottom:0;font-size:12px;letter-spacing:.18em">¿Preferís hacer un aporte libre?</p>
-
-          <div class="grid-2">
-            <div class="card framed">
-              <div class="tabs" role="tablist" aria-label="Moneda">
-                <button type="button" role="tab" id="tab-ars" aria-selected="true" aria-controls="panel-ars">Pesos</button>
-                <button type="button" role="tab" id="tab-usd" aria-selected="false" aria-controls="panel-usd">Dólares</button>
-              </div>
-
-              <div id="panel-ars" role="tabpanel" aria-labelledby="tab-ars">
-                <div class="data-row"><div><span class="k">Alias · Mercado Pago</span><span class="v mono" data-bank="ars.alias"></span></div><button type="button" class="btn btn-light btn-small" data-copy="ars.alias">Copiar</button></div>
-                <div class="data-row"><div><span class="k">CVU</span><span class="v mono" data-bank="ars.cvu"></span></div><button type="button" class="btn btn-light btn-small" data-copy="ars.cvu">Copiar</button></div>
-                <div class="data-row"><div><span class="k">Titular</span><span class="v" data-bank="ars.titular"></span></div></div>
-                <a id="btn-open-mp-ars" href="https://www.mercadopago.com.ar/" target="_blank" rel="noopener" class="btn btn-dark btn-block" style="margin-top:18px">Copiar alias y abrir Mercado Pago</a>
-                <p class="hint center">También podés transferir desde cualquier banco con el alias o el CVU.</p>
-              </div>
-
-              <div id="panel-usd" role="tabpanel" aria-labelledby="tab-usd" class="hidden">
-                <div class="data-row"><div><span class="k">Alias · Mercado Pago dólares</span><span class="v mono" data-bank="usd.alias"></span></div><button type="button" class="btn btn-light btn-small" data-copy="usd.alias">Copiar</button></div>
-                <div class="data-row"><div><span class="k">CBU en dólares</span><span class="v mono" data-bank="usd.cbu"></span></div><button type="button" class="btn btn-light btn-small" data-copy="usd.cbu">Copiar</button></div>
-                <div class="data-row"><div><span class="k">Titular</span><span class="v" data-bank="usd.titular"></span></div></div>
-                <a id="btn-open-mp-usd" href="https://www.mercadopago.com.ar/" target="_blank" rel="noopener" class="btn btn-dark btn-block" style="margin-top:18px">Copiar alias y abrir Mercado Pago</a>
-                <p class="hint center">Al transferir vas a ver como destino al Banco Industrial (BIND). Es correcto.</p>
-              </div>
-            </div>
-
-            <div class="card framed">
-              <div id="regalo-ok" class="success hidden" role="status">
-                <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></div>
-                <h3>¡Muchas gracias!</h3>
-                <p>Recibimos tu comprobante. No sabés cuánto lo valoramos.</p>
-                <button type="button" class="link-btn" id="regalo-otro">Enviar otro comprobante</button>
-              </div>
-              <div id="regalo-box">
-              <p class="caps muted" style="margin:0">¿Ya hiciste tu regalo?</p>
-              <p class="hint" style="margin:6px 0 16px">Subí el comprobante así podemos agradecerte. Lo vemos solo nosotros.</p>
-              <form id="form-regalo" novalidate>
-                <div class="field">
-                  <label for="reg-nombre">Tu nombre</label>
-                  <input type="text" id="reg-nombre" name="nombre" autocomplete="name" required />
-                </div>
-                <div class="field">
-                  <span class="label">Moneda</span>
-                  <div class="choice-row">
-                    <label class="choice"><input type="radio" name="moneda" value="ARS" checked /><span>Pesos</span></label>
-                    <label class="choice"><input type="radio" name="moneda" value="USD" /><span>Dólares</span></label>
-                  </div>
-                </div>
-                <div class="field">
-                  <label for="reg-monto">Monto</label>
-                  <input type="number" id="reg-monto" name="monto" inputmode="decimal" min="1" step="any" required />
-                </div>
-                <div class="field">
-                  <span class="label">Comprobante (foto o PDF, hasta 5 MB)</span>
-                  <div class="file-pick">
-                    <input type="file" id="reg-archivo" name="archivo" accept="image/*,application/pdf" required />
-                    <label for="reg-archivo" class="btn btn-light btn-small" style="margin:0;font-family:var(--caps);font-size:11px;letter-spacing:.16em;color:var(--ink)">Elegir archivo</label>
-                    <span class="file-name" id="reg-archivo-nombre">Ningún archivo elegido</span>
-                  </div>
-                </div>
-                <div class="field">
-                  <label for="reg-mensaje">Mensaje (opcional)</label>
-                  <textarea id="reg-mensaje" name="mensaje"></textarea>
-                </div>
-                <button type="submit" class="btn btn-dark btn-block" style="margin-top:20px">Enviar comprobante</button>
-                <div id="regalo-msg" class="form-msg hidden" role="status"></div>
-              </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         V · CRONOGRAMA
-         ===================================================================== -->
-    <section id="cronograma" class="section" data-unlock="2027-01-17">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="sec-num">V</div>
-          <h2 class="sec-title">El cronograma de nuestro día</h2>
-          <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
-          <p class="phrase">Queremos disfrutar cada momento con ustedes, porque compartir este día es un regalo que Dios nos dio.</p>
-        </div>
-        <div class="module-content">
-          <div class="card framed">
-            <ol class="timeline" id="timeline"></ol>
-            <div class="center" style="margin-top:28px">
-              <a href="/cronograma.ics" id="link-ics-cronograma" class="btn btn-dark">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22a2 2 0 002-2h-4a2 2 0 002 2zM18 16V11a6 6 0 00-5-5.9V4a1 1 0 00-2 0v1.1A6 6 0 006 11v5l-2 2h16z"/></svg>
-                Guardar el cronograma con alarmas
-              </a>
-              <p class="hint" style="max-width:440px;margin:12px auto 0">Cada momento del día te avisa a la hora justa, y además te recordamos una semana, un día y una hora antes. En iPhone tocá «Agregar todo».</p>
-            </div>
           </div>
         </div>
       </div>
@@ -1562,74 +1507,6 @@
     }
 
     function initRegalos() {
-      // Datos de las cuentas
-      $$("[data-bank]").forEach(el => {
-        const [m, k] = el.dataset.bank.split(".");
-        el.textContent = CONFIG.cuentas[m][k];
-      });
-      $$("[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
-        const [m, k] = btn.dataset.copy.split(".");
-        await copiar(CONFIG.cuentas[m][k]);
-        btn.textContent = "Copiado ✓"; btn.classList.add("copied");
-        setTimeout(() => { btn.textContent = "Copiar"; btn.classList.remove("copied"); }, 1800);
-      }));
-
-      // Pestañas
-      const tabs = { ars: [$("#tab-ars"), $("#panel-ars")], usd: [$("#tab-usd"), $("#panel-usd")] };
-      Object.entries(tabs).forEach(([k, [tab]]) => tab.addEventListener("click", () => {
-        Object.entries(tabs).forEach(([k2, [t2, p2]]) => {
-          t2.setAttribute("aria-selected", String(k2 === k));
-          p2.classList.toggle("hidden", k2 !== k);
-        });
-      }));
-
-      // Pesos: solo transferencia al alias (sin comisión). No usar links de pago ni checkout: cobran comisión.
-      $("#btn-open-mp-ars").addEventListener("click", () => {
-        copiar(CONFIG.cuentas.ars.alias);
-        toast("Alias copiado. En Mercado Pago tocá «Transferir» y pegalo.");
-      });
-
-      // Dólares: copiar alias y abrir Mercado Pago
-      // El link a mercadopago.com.ar abre la app si está instalada (y la web si no).
-      $("#btn-open-mp-usd").addEventListener("click", () => {
-        copiar(CONFIG.cuentas.usd.alias);
-        toast("Alias copiado. En Mercado Pago tocá «Transferir» y pegalo.");
-      });
-
-      // Comprobante
-      const form = $("#form-regalo"), msg = $("#regalo-msg");
-      $("#reg-archivo").addEventListener("change", e => {
-        const f = e.target.files[0];
-        $("#reg-archivo-nombre").textContent = f ? f.name : "Ningún archivo elegido";
-      });
-      form.addEventListener("reset", () => { $("#reg-archivo-nombre").textContent = "Ningún archivo elegido"; });
-      $("#regalo-otro").addEventListener("click", () => { $("#regalo-ok").classList.add("hidden"); $("#regalo-box").classList.remove("hidden"); });
-      form.addEventListener("submit", async e => {
-        e.preventDefault();
-        const fd = new FormData(form);
-        const nombre = (fd.get("nombre") || "").trim();
-        const monto = Number(fd.get("monto"));
-        const archivo = $("#reg-archivo").files[0];
-        if (!nombre || !(monto > 0) || !archivo) { mostrarMsg(msg, "Completá tu nombre, el monto y adjuntá el comprobante."); return; }
-        if (archivo.size > 5 * 1024 * 1024) { mostrarMsg(msg, "El archivo pesa más de 5 MB. Probá con una captura de pantalla."); return; }
-        if (!CONFIG.appsScriptUrl) { mostrarMsg(msg, "El envío de comprobantes se habilita muy pronto. ¡Gracias de corazón!"); return; }
-        const btn = $("button[type=submit]", form);
-        btn.disabled = true; btn.textContent = "Enviando…";
-        try {
-          const base64 = await leerArchivo(archivo);
-          await enviar({ tipo: "regalo", nombre, moneda: fd.get("moneda"), monto, mensaje: fd.get("mensaje"),
-                         archivo: { nombre: archivo.name, tipo: archivo.type, base64 } });
-          form.reset();
-          msg.classList.add("hidden");
-          $("#regalo-box").classList.add("hidden");
-          $("#regalo-ok").classList.remove("hidden");
-        } catch (err) {
-          mostrarMsg(msg, "No pudimos enviar el comprobante. Probá de nuevo en un rato.");
-        } finally {
-          btn.disabled = false; btn.textContent = "Enviar comprobante";
-        }
-      });
-
       initCatalogo();
     }
 
@@ -1662,7 +1539,7 @@
 
     function normalizarProducto(p) {
       const precio = Math.round(Number(p.precio) || 0);
-      return { categoria: String(p.categoria || "Otros"), producto: String(p.producto || ""), precio,
+      return { azar: Math.random(), categoria: String(p.categoria || "Otros"), producto: String(p.producto || ""), precio,
                foto: String(p.foto || ""), aprobado: Math.max(0, Number(p.aprobado) || 0), reservado: !!p.reservado };
     }
 
@@ -1672,15 +1549,18 @@
       if (!cats.includes(catalogo.filtro)) catalogo.filtro = "Todos";
       $("#cat-filtros").innerHTML = cats.map(c =>
         `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === catalogo.filtro}">${esc(c)}</button>`).join("");
-      // Los reservados van al final; el resto respeta el orden de la planilla.
-      const vis = lista.filter(p => catalogo.filtro === "Todos" || p.categoria === catalogo.filtro)
-                       .sort((a, b) => Number(a.reservado) - Number(b.reservado));
-      // Con "Todos" se muestra una primera tanda y el resto con "Ver todos", para no hacer eterno el scroll.
+      // "Todos": mezclados (un orden al azar por visita). Con una categoría: del más caro al más barato.
+      // Los reservados siempre van al final.
+      const todos = catalogo.filtro === "Todos";
+      const vis = lista.filter(p => todos || p.categoria === catalogo.filtro)
+        .sort((a, b) => (Number(a.reservado) - Number(b.reservado)) || (todos ? a.azar - b.azar : b.precio - a.precio));
+      // Con "Todos" se muestra una primera tanda; "Ver todos" despliega el resto y "Ver menos" lo vuelve a juntar.
       const tope = matchMedia("(min-width: 700px)").matches ? 9 : 8;
-      const recortar = catalogo.filtro === "Todos" && !catalogo.expandido && vis.length > tope + 2;
-      const mostrar = recortar ? vis.slice(0, tope) : vis;
-      $("#cat-mas").innerHTML = recortar
-        ? `<button type="button" class="btn btn-light" data-cat-mas>Ver todos los regalos (${vis.length})</button>` : "";
+      const largo = todos && vis.length > tope + 2;
+      const mostrar = largo && !catalogo.expandido ? vis.slice(0, tope) : vis;
+      $("#cat-mas").innerHTML = !largo ? "" : catalogo.expandido
+        ? `<button type="button" class="btn btn-light" data-cat-menos>Ver menos</button>`
+        : `<button type="button" class="btn btn-light" data-cat-mas>Ver todos los regalos (${vis.length})</button>`;
       $("#cat-grid").innerHTML = vis.length ? mostrar.map(p => {
         const i = catalogo.productos.indexOf(p);
         const pct = Math.min(100, (p.aprobado / p.precio) * 100);
@@ -1712,38 +1592,52 @@
       } catch (e) {}
     }
 
-    /* Ventana para regalar un producto */
-    const rm = { p: null, modo: "total", moneda: "ARS", pct: 100, otro: "" };
+    /* Ventana para regalar: un producto del catálogo o un aporte libre (rm.p = null).
+       Va en tres pasos cortos: cuánto → transferir → comprobante. */
+    const rm = { p: null, paso: 1, modo: "total", moneda: "ARS", pct: 50, otro: "" };
 
     function montoRegalo() {
+      if (rm.moneda === "USD" || !rm.p) return Math.max(0, Number(rm.otro) || 0);
       const falta = rm.p.precio - rm.p.aprobado;
-      if (rm.moneda === "USD") return Number(rm.otro) || 0;
       if (rm.modo === "total") return falta;
       if (rm.pct) return Math.round(falta * rm.pct / 100 / 1000) * 1000 || Math.round(falta * rm.pct / 100);
       return Math.min(falta, Math.round(Number(rm.otro) || 0));
     }
+    const montoTexto = () => { const v = montoRegalo(); return v > 0 ? (rm.moneda === "USD" ? "US$ " + v.toLocaleString("es-AR") : pesos(v)) : "—"; };
+
+    /* Abre la app de Mercado Pago si está instalada; si no, la web. No precarga datos: el alias ya queda copiado. */
+    function abrirMercadoPago() {
+      const web = "https://www.mercadopago.com.ar/";
+      const ua = navigator.userAgent;
+      if (/Android/i.test(ua)) {
+        location.href = "intent://home#Intent;scheme=mercadopago;package=com.mercadopago.wallet;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+      } else if (/iPhone|iPad|iPod/i.test(ua)) {
+        const t = Date.now();
+        location.href = "mercadopago://";
+        setTimeout(() => { if (!document.hidden && Date.now() - t < 3000) location.href = web; }, 1600);
+      } else {
+        window.open(web, "_blank", "noopener");
+      }
+    }
 
     function pintarModal() {
-      const p = rm.p, falta = p.precio - p.aprobado, ya = p.aprobado > 0;
-      const usd = rm.moneda === "USD";
+      const p = rm.p, usd = rm.moneda === "USD";
       const cta = usd ? CONFIG.cuentas.usd : CONFIG.cuentas.ars;
-      const monto = montoRegalo();
-      $("#rm-box").innerHTML = `
-        <button type="button" class="modal-x" data-rm-cerrar aria-label="Cerrar">×</button>
-        <div class="rm-head">
-          <div class="prod-ico">${iconoProducto(p)}</div>
-          <h3 id="rm-titulo">${esc(p.producto)}</h3>
-          <p class="hint" style="margin:4px 0 0">${ya ? `Faltan ${pesos(falta)} de ${pesos(p.precio)}` : pesos(p.precio)}</p>
-        </div>
+      const falta = p ? p.precio - p.aprobado : 0;
+      const titulo = p ? esc(p.producto) : "Aporte libre";
+      const ico = p ? iconoProducto(p) : `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICONOS.gift}</svg>`;
+      const sub = !p ? "Del monto que quieras" : p.aprobado > 0 ? `Faltan ${pesos(falta)} de ${pesos(p.precio)}` : pesos(p.precio);
+      let cuerpo = "";
 
-        <p class="rm-step">1 · ¿Cómo querés regalarlo?</p>
-        ${usd ? `
-          <div class="field"><label for="rm-usd">Monto en dólares</label>
-            <input type="number" id="rm-usd" inputmode="decimal" min="1" step="any" value="${esc(rm.otro)}" placeholder="Ej: 50" /></div>
-          <p class="hint" style="margin-top:8px">Lo pasamos a pesos y lo sumamos a ${esc(p.producto.toLowerCase())}.</p>` : `
+      if (rm.paso === 1) {
+        const montoLibre = `
+          <div class="field"><label for="rm-otro">${usd ? "Monto en dólares" : "Monto en pesos"}</label>
+            <input type="number" id="rm-otro" inputmode="decimal" min="1" step="any" value="${esc(rm.otro)}" placeholder="${usd ? "Ej: 50" : "Ej: 20000"}" /></div>`;
+        cuerpo = p && !usd ? `
+          <p class="rm-step">¿Cómo querés regalarlo?</p>
           <div class="field"><div class="choice-row">
-            <label class="choice"><input type="radio" name="rm-modo" value="total" ${rm.modo === "total" ? "checked" : ""} /><span>${ya ? "Completar lo que falta" : "Regalarlo completo"}</span></label>
-            <label class="choice"><input type="radio" name="rm-modo" value="parte" ${rm.modo === "parte" ? "checked" : ""} /><span>Aportar una parte</span></label>
+            <label class="choice"><input type="radio" name="rm-modo" value="total" ${rm.modo === "total" ? "checked" : ""} /><span>${p.aprobado > 0 ? "Lo que falta" : "Completo"}</span></label>
+            <label class="choice"><input type="radio" name="rm-modo" value="parte" ${rm.modo === "parte" ? "checked" : ""} /><span>Una parte</span></label>
           </div></div>
           ${rm.modo === "parte" ? `
             <div class="chips">
@@ -1752,37 +1646,59 @@
               <button type="button" data-pct="0" aria-pressed="${!rm.pct}">Otro monto</button>
             </div>
             ${!rm.pct ? `<div class="field" style="margin-top:12px"><label for="rm-otro">¿Cuánto querés aportar?</label>
-              <input type="number" id="rm-otro" inputmode="numeric" min="1" max="${falta}" step="1" value="${esc(rm.otro)}" placeholder="Ej: 10000" /></div>` : ""}` : ""}`}
+              <input type="number" id="rm-otro" inputmode="numeric" min="1" max="${falta}" step="1" value="${esc(rm.otro)}" placeholder="Ej: 10000" /></div>` : ""}` : ""}
+          <p class="rm-monto" id="rm-monto" style="margin-top:20px">${montoTexto()}</p>` : `
+          <p class="rm-step">¿Cuánto querés regalar?</p>${montoLibre}`;
+        cuerpo += `
+          <div class="center"><button type="button" class="rm-moneda" data-rm-moneda>${usd ? "Prefiero en pesos" : "Prefiero en dólares"}</button></div>
+          <div class="rm-acciones"><button type="button" class="btn btn-dark" data-rm-ir="2">Continuar</button></div>`;
+      }
 
-        <p class="rm-step">2 · Transferí</p>
-        ${usd ? "" : `<p class="rm-monto" id="rm-monto">${monto > 0 ? pesos(monto) : "—"}</p>
-        <div class="center"><button type="button" class="btn btn-light btn-small" data-rm-copiar="monto">Copiar monto</button></div>`}
-        <div class="data-row"><div><span class="k">Alias${usd ? " · dólares" : ""}</span><span class="v mono">${esc(cta.alias)}</span></div><button type="button" class="btn btn-light btn-small" data-rm-copiar="alias">Copiar</button></div>
-        <div class="data-row"><div><span class="k">${usd ? "CBU en dólares" : "CVU"}</span><span class="v mono">${esc(usd ? cta.cbu : cta.cvu)}</span></div><button type="button" class="btn btn-light btn-small" data-rm-copiar="cbu">Copiar</button></div>
-        <div class="data-row"><div><span class="k">Titular</span><span class="v">${esc(cta.titular)}</span></div></div>
-        <a href="https://www.mercadopago.com.ar/" target="_blank" rel="noopener" class="btn btn-dark btn-block" style="margin-top:16px" data-rm-mp>Copiar alias y abrir Mercado Pago</a>
-        <p class="hint center">${usd ? "Al transferir vas a ver como destino al Banco Industrial (BIND). Es correcto." : "También podés transferir desde cualquier banco con el alias o el CVU."}</p>
-        <div class="center"><button type="button" class="rm-moneda" data-rm-moneda>${usd ? "Prefiero regalar en pesos" : "Prefiero regalar en dólares"}</button></div>
+      if (rm.paso === 2) {
+        cuerpo = `
+          <p class="rm-step">Transferí ${montoTexto()}</p>
+          <div class="data-row"><div><span class="k">Alias${usd ? " · dólares" : ""}</span><span class="v mono">${esc(cta.alias)}</span></div><button type="button" class="btn btn-light btn-small" data-rm-copiar="alias">Copiar</button></div>
+          <div class="data-row"><div><span class="k">${usd ? "CBU" : "CVU"}</span><span class="v mono">${esc(usd ? cta.cbu : cta.cvu)}</span></div><button type="button" class="btn btn-light btn-small" data-rm-copiar="cbu">Copiar</button></div>
+          ${usd ? "" : `<div class="data-row"><div><span class="k">Monto</span><span class="v">${montoTexto()}</span></div><button type="button" class="btn btn-light btn-small" data-rm-copiar="monto">Copiar</button></div>`}
+          <p class="hint" style="margin-top:10px">A nombre de ${esc(cta.titular)}.${usd ? " Como destino vas a ver Banco Industrial (BIND): es correcto." : " Podés transferir desde Mercado Pago o cualquier banco."}</p>
+          <button type="button" class="btn btn-light btn-block" style="margin-top:16px" data-rm-mp>Copiar alias y abrir Mercado Pago</button>
+          <div class="rm-acciones"><button type="button" class="btn btn-dark" data-rm-ir="3">Ya transferí</button></div>
+          <button type="button" class="rm-volver" data-rm-ir="1">Volver</button>`;
+      }
 
-        <p class="rm-step">3 · Subí el comprobante</p>
-        <form id="rm-form" novalidate>
-          <div class="field"><label for="rm-nombre">Tu nombre</label><input type="text" id="rm-nombre" autocomplete="name" required /></div>
-          <div class="field">
-            <span class="label">Comprobante (foto o PDF, hasta 5 MB)</span>
-            <div class="file-pick">
-              <input type="file" id="rm-archivo" accept="image/*,application/pdf" required />
-              <label for="rm-archivo" class="btn btn-light btn-small" style="margin:0;font-family:var(--caps);font-size:11px;letter-spacing:.16em;color:var(--ink)">Elegir archivo</label>
-              <span class="file-name" id="rm-archivo-nombre">Ningún archivo elegido</span>
+      if (rm.paso === 3) {
+        cuerpo = `
+          <p class="rm-step">Último paso: tu comprobante</p>
+          <form id="rm-form" novalidate>
+            <div class="field"><label for="rm-nombre">Tu nombre</label><input type="text" id="rm-nombre" autocomplete="name" required /></div>
+            <div class="field">
+              <div class="file-pick">
+                <input type="file" id="rm-archivo" accept="image/*,application/pdf" required />
+                <label for="rm-archivo" class="btn btn-light btn-small" style="margin:0;font-family:var(--caps);font-size:11px;letter-spacing:.16em;color:var(--ink)">Adjuntar comprobante</label>
+                <span class="file-name" id="rm-archivo-nombre">Foto o PDF</span>
+              </div>
             </div>
-          </div>
-          <div class="field"><label for="rm-mensaje">Mensaje (opcional)</label><textarea id="rm-mensaje"></textarea></div>
-          <button type="submit" class="btn btn-dark btn-block" style="margin-top:20px">Enviar comprobante</button>
-          <div id="rm-msg" class="form-msg hidden" role="status"></div>
-        </form>`;
+            <button type="button" class="rm-moneda" data-rm-msj style="margin-top:14px">Agregar un mensaje</button>
+            <div class="field hidden" id="rm-msj-box" style="margin-top:10px"><textarea id="rm-mensaje" aria-label="Mensaje (opcional)" placeholder="Tu mensaje para nosotros (opcional)"></textarea></div>
+            <div class="rm-acciones"><button type="submit" class="btn btn-dark">Enviar</button></div>
+            <div id="rm-msg" class="form-msg hidden" role="status"></div>
+          </form>
+          <button type="button" class="rm-volver" data-rm-ir="2">Volver</button>`;
+      }
+
+      $("#rm-box").innerHTML = `
+        <button type="button" class="modal-x" data-rm-cerrar aria-label="Cerrar">×</button>
+        <div class="rm-head">
+          <div class="prod-ico">${ico}</div>
+          <h3 id="rm-titulo">${titulo}</h3>
+          <p class="hint" style="margin:4px 0 0">${sub}</p>
+          <div class="rm-pasos" aria-label="Paso ${rm.paso} de 3">${[1, 2, 3].map(n => `<span class="${n <= rm.paso ? "on" : ""}"></span>`).join("")}</div>
+        </div>
+        ${cuerpo}`;
     }
 
     function abrirModal(p) {
-      Object.assign(rm, { p, modo: "total", moneda: "ARS", pct: 50, otro: "" });
+      Object.assign(rm, { p, paso: 1, modo: "total", moneda: "ARS", pct: 50, otro: "" });
       pintarModal();
       $("#rm").classList.remove("hidden");
       document.body.style.overflow = "hidden";
@@ -1796,47 +1712,60 @@
     function initCatalogo() {
       $("#cat-filtros").addEventListener("click", e => {
         const b = e.target.closest("[data-cat]"); if (!b) return;
-        catalogo.filtro = b.dataset.cat; pintarCatalogo();
+        catalogo.filtro = b.dataset.cat; catalogo.expandido = false; pintarCatalogo();
       });
       $("#cat-mas").addEventListener("click", e => {
-        if (!e.target.closest("[data-cat-mas]")) return;
-        catalogo.expandido = true; pintarCatalogo();
+        if (e.target.closest("[data-cat-mas]")) { catalogo.expandido = true; pintarCatalogo(); }
+        if (e.target.closest("[data-cat-menos]")) {
+          catalogo.expandido = false; pintarCatalogo();
+          $("#catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
       $("#cat-grid").addEventListener("click", e => {
         const b = e.target.closest("[data-regalar]"); if (!b) return;
         abrirModal(catalogo.productos[Number(b.dataset.regalar)]);
       });
+      $("[data-aporte-libre]").addEventListener("click", () => abrirModal(null));
+
       const modal = $("#rm");
-      modal.addEventListener("click", e => {
-        if (e.target === modal || e.target.closest("[data-rm-cerrar]")) return cerrarModal();
+      modal.addEventListener("click", async e => {
         const t = e.target;
+        if (t === modal || t.closest("[data-rm-cerrar]")) return cerrarModal();
         if (t.closest("[data-pct]")) { rm.pct = Number(t.closest("[data-pct]").dataset.pct); pintarModal(); return; }
         if (t.closest("[data-rm-moneda]")) { rm.moneda = rm.moneda === "USD" ? "ARS" : "USD"; rm.otro = ""; pintarModal(); return; }
+        if (t.closest("[data-rm-msj]")) { t.closest("[data-rm-msj]").classList.add("hidden"); $("#rm-msj-box").classList.remove("hidden"); $("#rm-mensaje").focus(); return; }
+        const ir = t.closest("[data-rm-ir]");
+        if (ir) {
+          const destino = Number(ir.dataset.rmIr);
+          if (destino === 2 && rm.paso === 1 && !(montoRegalo() > 0)) { toast("Elegí cuánto querés regalar."); return; }
+          rm.paso = destino; pintarModal(); $("#rm-box").scrollTop = 0; return;
+        }
+        const cta = rm.moneda === "USD" ? CONFIG.cuentas.usd : CONFIG.cuentas.ars;
         const cp = t.closest("[data-rm-copiar]");
         if (cp) {
-          const cta = rm.moneda === "USD" ? CONFIG.cuentas.usd : CONFIG.cuentas.ars;
           const k = cp.dataset.rmCopiar;
-          copiar(k === "monto" ? String(montoRegalo()) : k === "alias" ? cta.alias : (cta.cbu || cta.cvu));
+          await copiar(k === "monto" ? String(montoRegalo()) : k === "alias" ? cta.alias : (cta.cbu || cta.cvu));
           cp.textContent = "Copiado ✓";
-          setTimeout(() => { cp.textContent = k === "monto" ? "Copiar monto" : "Copiar"; }, 1800);
+          setTimeout(() => { cp.textContent = "Copiar"; }, 1800);
           return;
         }
         if (t.closest("[data-rm-mp]")) {
-          copiar((rm.moneda === "USD" ? CONFIG.cuentas.usd : CONFIG.cuentas.ars).alias);
+          await copiar(cta.alias);
           toast("Alias copiado. En Mercado Pago tocá «Transferir» y pegalo.", 4000);
+          setTimeout(abrirMercadoPago, 600);
         }
       });
       modal.addEventListener("change", e => {
         if (e.target.name === "rm-modo") { rm.modo = e.target.value; pintarModal(); }
         if (e.target.id === "rm-archivo") {
           const f = e.target.files[0];
-          $("#rm-archivo-nombre").textContent = f ? f.name : "Ningún archivo elegido";
+          $("#rm-archivo-nombre").textContent = f ? f.name : "Foto o PDF";
         }
       });
       modal.addEventListener("input", e => {
-        if (e.target.id === "rm-otro" || e.target.id === "rm-usd") {
+        if (e.target.id === "rm-otro") {
           rm.otro = e.target.value;
-          const m = $("#rm-monto"); if (m) { const v = montoRegalo(); m.textContent = v > 0 ? pesos(v) : "—"; }
+          const m = $("#rm-monto"); if (m) m.textContent = montoTexto();
         }
       });
       document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.classList.contains("hidden")) cerrarModal(); });
@@ -1846,7 +1775,6 @@
         const nombre = $("#rm-nombre").value.trim();
         const archivo = $("#rm-archivo").files[0];
         const monto = montoRegalo();
-        if (!(monto > 0)) { mostrarMsg(msg, "Elegí cuánto querés regalar."); return; }
         if (!nombre || !archivo) { mostrarMsg(msg, "Completá tu nombre y adjuntá el comprobante."); return; }
         if (archivo.size > 5 * 1024 * 1024) { mostrarMsg(msg, "El archivo pesa más de 5 MB. Probá con una captura de pantalla."); return; }
         if (!CONFIG.appsScriptUrl) { mostrarMsg(msg, "El envío de comprobantes se habilita muy pronto. ¡Gracias de corazón!"); return; }
@@ -1854,8 +1782,8 @@
         btn.disabled = true; btn.textContent = "Enviando…";
         try {
           const base64 = await leerArchivo(archivo);
-          const total = rm.moneda === "ARS" && rm.modo === "total";
-          await enviar({ tipo: "regalo", producto: rm.p.producto, modo: total ? "total" : "parcial",
+          const total = !!rm.p && rm.moneda === "ARS" && rm.modo === "total";
+          await enviar({ tipo: "regalo", producto: rm.p ? rm.p.producto : "", modo: total ? "total" : "parcial",
                          nombre, moneda: rm.moneda, monto, mensaje: $("#rm-mensaje").value,
                          archivo: { nombre: archivo.name, tipo: archivo.type, base64 } });
           if (total) { rm.p.reservado = true; pintarCatalogo(); }
@@ -1869,7 +1797,7 @@
             </div>`;
         } catch (err) {
           mostrarMsg(msg, "No pudimos enviar el comprobante. Probá de nuevo en un rato.");
-          btn.disabled = false; btn.textContent = "Enviar comprobante";
+          btn.disabled = false; btn.textContent = "Enviar";
         }
       });
       cargarCatalogo();
