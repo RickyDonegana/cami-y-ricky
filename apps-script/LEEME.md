@@ -28,3 +28,10 @@ La primera vez que alguien confirme o mande un comprobante, se crean solas las p
 ## Si cambian el código más adelante
 
 Después de pegar una versión nueva: **Implementar → Administrar implementaciones → editar (lápiz) → Versión: Nueva versión → Implementar**. Así la URL sigue siendo la misma.
+
+## Catálogo de regalos para la casa
+
+- La lista se edita en la pestaña **Catálogo** de la planilla: Categoría, Producto, Precio, Foto (link https, opcional) y Visible (Sí/No).
+- Cada comprobante queda en **Regalos** con la columna **Regalo** (producto o "Aporte libre") y **Tipo** (Completo, Parcial o Aporte libre).
+- Cuando lo aprobado de un producto llega al precio, el producto desaparece de la página. Si alguien mandó el comprobante para regalarlo completo y está Pendiente, aparece como "Reservado".
+- Solo transferencias al alias o CVU: nunca links de pago ni checkout (cobran comisión).

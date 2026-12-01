@@ -299,9 +299,43 @@
     footer { border-top: 1px solid var(--line-2); padding: 64px 20px 56px; text-align: center; }
     footer .names { font-family: var(--script); font-size: 52px; line-height: 1.1; margin: 0; }
 
+
+    /* ---------- Catálogo de regalos para la casa ---------- */
+    .cat-filtros { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 24px 0 18px; }
+    .cat-filtros button, .chips button { border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-family: var(--caps); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; padding: 9px 13px; cursor: pointer; }
+    .cat-filtros button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .prod { border: 1px solid var(--line); background: var(--paper); padding: 18px 12px 14px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .prod-ico { width: 76px; height: 76px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--line); background: #fff; margin-bottom: 12px; overflow: hidden; }
+    .prod-ico svg { width: 38px; height: 38px; }
+    .prod-ico img { width: 100%; height: 100%; object-fit: cover; }
+    .prod h4 { font-family: var(--display); font-weight: 500; font-size: 19px; line-height: 1.15; margin: 0 0 4px; }
+    .prod .precio { font-size: 15px; color: var(--muted); }
+    .prod .mini-bar { height: 3px; background: var(--line-2); width: 100%; margin: 10px 0 4px; }
+    .prod .mini-bar > div { height: 100%; background: var(--ink); }
+    .prod .falta { font-size: 13px; color: var(--muted); }
+    .prod .btn { margin-top: auto; width: 100%; }
+    .prod .prod-pie { margin-top: 14px; width: 100%; }
+    .prod.reservado .prod-ico, .prod.reservado h4, .prod.reservado .precio { opacity: .45; }
+    .badge { display: inline-block; font-family: var(--caps); font-size: 9px; letter-spacing: .18em; border: 1px solid var(--ink); padding: 6px 10px; }
+    .cat-vacio { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 18px 0; }
+    @media (min-width: 700px) { .cat-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } .prod h4 { font-size: 21px; } }
+
+    .modal { position: fixed; inset: 0; z-index: 70; background: rgba(20,20,20,.55); display: flex; align-items: flex-end; justify-content: center; }
+    .modal-box { position: relative; background: var(--paper); width: 100%; max-width: 520px; max-height: 92vh; overflow: auto; padding: 30px 20px 24px; border-top: 1px solid var(--ink); }
+    .modal-x { position: absolute; top: 6px; right: 8px; background: none; border: 0; font-size: 30px; line-height: 1; padding: 6px 10px; cursor: pointer; color: var(--ink); }
+    .rm-head { text-align: center; }
+    .rm-head .prod-ico { margin: 0 auto 10px; }
+    .rm-head h3 { font-family: var(--display); font-weight: 500; font-size: 30px; margin: 0; }
+    .rm-step { font-family: var(--caps); font-size: 11px; letter-spacing: .18em; margin: 22px 0 10px; padding-top: 18px; border-top: 1px solid var(--line-2); }
+    .rm-monto { font-family: var(--display); font-size: 42px; line-height: 1; text-align: center; margin: 4px 0 2px; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .rm-moneda { background: none; border: 0; padding: 0; margin-top: 12px; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; font-size: 15px; }
+    @media (min-width: 700px) { .modal { align-items: center; } .modal-box { border: 1px solid var(--ink); padding: 34px 32px 28px; } }
+
     /* ---------- Toast ---------- */
     #toast {
-      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); opacity: 0; z-index: 60;
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); opacity: 0; z-index: 80;
       background: var(--ink); color: #fff; padding: 12px 18px; font-size: 16px; transition: opacity .25s, transform .25s; pointer-events: none; max-width: calc(100% - 32px); text-align: center;
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -728,7 +762,7 @@
           <div class="sec-num">IV</div>
           <h2 class="sec-title">Regalos</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
-          <p class="phrase">El regalo más lindo es que estés. Si además querés acompañarnos, todo lo que recibamos va a un mismo fondo para celebrar esta fiesta con todos ustedes.</p>
+          <p class="phrase">El regalo más lindo es que estés. Si además querés acompañarnos, todo lo que recibamos va a un mismo fondo para celebrar esta fiesta y empezar juntos nuestra nueva casa.</p>
         </div>
 
         <div class="module-content stack">
@@ -739,6 +773,18 @@
             <div class="fund-bar" role="progressbar" aria-label="Avance del fondo" aria-valuemin="0" aria-valuemax="100" id="fund-bar-wrap"><div id="fund-bar"></div></div>
             <p class="hint" id="fund-pct" style="margin-top:10px">&nbsp;</p>
           </div>
+
+          <div class="card framed" id="catalogo">
+            <div class="center">
+              <p class="caps muted" style="margin:0">Ayudanos a armar nuestra casa</p>
+              <p class="hint" style="max-width:520px;margin:10px auto 0">Arrancamos de cero en nuestro primer hogar. Elegí algo para regalarnos completo o aportá una parte. Todo suma al mismo fondo y lo usamos para lo que más necesitemos en esta nueva etapa.</p>
+            </div>
+            <div class="cat-filtros" id="cat-filtros" aria-label="Categorías"></div>
+            <div class="cat-grid" id="cat-grid"></div>
+            <div class="center" id="cat-mas" style="margin-top:18px"></div>
+          </div>
+
+          <p class="caps muted center" style="margin-top:28px;margin-bottom:0;font-size:12px;letter-spacing:.18em">¿Preferís hacer un aporte libre?</p>
 
           <div class="grid-2">
             <div class="card framed">
@@ -929,6 +975,10 @@
     <p class="caps muted" style="margin-top:28px">17 · 04 · 2027 · General Rodríguez</p>
   </footer>
 
+  <div class="modal hidden" id="rm" role="dialog" aria-modal="true" aria-labelledby="rm-titulo">
+    <div class="modal-box" id="rm-box"></div>
+  </div>
+
   <div id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1001,6 +1051,50 @@
       mesas: { cantidad: 14, url: "" },
 
       // Fotos de la preboda: lista de rutas o links a las imágenes
+      // Catálogo para la casa. La lista real se edita en la planilla (pestaña "Catálogo");
+      // esta copia solo se usa si la planilla no responde.
+      catalogo: [
+        ["Cocina", "Pava eléctrica", 50000],
+        ["Cocina", "Tostadora", 45000],
+        ["Cocina", "Licuadora", 80000],
+        ["Cocina", "Minipimer", 60000],
+        ["Cocina", "Batidora de mano", 50000],
+        ["Cocina", "Cafetera", 90000],
+        ["Cocina", "Freidora de aire", 150000],
+        ["Cocina", "Microondas", 200000],
+        ["Cocina", "Horno eléctrico", 220000],
+        ["Cocina", "Batería de ollas", 200000],
+        ["Cocina", "Set de sartenes", 80000],
+        ["Cocina", "Set de cuchillos", 50000],
+        ["Cocina", "Utensilios de cocina", 30000],
+        ["Cocina", "Tablas de picar", 25000],
+        ["Cocina", "Fuentes para horno", 45000],
+        ["Cocina", "Frascos y tuppers herméticos", 35000],
+        ["Cocina", "Secaplatos", 30000],
+        ["Vajilla", "Vajilla 24 piezas", 100000],
+        ["Vajilla", "Cubiertos 24 piezas", 70000],
+        ["Vajilla", "Copas x6", 35000],
+        ["Vajilla", "Vasos x12", 30000],
+        ["Vajilla", "Tazas x6", 30000],
+        ["Dormitorio", "Juego de sábanas", 60000],
+        ["Dormitorio", "Acolchado", 80000],
+        ["Dormitorio", "Almohadas x2", 50000],
+        ["Dormitorio", "Manta pie de cama", 35000],
+        ["Dormitorio", "Veladores x2", 70000],
+        ["Baño", "Toallas y toallones", 50000],
+        ["Baño", "Set de accesorios de baño", 35000],
+        ["Baño", "Cortina y alfombra de baño", 30000],
+        ["Living", "Mesa ratona", 150000],
+        ["Living", "Rack de TV", 200000],
+        ["Living", "Almohadones", 40000],
+        ["Living", "Alfombra", 120000],
+        ["Living", "Espejo", 80000],
+        ["Living", "Lámpara de pie", 90000],
+        ["Limpieza", "Aspiradora", 160000],
+        ["Limpieza", "Plancha a vapor", 40000],
+        ["Limpieza", "Tender de ropa", 45000],
+        ["Limpieza", "Kit de limpieza", 35000]
+      ],
       fotosPreboda: [],
 
       // Álbum compartido (Google Fotos) para el día de la boda
@@ -1536,7 +1630,249 @@
         }
       });
 
-      cargarFondo();
+      initCatalogo();
+    }
+
+
+    /* ---------- Catálogo para la casa ---------- */
+    const ICONOS = {"lightning": "<path d=\"M213.84,118.63a6,6,0,0,0-3.73-4.25L150.88,92.17l15-75a6,6,0,0,0-10.27-5.27l-112,120a6,6,0,0,0,2.28,9.71l59.23,22.21-15,75a6,6,0,0,0,3.14,6.52A6.07,6.07,0,0,0,96,246a6,6,0,0,0,4.39-1.91l112-120A6,6,0,0,0,213.84,118.63ZM106,220.46l11.85-59.28a6,6,0,0,0-3.77-6.8l-55.6-20.85,91.46-98L138.12,94.82a6,6,0,0,0,3.77,6.8l55.6,20.85Z\"/>", "egg-crack": "<path d=\"M185,60.67C167.18,34,145.87,18,128,18S88.82,34,71,60.67C52.57,88.32,42,121.61,42,152a86,86,0,0,0,172,0C214,121.61,203.43,88.32,185,60.67ZM128,226a74.09,74.09,0,0,1-74-74c0-28.08,9.84-58.94,27-84.67C96.11,44.65,114.56,30,128,30c10.52,0,24.12,9,36.78,23.77L123.52,100a6,6,0,0,0,3,9.82L153,116.43l-6.87,34.39a6,6,0,0,0,4.7,7.06A6.08,6.08,0,0,0,152,158a6,6,0,0,0,5.87-4.82l8-40a6,6,0,0,0-4.42-7l-22.37-5.59,33.2-37.2q1.36,1.92,2.72,3.94c17.15,25.73,27,56.59,27,84.67A74.09,74.09,0,0,1,128,226Z\"/>", "coffee-bean": "<path d=\"M210.34,45.66C194,29.35,170,22.87,142.79,27.42,116.28,31.83,89.71,46.24,68,68s-36.14,48.3-40.56,74.81C22.87,170,29.35,194,45.66,210.34,58.57,223.25,76.29,230,96.64,230a101.59,101.59,0,0,0,16.57-1.41c26.51-4.42,53.08-18.83,74.82-40.56s36.14-48.31,40.56-74.82C233.13,86,226.65,62,210.34,45.66ZM76.46,76.46C101.52,51.4,132.46,38,159.18,38c12.58,0,24.22,3,33.87,9.12a108,108,0,0,0-34.71,18c-18.82,14.86-31,35.62-36.22,61.71C112,177.35,75.18,194,52,199.5,26.3,170.42,36.83,116.09,76.46,76.46ZM179.54,179.54C142.68,216.4,93.1,228.1,63,208.91a108,108,0,0,0,34.71-18c18.82-14.86,31-35.62,36.22-61.71C144,78.65,180.82,62,204.05,56.5,229.7,85.59,219.17,139.91,179.54,179.54Z\"/>", "fire": "<path d=\"M181.92,153A55.58,55.58,0,0,1,137,197.92a7,7,0,0,1-1,.08,6,6,0,0,1-1-11.92c17.38-2.92,32.13-17.68,35.08-35.08a6,6,0,1,1,11.84,2ZM214,144a86,86,0,0,1-172,0c0-27.47,10.85-55.61,32.25-83.64a6,6,0,0,1,9-.67l26.34,25.56,23.09-63.31a6,6,0,0,1,9.47-2.56C163.72,37.33,214,85.4,214,144Zm-12,0c0-48.4-38.65-89.84-61.07-109.8L117.64,98.06a6,6,0,0,1-9.82,2.25l-28-27.22C62.67,97.13,54,121,54,144a74,74,0,0,0,148,0Z\"/>", "oven": "<path d=\"M208,34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34Zm2,174a2,2,0,0,1-2,2H48a2,2,0,0,1-2-2V48a2,2,0,0,1,2-2H208a2,2,0,0,1,2,2ZM74,76A10,10,0,1,1,84,86,10,10,0,0,1,74,76Zm44,0a10,10,0,1,1,10,10A10,10,0,0,1,118,76Zm44,0a10,10,0,1,1,10,10A10,10,0,0,1,162,76Zm22,30H72a6,6,0,0,0-6,6v72a6,6,0,0,0,6,6H184a6,6,0,0,0,6-6V112A6,6,0,0,0,184,106Zm-6,72H78V118H178Z\"/>", "cooking-pot": "<path d=\"M90,48V16a6,6,0,0,1,12,0V48a6,6,0,0,1-12,0Zm38,6a6,6,0,0,0,6-6V16a6,6,0,0,0-12,0V48A6,6,0,0,0,128,54Zm32,0a6,6,0,0,0,6-6V16a6,6,0,0,0-12,0V48A6,6,0,0,0,160,54Zm91.6,46.8L222,123v61a30,30,0,0,1-30,30H64a30,30,0,0,1-30-30V123L4.4,100.8a6,6,0,0,1,7.2-9.6L34,108V80a6,6,0,0,1,6-6H216a6,6,0,0,1,6,6v28l22.4-16.8a6,6,0,0,1,7.2,9.6ZM210,86H46v98a18,18,0,0,0,18,18H192a18,18,0,0,0,18-18Z\"/>", "knife": "<path d=\"M230.46,33.55a25.81,25.81,0,0,0-36.49,0L19.76,207.82a6,6,0,0,0,2.89,10.09A158.88,158.88,0,0,0,58.39,222c32.57,0,65.17-10.1,95.87-29.91,31.49-20.32,49.72-43.39,50.48-44.36a6,6,0,0,0-.49-7.94L182.49,118l48-48A25.86,25.86,0,0,0,230.46,33.55Zm-38.6,110.82A221,221,0,0,1,147.75,182C111.5,205.4,74,214.23,36.23,208.32L146,98.5ZM222,61.56l-48,48L154.49,90l48-48A13.81,13.81,0,0,1,222,61.56Z\"/>", "chef-hat": "<path d=\"M238,112a54.06,54.06,0,0,0-54-54,54.6,54.6,0,0,0-6.52.4,54,54,0,0,0-99,0A54.6,54.6,0,0,0,72,58,54,54,0,0,0,50,161.3V208a14,14,0,0,0,14,14H192a14,14,0,0,0,14-14V161.3A54.07,54.07,0,0,0,238,112Zm-44,96a2,2,0,0,1-2,2H64a2,2,0,0,1-2-2V165.06A54,54,0,0,0,72,166H184a54,54,0,0,0,10-.94Zm-10-54H167.69l6.13-24.54a6,6,0,1,0-11.64-2.92L155.31,154H134V128a6,6,0,0,0-12,0v26H100.69l-6.87-27.46a6,6,0,0,0-11.64,2.92L88.31,154H72a42,42,0,0,1,0-84c1,0,2,0,2.92.11A54.63,54.63,0,0,0,74,80a6,6,0,0,0,12,0,42,42,0,0,1,84,0,6,6,0,0,0,12,0,54.63,54.63,0,0,0-.92-9.89c1-.06,1.94-.11,2.92-.11a42,42,0,0,1,0,84Z\"/>", "carrot": "<path d=\"M232,66H198.48l29.76-29.76a6,6,0,1,0-8.48-8.48L190,57.52V24a6,6,0,0,0-12,0V60.15a62,62,0,0,0-77.8,8l0,0h0C60.17,107.4,30.05,201.45,27.38,210a14,14,0,0,0,18.67,18.67c8.5-2.67,102.62-32.81,141.79-72.77a62,62,0,0,0,8-77.84H232a6,6,0,0,0,0-12Zm-52.69,81.41C170,157,157,166,142.69,174.24l-26.46-26.47a6,6,0,1,0-8.49,8.49l24,24c-41.69,22-89,36.82-89.73,37a6.57,6.57,0,0,0-1.06.44,2,2,0,0,1-2.7-2.7A6.57,6.57,0,0,0,38.7,214C39,213,67.55,121.72,104.48,81l35.27,35.26a6,6,0,1,0,8.48-8.48l-35.1-35.1a50,50,0,0,1,66.18,74.74Z\"/>", "bowl-food": "<path d=\"M224,106H213.77a86,86,0,0,0-171.54,0H32a6,6,0,0,0-6,6,102.35,102.35,0,0,0,56,91.06V208a14,14,0,0,0,14,14h64a14,14,0,0,0,14-14v-4.94A102.35,102.35,0,0,0,230,112,6,6,0,0,0,224,106ZM174.24,54.29a74.15,74.15,0,0,1,8.15,7.6A85.89,85.89,0,0,0,130.84,106H97.34A74.24,74.24,0,0,1,168,54C170.08,54,172.17,54.11,174.24,54.29ZM190.3,72.14A73.49,73.49,0,0,1,201.74,106H144.48A73.89,73.89,0,0,1,190.3,72.14ZM128,38a73.68,73.68,0,0,1,26.8,5,86.32,86.32,0,0,0-69.94,63H54.26A74.09,74.09,0,0,1,128,38Zm37.5,155.84a6,6,0,0,0-3.5,5.46V208a2,2,0,0,1-2,2H96a2,2,0,0,1-2-2v-8.7a6,6,0,0,0-3.5-5.46A90.35,90.35,0,0,1,38.2,118H217.8A90.35,90.35,0,0,1,165.5,193.84Z\"/>", "jar": "<path d=\"M182,50.48V32a14,14,0,0,0-14-14H88A14,14,0,0,0,74,32V50.48A38.05,38.05,0,0,0,42,88V200a38,38,0,0,0,38,38h96a38,38,0,0,0,38-38V88A38.05,38.05,0,0,0,182,50.48ZM170,32V50H150V30h18A2,2,0,0,1,170,32ZM118,50V30h20V50ZM88,30h18V50H86V32A2,2,0,0,1,88,30ZM202,200a26,26,0,0,1-26,26H80a26,26,0,0,1-26-26V88A26,26,0,0,1,80,62h96a26,26,0,0,1,26,26Z\"/>", "drop": "<path d=\"M172.53,49.06a252.86,252.86,0,0,0-41.09-38,6,6,0,0,0-6.88,0,252.86,252.86,0,0,0-41.09,38C56.34,80.26,42,113.09,42,144a86,86,0,0,0,172,0C214,113.09,199.66,80.26,172.53,49.06ZM128,218a74.09,74.09,0,0,1-74-74c0-59.62,59-108.93,74-120.51C143,35.07,202,84.38,202,144A74.09,74.09,0,0,1,128,218Zm53.92-65A55.58,55.58,0,0,1,137,197.92a7,7,0,0,1-1,.08,6,6,0,0,1-1-11.92c17.38-2.92,32.13-17.68,35.08-35.08a6,6,0,1,1,11.84,2Z\"/>", "fork-knife": "<path d=\"M74,88V40a6,6,0,0,1,12,0V88a6,6,0,0,1-12,0ZM214,40V224a6,6,0,0,1-12,0V174H152a6,6,0,0,1-6-6c0-4.41.68-108.25,59.64-133.51A6,6,0,0,1,214,40ZM202,50c-36.79,24.29-42.82,91.48-43.81,112H202ZM117.92,39a6,6,0,1,0-11.84,2L114,88.48a34,34,0,0,1-68,0L53.92,41a6,6,0,0,0-11.84-2l-8,48A6.61,6.61,0,0,0,34,88a46.06,46.06,0,0,0,40,45.6V224a6,6,0,0,0,12,0V133.6A46.06,46.06,0,0,0,126,88a6.61,6.61,0,0,0-.08-1Z\"/>", "wine": "<path d=\"M203.41,104.23,181.64,30.3a6,6,0,0,0-5.75-4.3H80.11a6,6,0,0,0-5.75,4.3L52.59,104.23a61.48,61.48,0,0,0,16.87,62.65A85.35,85.35,0,0,0,122,189.77V234H88a6,6,0,1,0,0,12h80a6,6,0,1,0,0-12H134V189.77a85.38,85.38,0,0,0,52.54-22.89A61.48,61.48,0,0,0,203.41,104.23ZM84.6,38h86.8l20.51,69.63c.26.9.5,1.8.71,2.7-22.54,9.07-48.17-.73-61.91-7.68C104.1,89.17,83.48,88.34,68.83,91.52Zm93.75,120.11a73.67,73.67,0,0,1-100.7,0,49.53,49.53,0,0,1-13.56-50.48l.74-2.51c12.34-4.46,32.26-6.05,60.46,8.23,11,5.55,28.65,12.64,47.52,12.64A65.56,65.56,0,0,0,194,122.62,49.22,49.22,0,0,1,178.35,158.11Z\"/>", "pint-glass": "<path d=\"M204.49,28A6,6,0,0,0,200,26H56a6,6,0,0,0-6,6.71l23.16,193A14,14,0,0,0,87.1,238h81.8a14,14,0,0,0,13.9-12.33L206,32.71A6,6,0,0,0,204.49,28ZM193.24,38l-3.36,28H66.12L62.76,38ZM170.89,224.24a2,2,0,0,1-2,1.76H87.1a2,2,0,0,1-2-1.76L67.56,78H188.44Z\"/>", "coffee": "<path d=\"M82,56V24a6,6,0,0,1,12,0V56a6,6,0,0,1-12,0Zm38,6a6,6,0,0,0,6-6V24a6,6,0,0,0-12,0V56A6,6,0,0,0,120,62Zm32,0a6,6,0,0,0,6-6V24a6,6,0,0,0-12,0V56A6,6,0,0,0,152,62Zm94,58v8a38,38,0,0,1-36.94,38,94.55,94.55,0,0,1-31.13,44H208a6,6,0,0,1,0,12H32a6,6,0,0,1,0-12H62.07A94.34,94.34,0,0,1,26,136V88a6,6,0,0,1,6-6H208A38,38,0,0,1,246,120Zm-44,16V94H38v42a82.27,82.27,0,0,0,46.67,74h70.66A82.27,82.27,0,0,0,202,136Zm32-16a26,26,0,0,0-20-25.29V136a93.18,93.18,0,0,1-1.69,17.64A26,26,0,0,0,234,128Z\"/>", "bed": "<path d=\"M216,74H30V48a6,6,0,0,0-12,0V208a6,6,0,0,0,12,0V174H242v34a6,6,0,0,0,12,0V112A38,38,0,0,0,216,74ZM30,86h76v76H30Zm88,76V86h98a26,26,0,0,1,26,26v50Z\"/>", "cloud": "<path d=\"M160,42A86.11,86.11,0,0,0,82.43,90.88,62,62,0,1,0,72,214h88a86,86,0,0,0,0-172Zm0,160H72a50,50,0,0,1,0-100,50.67,50.67,0,0,1,5.91.35A85.61,85.61,0,0,0,74,128a6,6,0,0,0,12,0,74,74,0,1,1,74,74Z\"/>", "couch": "<path d=\"M238,107.37V72a14,14,0,0,0-14-14H32A14,14,0,0,0,18,72v35.37A14,14,0,0,0,10,120v48a14,14,0,0,0,14,14H34v18a6,6,0,0,0,12,0V182H210v18a6,6,0,0,0,12,0V182h10a14,14,0,0,0,14-14V120A14,14,0,0,0,238,107.37ZM226,72v34H216a14,14,0,0,0-14,14v18H134V70h90A2,2,0,0,1,226,72ZM32,70h90v68H54V120a14,14,0,0,0-14-14H30V72A2,2,0,0,1,32,70Zm202,98a2,2,0,0,1-2,2H24a2,2,0,0,1-2-2V120a2,2,0,0,1,2-2H40a2,2,0,0,1,2,2v24a6,6,0,0,0,6,6H208a6,6,0,0,0,6-6V120a2,2,0,0,1,2-2h16a2,2,0,0,1,2,2Z\"/>", "shirt-folded": "<path d=\"M200,42H178.48L164.25,27.76A6,6,0,0,0,160,26H96a6,6,0,0,0-4.25,1.76L77.52,42H56A14,14,0,0,0,42,56V208a14,14,0,0,0,14,14H200a14,14,0,0,0,14-14V56A14,14,0,0,0,200,42ZM128,69.18,107.21,38h41.58Zm32.93-27.76L170,50.49V104a2,2,0,0,1-3.25,1.56L135.93,78.92ZM86,50.49l9.07-9.07,25,37.5L89.25,105.54A2,2,0,0,1,86,104ZM54,208V56a2,2,0,0,1,2-2H74v50a13.87,13.87,0,0,0,8.06,12.68A14.11,14.11,0,0,0,88,118,13.87,13.87,0,0,0,97,114.74l.08-.07,25-21.56V210H56A2,2,0,0,1,54,208Zm148,0a2,2,0,0,1-2,2H134V93.11l25,21.56.08.07A13.87,13.87,0,0,0,168,118a14.08,14.08,0,0,0,6-1.35A13.87,13.87,0,0,0,182,104V54h18a2,2,0,0,1,2,2Z\"/>", "lamp": "<path d=\"M245.51,149.64l-48-112A6,6,0,0,0,192,34H64a6,6,0,0,0-5.51,3.64l-48,112A6,6,0,0,0,16,158H122v52H96a6,6,0,0,0,0,12h64a6,6,0,0,0,0-12H134V158h60v34a6,6,0,0,0,12,0V158h34a6,6,0,0,0,5.51-8.36ZM25.1,146,68,46H188L230.9,146Z\"/>", "towel": "<path d=\"M200,26H72A22,22,0,0,0,50,48V216a14,14,0,0,0,14,14H176a14,14,0,0,0,14-14V48a10,10,0,0,1,20,0V152a6,6,0,0,0,12,0V48A22,22,0,0,0,200,26ZM72,38H180.41A21.84,21.84,0,0,0,178,48V186H62V48A10,10,0,0,1,72,38ZM176,218H64a2,2,0,0,1-2-2V198H178v18A2,2,0,0,1,176,218Z\"/>", "hand-soap": "<path d=\"M182,98.48V88a30,30,0,0,0-30-30H134V30h34a10,10,0,0,1,10,10,6,6,0,0,0,12,0,22,22,0,0,0-22-22H104a6,6,0,0,0,0,12h18V58H104A30,30,0,0,0,74,88V98.48A38.05,38.05,0,0,0,42,136v80a14,14,0,0,0,14,14H200a14,14,0,0,0,14-14V136A38.05,38.05,0,0,0,182,98.48ZM104,70h48a18,18,0,0,1,18,18V98H86V88A18,18,0,0,1,104,70Zm98,146a2,2,0,0,1-2,2H56a2,2,0,0,1-2-2V136a26,26,0,0,1,26-26h96a26,26,0,0,1,26,26Z\"/>", "shower": "<path d=\"M62,236a10,10,0,1,1-10-10A10,10,0,0,1,62,236Zm22-42a10,10,0,1,0,10,10A10,10,0,0,0,84,194Zm-64,0a10,10,0,1,0,10,10A10,10,0,0,0,20,194Zm32-32a10,10,0,1,0,10,10A10,10,0,0,0,52,162ZM254,40a6,6,0,0,1-6,6H218.49l-28.9,28.89L167.83,202.32a14,14,0,0,1-23.71,7.57l-98-98a14,14,0,0,1,7.6-23.71l127.4-21.76,30.65-30.65A6,6,0,0,1,216,34h32A6,6,0,0,1,254,40ZM176.66,79.34,55.7,100a2,2,0,0,0-1.11,3.39l98,98a2,2,0,0,0,3.39-1.09Z\"/>", "table": "<path d=\"M224,50H32a6,6,0,0,0-6,6V192a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V56A6,6,0,0,0,224,50ZM38,110H82v36H38Zm56,0H218v36H94ZM218,62V98H38V62ZM38,192V158H82v36H40A2,2,0,0,1,38,192Zm178,2H94V158H218v34A2,2,0,0,1,216,194Z\"/>", "television": "<path d=\"M216,66H142.48l37.76-37.76a6,6,0,0,0-8.48-8.48L128,63.51,84.24,19.76a6,6,0,1,0-8.48,8.48L113.52,66H40A14,14,0,0,0,26,80V200a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V80A14,14,0,0,0,216,66ZM38,200V80a2,2,0,0,1,2-2H146V202H40A2,2,0,0,1,38,200Zm180,0a2,2,0,0,1-2,2H158V78h58a2,2,0,0,1,2,2Zm-20-84a10,10,0,1,1-10-10A10,10,0,0,1,198,116Zm0,48a10,10,0,1,1-10-10A10,10,0,0,1,198,164Z\"/>", "rug": "<path d=\"M200,18a6,6,0,0,0-6,6V42H158V24a6,6,0,0,0-12,0V42H110V24a6,6,0,0,0-12,0V42H62V24a6,6,0,0,0-12,0V232a6,6,0,0,0,12,0V214H98v18a6,6,0,0,0,12,0V214h36v18a6,6,0,0,0,12,0V214h36v18a6,6,0,0,0,12,0V24A6,6,0,0,0,200,18ZM62,54H194V202H62Zm66,120a6,6,0,0,0,5.14-2.91l24-40a6,6,0,0,0,0-6.18l-24-40a6,6,0,0,0-10.28,0l-24,40a6,6,0,0,0,0,6.18l24,40A6,6,0,0,0,128,174Zm0-74.34L145,128l-17,28.34L111,128Z\"/>", "lamp-pendant": "<path d=\"M174,76.05V72a14,14,0,0,0-14-14H134V16a6,6,0,0,0-12,0V58H96A14,14,0,0,0,82,72v4A109.76,109.76,0,0,0,18,176a6,6,0,0,0,6,6H90v2a38,38,0,0,0,76,0v-2h66a6,6,0,0,0,6-6A109.76,109.76,0,0,0,174,76.05ZM154,184a26,26,0,0,1-52,0v-2h52ZM30.18,170A97.76,97.76,0,0,1,90.31,85.51,6,6,0,0,0,94,80V72a2,2,0,0,1,2-2h64a2,2,0,0,1,2,2v8a6,6,0,0,0,3.69,5.54A97.76,97.76,0,0,1,225.82,170Z\"/>", "wind": "<path d=\"M182,184a30,30,0,0,1-30,30c-12.9,0-25.36-8.38-29.63-19.92a6,6,0,0,1,11.26-4.16C136.13,196.69,144.2,202,152,202a18,18,0,0,0,0-36H40a6,6,0,0,1,0-12H152A30,30,0,0,1,182,184ZM150,72a30,30,0,0,0-30-30c-12.9,0-25.36,8.38-29.63,19.92a6,6,0,1,0,11.26,4.16C104.13,59.31,112.2,54,120,54a18,18,0,0,1,0,36H24a6,6,0,0,0,0,12h96A30,30,0,0,0,150,72Zm58,2c-12.9,0-25.36,8.38-29.63,19.92a6,6,0,1,0,11.26,4.16C192.13,91.31,200.2,86,208,86a18,18,0,0,1,0,36H32a6,6,0,0,0,0,12H208a30,30,0,0,0,0-60Z\"/>", "coat-hanger": "<path d=\"M240.37,172.8,138,96l25.59-19.2A6,6,0,0,0,166,72a38,38,0,1,0-76,0,6,6,0,0,0,12,0,26,26,0,0,1,51.82-2.88l-29.32,22-.21.16L15.63,172.8A14,14,0,0,0,24,198H232a14,14,0,0,0,8.39-25.2Zm-6.5,11.83A1.85,1.85,0,0,1,232,186H24a2,2,0,0,1-1.19-3.6L128,103.5l105.17,78.9A1.85,1.85,0,0,1,233.87,184.63Z\"/>", "broom": "<path d=\"M234.62,218.6C211.35,207.29,198,183,198,152V134.7a14,14,0,0,0-8.82-13l-24.89-9.83a10,10,0,0,1-5.59-13L180,45.9a26,26,0,0,0-15-34.33c-12.95-4.83-27.88,1.84-33.31,15l-21,53.11a10,10,0,0,1-13,5.61L72.37,75a13.9,13.9,0,0,0-15.2,3.19C36.49,99.42,26,124.26,26,152a109.53,109.53,0,0,0,30.62,76.16A6,6,0,0,0,61,230H232a6,6,0,0,0,2.62-11.4ZM65.77,86.52a2,2,0,0,1,2.12-.43l25.4,10.29a22,22,0,0,0,28.63-12.32l21-53c3-7.13,11-10.81,18-8.21a14,14,0,0,1,8,18.54l-21.36,53.1A22.05,22.05,0,0,0,159.86,123l24.88,9.83A2,2,0,0,1,186,134.7V152c0,1.34,0,2.65.08,4L52.74,102.61A110.07,110.07,0,0,1,65.77,86.52ZM114.33,218a89.6,89.6,0,0,1-25.5-43.5,6,6,0,1,0-11.62,3A102.87,102.87,0,0,0,97.81,218H63.56A97.56,97.56,0,0,1,38,152a87.42,87.42,0,0,1,8.71-38.86L187.35,169.4c3.15,19.92,11.77,36.66,25,48.6Z\"/>", "gift": "<path d=\"M216,74H174.74a46.41,46.41,0,0,0,6-4.48,27.56,27.56,0,0,0,9.22-20A30.63,30.63,0,0,0,158.5,18a27.56,27.56,0,0,0-20,9.22A57.1,57.1,0,0,0,128,45.76a57.1,57.1,0,0,0-10.48-18.53A27.56,27.56,0,0,0,97.5,18,30.63,30.63,0,0,0,66,49.51a27.56,27.56,0,0,0,9.22,20,45.74,45.74,0,0,0,6,4.48H40A14,14,0,0,0,26,88v32a14,14,0,0,0,14,14h2v66a14,14,0,0,0,14,14H200a14,14,0,0,0,14-14V134h2a14,14,0,0,0,14-14V88A14,14,0,0,0,216,74ZM135.77,63c2.25-12.12,6.29-21.75,11.69-27.85A15.68,15.68,0,0,1,158.86,30h.55A18.6,18.6,0,0,1,178,49.14a15.68,15.68,0,0,1-5.18,11.4C162.1,70,143.92,72.83,134.34,73.65,134.59,70.76,135,67.08,135.77,63ZM83.45,35.45A18.69,18.69,0,0,1,96.59,30h.55a15.68,15.68,0,0,1,11.4,5.18C118,45.9,120.83,64.08,121.65,73.66c-2.89-.25-6.57-.68-10.61-1.43C98.92,70,89.29,65.94,83.19,60.53A15.64,15.64,0,0,1,78,49.14,18.65,18.65,0,0,1,83.45,35.45ZM38,120V88a2,2,0,0,1,2-2h82v36H40A2,2,0,0,1,38,120Zm16,80V134h68v68H56A2,2,0,0,1,54,200Zm148,0a2,2,0,0,1-2,2H134V134h68Zm16-80a2,2,0,0,1-2,2H134V86h82a2,2,0,0,1,2,2Z\"/>", "kettle": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M60 208h136M76 208l14-104h76l14 104M100 104c0-22 12-38 28-38s28 16 28 38M174 124l30-22V78M112 66h32\"/></g>", "toaster": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"36\" y=\"100\" width=\"184\" height=\"100\" rx=\"26\"/><path d=\"M84 100V66h32v34M140 100V66h32v34M68 200v16M188 200v16M220 140h12\"/></g>", "blender": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M80 36h96l-14 124H94z\"/><path d=\"M90 160h76l12 60H78zM176 60h22v60h-26M128 192v.1\"/></g>", "microwave": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"28\" y=\"56\" width=\"200\" height=\"144\" rx=\"12\"/><rect x=\"52\" y=\"80\" width=\"112\" height=\"96\" rx=\"6\"/><path d=\"M196 88v.1M196 116v.1M186 168h20\"/></g>", "pan": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"100\" cy=\"128\" r=\"72\"/><circle cx=\"100\" cy=\"128\" r=\"48\"/><path d=\"M172 128h64\"/></g>", "plate": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"12\"><circle cx=\"128\" cy=\"128\" r=\"96\"/><circle cx=\"128\" cy=\"128\" r=\"58\"/></g>", "pillow": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"12\" stroke-linejoin=\"round\"><path d=\"M44 76c44-18 124-18 168 0 12 36 12 68 0 104-44 18-124 18-168 0-12-36-12-68 0-104z\"/></g>", "mirror": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"12\" stroke-linecap=\"round\"><ellipse cx=\"128\" cy=\"108\" rx=\"64\" ry=\"84\"/><path d=\"M128 192v36M92 228h72M104 72c-14 14-18 32-14 50\"/></g>", "iron": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M28 184h192c0-54-34-94-96-94H92M100 90l12-30h76\"/><path d=\"M68 144h.1\"/></g>"};
+    const ICONO_POR_PALABRA = [
+      ["pava", "kettle"], ["tostadora", "toaster"], ["licuadora", "blender"], ["minipimer", "lightning"],
+      ["batidora", "egg-crack"], ["cafetera", "coffee-bean"], ["freidora", "fire"], ["microondas", "microwave"],
+      ["horno", "oven"], ["olla", "cooking-pot"], ["sarten", "pan"], ["cuchill", "knife"], ["utensilio", "chef-hat"],
+      ["tabla", "carrot"], ["fuente", "bowl-food"], ["frasco", "jar"], ["tupper", "jar"], ["secaplatos", "drop"],
+      ["vajilla", "plate"], ["plato", "plate"], ["cubierto", "fork-knife"], ["copa", "wine"], ["vaso", "pint-glass"],
+      ["taza", "coffee"], ["sabana", "bed"], ["colchon", "bed"], ["acolchado", "cloud"], ["almohadon", "couch"],
+      ["almohada", "pillow"], ["manta", "shirt-folded"], ["velador", "lamp"], ["toalla", "towel"], ["bano", "hand-soap"],
+      ["cortina", "shower"], ["mesa", "table"], ["rack", "television"], ["tv", "television"], ["alfombra", "rug"],
+      ["espejo", "mirror"], ["lampara", "lamp-pendant"], ["aspiradora", "wind"], ["plancha", "iron"],
+      ["tender", "coat-hanger"], ["limpieza", "broom"], ["sillon", "couch"]
+    ];
+    const sinTildes = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    function iconoProducto(p) {
+      if (p.foto && /^https:\/\//.test(p.foto)) return `<img src="${esc(p.foto)}" alt="" loading="lazy" />`;
+      const n = sinTildes(p.producto);
+      const par = ICONO_POR_PALABRA.find(([k]) => n.includes(k));
+      const inner = ICONOS[par ? par[1] : "gift"];
+      return `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${inner}</svg>`;
+    }
+
+    const catalogo = { productos: [], filtro: "Todos", expandido: false };
+
+    function normalizarProducto(p) {
+      const precio = Math.round(Number(p.precio) || 0);
+      return { categoria: String(p.categoria || "Otros"), producto: String(p.producto || ""), precio,
+               foto: String(p.foto || ""), aprobado: Math.max(0, Number(p.aprobado) || 0), reservado: !!p.reservado };
+    }
+
+    function pintarCatalogo() {
+      const lista = catalogo.productos.filter(p => p.producto && p.precio > 0 && p.aprobado < p.precio);
+      const cats = ["Todos", ...new Set(lista.map(p => p.categoria))];
+      if (!cats.includes(catalogo.filtro)) catalogo.filtro = "Todos";
+      $("#cat-filtros").innerHTML = cats.map(c =>
+        `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === catalogo.filtro}">${esc(c)}</button>`).join("");
+      // Los reservados van al final; el resto respeta el orden de la planilla.
+      const vis = lista.filter(p => catalogo.filtro === "Todos" || p.categoria === catalogo.filtro)
+                       .sort((a, b) => Number(a.reservado) - Number(b.reservado));
+      // Con "Todos" se muestra una primera tanda y el resto con "Ver todos", para no hacer eterno el scroll.
+      const tope = matchMedia("(min-width: 700px)").matches ? 9 : 8;
+      const recortar = catalogo.filtro === "Todos" && !catalogo.expandido && vis.length > tope + 2;
+      const mostrar = recortar ? vis.slice(0, tope) : vis;
+      $("#cat-mas").innerHTML = recortar
+        ? `<button type="button" class="btn btn-light" data-cat-mas>Ver todos los regalos (${vis.length})</button>` : "";
+      $("#cat-grid").innerHTML = vis.length ? mostrar.map(p => {
+        const i = catalogo.productos.indexOf(p);
+        const pct = Math.min(100, (p.aprobado / p.precio) * 100);
+        return `
+        <div class="prod${p.reservado ? " reservado" : ""}">
+          <div class="prod-ico">${iconoProducto(p)}</div>
+          <h4>${esc(p.producto)}</h4>
+          <span class="precio">${pesos(p.precio)}</span>
+          ${p.aprobado > 0 ? `<div class="mini-bar"><div style="width:${pct}%"></div></div><span class="falta">Faltan ${pesos(p.precio - p.aprobado)}</span>` : ""}
+          <div class="prod-pie">${p.reservado
+            ? `<span class="badge">Reservado</span>`
+            : `<button type="button" class="btn btn-dark btn-small" data-regalar="${i}">Regalar</button>`}</div>
+        </div>`;
+      }).join("") : `<p class="cat-vacio">¡Ya nos regalaron todo lo de esta categoría! Gracias.</p>`;
+    }
+
+    async function cargarCatalogo() {
+      catalogo.productos = CONFIG.catalogo.map(([categoria, producto, precio]) => normalizarProducto({ categoria, producto, precio }));
+      pintarCatalogo();
+      pintarFondo(CONFIG.fondo.recaudadoInicial);
+      if (!CONFIG.appsScriptUrl) return;
+      try {
+        const r = await fetch(CONFIG.appsScriptUrl + "?accion=catalogo");
+        const d = await r.json();
+        if (!d.ok) return;
+        if (d.recaudado != null) pintarFondo(Number(d.recaudado) || 0);
+        if (Array.isArray(d.productos)) { catalogo.productos = d.productos.map(normalizarProducto); pintarCatalogo(); }
+        else cargarFondo();   // el Apps Script todavía no tiene la versión con catálogo
+      } catch (e) {}
+    }
+
+    /* Ventana para regalar un producto */
+    const rm = { p: null, modo: "total", moneda: "ARS", pct: 100, otro: "" };
+
+    function montoRegalo() {
+      const falta = rm.p.precio - rm.p.aprobado;
+      if (rm.moneda === "USD") return Number(rm.otro) || 0;
+      if (rm.modo === "total") return falta;
+      if (rm.pct) return Math.round(falta * rm.pct / 100 / 1000) * 1000 || Math.round(falta * rm.pct / 100);
+      return Math.min(falta, Math.round(Number(rm.otro) || 0));
+    }
+
+    function pintarModal() {
+      const p = rm.p, falta = p.precio - p.aprobado, ya = p.aprobado > 0;
+      const usd = rm.moneda === "USD";
+      const cta = usd ? CONFIG.cuentas.usd : CONFIG.cuentas.ars;
+      const monto = montoRegalo();
+      $("#rm-box").innerHTML = `
+        <button type="button" class="modal-x" data-rm-cerrar aria-label="Cerrar">×</button>
+        <div class="rm-head">
+          <div class="prod-ico">${iconoProducto(p)}</div>
+          <h3 id="rm-titulo">${esc(p.producto)}</h3>
+          <p class="hint" style="margin:4px 0 0">${ya ? `Faltan ${pesos(falta)} de ${pesos(p.precio)}` : pesos(p.precio)}</p>
+        </div>
+
+        <p class="rm-step">1 · ¿Cómo querés regalarlo?</p>
+        ${usd ? `
+          <div class="field"><label for="rm-usd">Monto en dólares</label>
+            <input type="number" id="rm-usd" inputmode="decimal" min="1" step="any" value="${esc(rm.otro)}" placeholder="Ej: 50" /></div>
+          <p class="hint" style="margin-top:8px">Lo pasamos a pesos y lo sumamos a ${esc(p.producto.toLowerCase())}.</p>` : `
+          <div class="field"><div class="choice-row">
+            <label class="choice"><input type="radio" name="rm-modo" value="total" ${rm.modo === "total" ? "checked" : ""} /><span>${ya ? "Completar lo que falta" : "Regalarlo completo"}</span></label>
+            <label class="choice"><input type="radio" name="rm-modo" value="parte" ${rm.modo === "parte" ? "checked" : ""} /><span>Aportar una parte</span></label>
+          </div></div>
+          ${rm.modo === "parte" ? `
+            <div class="chips">
+              <button type="button" data-pct="25" aria-pressed="${rm.pct === 25}">25%</button>
+              <button type="button" data-pct="50" aria-pressed="${rm.pct === 50}">50%</button>
+              <button type="button" data-pct="0" aria-pressed="${!rm.pct}">Otro monto</button>
+            </div>
+            ${!rm.pct ? `<div class="field" style="margin-top:12px"><label for="rm-otro">¿Cuánto querés aportar?</label>
+              <input type="number" id="rm-otro" inputmode="numeric" min="1" max="${falta}" step="1" value="${esc(rm.otro)}" placeholder="Ej: 10000" /></div>` : ""}` : ""}`}
+
+        <p class="rm-step">2 · Transferí</p>
+        ${usd ? "" : `<p class="rm-monto" id="rm-monto">${monto > 0 ? pesos(monto) : "—"}</p>
+        <div class="center"><button type="button" class="btn btn-light btn-small" data-rm-copiar="monto">Copiar monto</button></div>`}
+        <div class="data-row"><div><span class="k">Alias${usd ? " · dólares" : ""}</span><span class="v mono">${esc(cta.alias)}</span></div><button type="button" class="btn btn-light btn-small" data-rm-copiar="alias">Copiar</button></div>
+        <div class="data-row"><div><span class="k">${usd ? "CBU en dólares" : "CVU"}</span><span class="v mono">${esc(usd ? cta.cbu : cta.cvu)}</span></div><button type="button" class="btn btn-light btn-small" data-rm-copiar="cbu">Copiar</button></div>
+        <div class="data-row"><div><span class="k">Titular</span><span class="v">${esc(cta.titular)}</span></div></div>
+        <a href="https://www.mercadopago.com.ar/" target="_blank" rel="noopener" class="btn btn-dark btn-block" style="margin-top:16px" data-rm-mp>Copiar alias y abrir Mercado Pago</a>
+        <p class="hint center">${usd ? "Al transferir vas a ver como destino al Banco Industrial (BIND). Es correcto." : "También podés transferir desde cualquier banco con el alias o el CVU."}</p>
+        <div class="center"><button type="button" class="rm-moneda" data-rm-moneda>${usd ? "Prefiero regalar en pesos" : "Prefiero regalar en dólares"}</button></div>
+
+        <p class="rm-step">3 · Subí el comprobante</p>
+        <form id="rm-form" novalidate>
+          <div class="field"><label for="rm-nombre">Tu nombre</label><input type="text" id="rm-nombre" autocomplete="name" required /></div>
+          <div class="field">
+            <span class="label">Comprobante (foto o PDF, hasta 5 MB)</span>
+            <div class="file-pick">
+              <input type="file" id="rm-archivo" accept="image/*,application/pdf" required />
+              <label for="rm-archivo" class="btn btn-light btn-small" style="margin:0;font-family:var(--caps);font-size:11px;letter-spacing:.16em;color:var(--ink)">Elegir archivo</label>
+              <span class="file-name" id="rm-archivo-nombre">Ningún archivo elegido</span>
+            </div>
+          </div>
+          <div class="field"><label for="rm-mensaje">Mensaje (opcional)</label><textarea id="rm-mensaje"></textarea></div>
+          <button type="submit" class="btn btn-dark btn-block" style="margin-top:20px">Enviar comprobante</button>
+          <div id="rm-msg" class="form-msg hidden" role="status"></div>
+        </form>`;
+    }
+
+    function abrirModal(p) {
+      Object.assign(rm, { p, modo: "total", moneda: "ARS", pct: 50, otro: "" });
+      pintarModal();
+      $("#rm").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      $(".modal-x", $("#rm")).focus();
+    }
+    function cerrarModal() {
+      $("#rm").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function initCatalogo() {
+      $("#cat-filtros").addEventListener("click", e => {
+        const b = e.target.closest("[data-cat]"); if (!b) return;
+        catalogo.filtro = b.dataset.cat; pintarCatalogo();
+      });
+      $("#cat-mas").addEventListener("click", e => {
+        if (!e.target.closest("[data-cat-mas]")) return;
+        catalogo.expandido = true; pintarCatalogo();
+      });
+      $("#cat-grid").addEventListener("click", e => {
+        const b = e.target.closest("[data-regalar]"); if (!b) return;
+        abrirModal(catalogo.productos[Number(b.dataset.regalar)]);
+      });
+      const modal = $("#rm");
+      modal.addEventListener("click", e => {
+        if (e.target === modal || e.target.closest("[data-rm-cerrar]")) return cerrarModal();
+        const t = e.target;
+        if (t.closest("[data-pct]")) { rm.pct = Number(t.closest("[data-pct]").dataset.pct); pintarModal(); return; }
+        if (t.closest("[data-rm-moneda]")) { rm.moneda = rm.moneda === "USD" ? "ARS" : "USD"; rm.otro = ""; pintarModal(); return; }
+        const cp = t.closest("[data-rm-copiar]");
+        if (cp) {
+          const cta = rm.moneda === "USD" ? CONFIG.cuentas.usd : CONFIG.cuentas.ars;
+          const k = cp.dataset.rmCopiar;
+          copiar(k === "monto" ? String(montoRegalo()) : k === "alias" ? cta.alias : (cta.cbu || cta.cvu));
+          cp.textContent = "Copiado ✓";
+          setTimeout(() => { cp.textContent = k === "monto" ? "Copiar monto" : "Copiar"; }, 1800);
+          return;
+        }
+        if (t.closest("[data-rm-mp]")) {
+          copiar((rm.moneda === "USD" ? CONFIG.cuentas.usd : CONFIG.cuentas.ars).alias);
+          toast("Alias copiado. En Mercado Pago tocá «Transferir» y pegalo.", 4000);
+        }
+      });
+      modal.addEventListener("change", e => {
+        if (e.target.name === "rm-modo") { rm.modo = e.target.value; pintarModal(); }
+        if (e.target.id === "rm-archivo") {
+          const f = e.target.files[0];
+          $("#rm-archivo-nombre").textContent = f ? f.name : "Ningún archivo elegido";
+        }
+      });
+      modal.addEventListener("input", e => {
+        if (e.target.id === "rm-otro" || e.target.id === "rm-usd") {
+          rm.otro = e.target.value;
+          const m = $("#rm-monto"); if (m) { const v = montoRegalo(); m.textContent = v > 0 ? pesos(v) : "—"; }
+        }
+      });
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.classList.contains("hidden")) cerrarModal(); });
+      modal.addEventListener("submit", async e => {
+        e.preventDefault();
+        const msg = $("#rm-msg");
+        const nombre = $("#rm-nombre").value.trim();
+        const archivo = $("#rm-archivo").files[0];
+        const monto = montoRegalo();
+        if (!(monto > 0)) { mostrarMsg(msg, "Elegí cuánto querés regalar."); return; }
+        if (!nombre || !archivo) { mostrarMsg(msg, "Completá tu nombre y adjuntá el comprobante."); return; }
+        if (archivo.size > 5 * 1024 * 1024) { mostrarMsg(msg, "El archivo pesa más de 5 MB. Probá con una captura de pantalla."); return; }
+        if (!CONFIG.appsScriptUrl) { mostrarMsg(msg, "El envío de comprobantes se habilita muy pronto. ¡Gracias de corazón!"); return; }
+        const btn = $("button[type=submit]", e.target);
+        btn.disabled = true; btn.textContent = "Enviando…";
+        try {
+          const base64 = await leerArchivo(archivo);
+          const total = rm.moneda === "ARS" && rm.modo === "total";
+          await enviar({ tipo: "regalo", producto: rm.p.producto, modo: total ? "total" : "parcial",
+                         nombre, moneda: rm.moneda, monto, mensaje: $("#rm-mensaje").value,
+                         archivo: { nombre: archivo.name, tipo: archivo.type, base64 } });
+          if (total) { rm.p.reservado = true; pintarCatalogo(); }
+          $("#rm-box").innerHTML = `
+            <button type="button" class="modal-x" data-rm-cerrar aria-label="Cerrar">×</button>
+            <div class="success" role="status">
+              <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></div>
+              <h3>¡Muchas gracias, ${esc(nombre.split(" ")[0])}!</h3>
+              <p>Recibimos tu comprobante. Cada aporte nos ayuda a armar nuestro hogar y lo valoramos un montón.</p>
+              <button type="button" class="btn btn-dark" data-rm-cerrar>Volver</button>
+            </div>`;
+        } catch (err) {
+          mostrarMsg(msg, "No pudimos enviar el comprobante. Probá de nuevo en un rato.");
+          btn.disabled = false; btn.textContent = "Enviar comprobante";
+        }
+      });
+      cargarCatalogo();
     }
 
     /* =====================================================================

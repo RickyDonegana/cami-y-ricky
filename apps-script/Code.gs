@@ -10,16 +10,22 @@
 
 const HOJA_CONFIRMACIONES = "Confirmaciones";
 const HOJA_REGALOS = "Regalos";
+const HOJA_CATALOGO = "Catálogo";
 const CARPETA_COMPROBANTES = "Comprobantes Boda Cami y Ricky";
 
 const COLUMNAS_CONFIRMACIONES = ["Fecha", "Nombre", "Apellido", "Asiste", "Teléfono", "WhatsApp", "Menú", "Mensaje", "Confirmó junto con"];
-const COLUMNAS_REGALOS = ["Fecha", "Nombre", "Moneda", "Monto", "Monto en pesos", "Estado", "Comprobante", "Mensaje"];
+const COLUMNAS_REGALOS = ["Fecha", "Nombre", "Moneda", "Monto", "Monto en pesos", "Estado", "Comprobante", "Mensaje", "Regalo", "Tipo"];
+// Pestaña "Catálogo": Categoría | Producto | Precio | Foto (link) | Visible
 
-/** GET ?accion=fondo → { ok, recaudado } (suma de "Monto en pesos" de los regalos aprobados) */
+/** GET ?accion=fondo → { ok, recaudado } (suma de "Monto en pesos" de los regalos aprobados)
+ *  GET ?accion=catalogo → { ok, recaudado, productos: [{categoria, producto, precio, foto, aprobado, reservado}] } */
 function doGet(e) {
   const accion = (e && e.parameter && e.parameter.accion) || "";
   if (accion === "fondo") {
     return json_({ ok: true, recaudado: totalAprobado_() });
+  }
+  if (accion === "catalogo") {
+    return json_({ ok: true, recaudado: totalAprobado_(), productos: catalogo_() });
   }
   return json_({ ok: true });
 }
@@ -104,11 +110,60 @@ function guardarRegalo_(d) {
   const archivo = carpeta_().createFile(blob);
 
   const moneda = d.moneda === "USD" ? "USD" : "ARS";
+  const producto = limpiar_(d.producto);
+  const tipo = !producto ? "Aporte libre" : (d.modo === "total" ? "Completo" : "Parcial");
   const hoja = hoja_(HOJA_REGALOS, COLUMNAS_REGALOS);
+  asegurarColumnas_(hoja, COLUMNAS_REGALOS);
   // En pesos se completa solo. En dólares, completar "Monto en pesos" a mano con la cotización.
   hoja.appendRow([new Date(), limpiar_(d.nombre), moneda, monto, moneda === "ARS" ? monto : "",
-                  "Pendiente", archivo.getUrl(), limpiar_(d.mensaje)]);
+                  "Pendiente", archivo.getUrl(), limpiar_(d.mensaje), producto || "Aporte libre", tipo]);
   return { ok: true };
+}
+
+/**
+ * Productos visibles del catálogo con lo ya aprobado para cada uno.
+ * - Los que llegaron al 100% aprobado no se devuelven (desaparecen de la página).
+ * - "reservado": alguien mandó el comprobante para regalarlo completo (o lo pendiente completa el precio)
+ *   y todavía no lo aprobaron. Los rechazados no cuentan.
+ */
+function catalogo_() {
+  const libro = SpreadsheetApp.getActiveSpreadsheet();
+  const hojaCat = libro.getSheetByName(HOJA_CATALOGO);
+  if (!hojaCat) return [];
+  const filas = hojaCat.getDataRange().getValues().slice(1);
+
+  const regalos = hoja_(HOJA_REGALOS, COLUMNAS_REGALOS).getDataRange().getValues().slice(1);
+  const iMonto = COLUMNAS_REGALOS.indexOf("Monto en pesos"), iEstado = COLUMNAS_REGALOS.indexOf("Estado");
+  const iRegalo = COLUMNAS_REGALOS.indexOf("Regalo"), iTipo = COLUMNAS_REGALOS.indexOf("Tipo");
+  const clave = t => String(t || "").trim().toLowerCase();
+  const suma = {};
+  regalos.forEach(r => {
+    const k = clave(r[iRegalo]); if (!k) return;
+    const estado = clave(r[iEstado]);
+    const s = suma[k] || (suma[k] = { aprobado: 0, pendiente: 0, completoPendiente: false });
+    if (estado === "aprobado") s.aprobado += Number(r[iMonto]) || 0;
+    if (estado === "pendiente") {
+      s.pendiente += Number(r[iMonto]) || 0;
+      if (clave(r[iTipo]) === "completo") s.completoPendiente = true;
+    }
+  });
+
+  const productos = [];
+  filas.forEach(f => {
+    const producto = String(f[1] || "").trim(), precio = Number(f[2]) || 0;
+    if (!producto || !(precio > 0) || clave(f[4]) === "no") return;
+    const s = suma[clave(producto)] || { aprobado: 0, pendiente: 0, completoPendiente: false };
+    if (s.aprobado >= precio) return;
+    productos.push({ categoria: String(f[0] || "Otros").trim(), producto, precio, foto: String(f[3] || "").trim(),
+                     aprobado: s.aprobado, reservado: s.completoPendiente || s.aprobado + s.pendiente >= precio });
+  });
+  return productos;
+}
+
+/** Agrega al encabezado las columnas nuevas que falten (sin tocar los datos). */
+function asegurarColumnas_(hoja, columnas) {
+  const actual = hoja.getRange(1, 1, 1, columnas.length).getValues()[0];
+  columnas.forEach((c, i) => { if (!actual[i]) hoja.getRange(1, i + 1).setValue(c).setFontWeight("bold"); });
 }
 
 /** Suma "Monto en pesos" de las filas con Estado = "Aprobado". */
