@@ -319,6 +319,7 @@
     .prod.reservado .prod-ico, .prod.reservado h4, .prod.reservado .precio { opacity: .45; }
     .aporte-libre { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .aporte-libre .btn { flex: none; }
+    @media (max-width: 699px) { .aporte-libre { flex-direction: column; text-align: center; } .aporte-libre .btn { width: 100%; } }
     .rm-pasos { display: flex; justify-content: center; gap: 8px; margin: 14px 0 0; }
     .rm-pasos span { width: 26px; height: 2px; background: var(--line); }
     .rm-pasos span.on { background: var(--ink); }
@@ -591,8 +592,8 @@
         </div>
 
         <p class="phrase" style="margin-top:26px">
-          «Cordón de tres dobleces no se rompe pronto.»
-          <cite>Eclesiastés 4:12</cite>
+          «El cordón de tres hilos no se rompe fácilmente.»
+          <cite>Eclesiastés 4:12 · RV2020</cite>
         </p>
 
         <div class="hero-actions">
@@ -663,7 +664,7 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-num">II</div>
-          <h2 class="sec-title">El cronograma de nuestro día</h2>
+          <h2 class="sec-title">Nuestro día</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
           <p class="phrase">Queremos disfrutar cada momento con ustedes, porque compartir este día es un regalo que Dios nos dio.</p>
         </div>
@@ -729,7 +730,7 @@
                 </div>
                 <div class="rule">
                   <span class="swatch" style="background:#fff;border:1px solid var(--line)" aria-hidden="true"></span>
-                  <div><p class="t">Blanco, solo la novia</p><p class="hint" style="margin:2px 0 0">El blanco queda reservado para Cami.</p></div>
+                  <div><p class="t">Blanco, solo la novia</p><p class="hint" style="margin:2px 0 0">El blanco y sus tonos (hueso, crudo, beige, marfil) quedan reservados para Cami.</p></div>
                 </div>
               </div>
             </div>
@@ -801,9 +802,9 @@
 
         <div class="module-content stack">
           <div class="card framed center">
-            <p class="caps muted" style="margin:0">Fondo para nuestra fiesta</p>
-            <p class="fund-amount" style="margin:10px 0 0"><span id="fund-raised">$0</span></p>
-            <p class="hint" style="margin-top:4px">de <span id="fund-goal">$0</span></p>
+            <p class="caps muted" style="margin:0">Nuestro fondo</p>
+            <p class="fund-amount" style="margin:10px 0 0"><span id="fund-raised">0%</span></p>
+            <p class="hint" style="margin-top:4px">de nuestra meta</p>
             <div class="fund-bar" role="progressbar" aria-label="Avance del fondo" aria-valuemin="0" aria-valuemax="100" id="fund-bar-wrap"><div id="fund-bar"></div></div>
             <p class="hint" id="fund-pct" style="margin-top:10px">&nbsp;</p>
           </div>
@@ -1478,13 +1479,14 @@
        REGALOS
        ===================================================================== */
     function pintarFondo(recaudado) {
+      // No se muestran montos (ni lo recaudado ni la meta): solo el porcentaje.
       const meta = CONFIG.fondo.meta;
       const pct = meta > 0 ? Math.min(100, (recaudado / meta) * 100) : 0;
-      $("#fund-raised").textContent = pesos(recaudado);
-      $("#fund-goal").textContent = pesos(meta);
+      const pctTxt = recaudado > 0 ? Math.max(1, Math.floor(pct)) : 0;
+      $("#fund-raised").textContent = pctTxt + "%";
       $("#fund-bar").style.width = pct + "%";
-      $("#fund-bar-wrap").setAttribute("aria-valuenow", Math.round(pct));
-      $("#fund-pct").textContent = recaudado > 0 ? `Llevamos el ${Math.round(pct)}% de la meta. ¡Gracias!` : " ";
+      $("#fund-bar-wrap").setAttribute("aria-valuenow", pctTxt);
+      $("#fund-pct").textContent = recaudado > 0 ? "¡Gracias por acompañarnos!" : "Cada aporte suma.";
     }
 
     async function cargarFondo() {
@@ -1872,7 +1874,7 @@
         const texto = encodeURIComponent(`Hola ${nombre}, te escribo por la boda de Cami y Ricky.`);
         return `
         <div class="card framed center">
-          <p class="caps muted" style="margin:0">Consultas</p>
+          <p class="caps muted" style="margin:0">${c.nombre.startsWith("Flavia") ? "Maestra" : "Maestro"} de ceremonia</p>
           <p class="display" style="font-size:26px;margin:6px 0 2px">${c.nombre}</p>
           <p class="hint" style="margin:0 0 16px">${c.telefono}</p>
           <a class="btn btn-dark btn-block" href="https://wa.me/${c.whatsapp}?text=${texto}" target="_blank" rel="noopener">
