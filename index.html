@@ -4,16 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Cami & Ricky · 17 de abril de 2027</title>
-  <meta name="description" content="Nuestra boda. Sábado 17 de abril de 2027, de 13 a 20 hs, en Quinta Querandí, General Rodríguez." />
-  <meta property="og:title" content="Cami & Ricky · Nuestra boda" />
-  <meta property="og:description" content="Sábado 17 de abril de 2027 · 13 a 20 hs · Quinta Querandí, General Rodríguez." />
+  <meta name="description" content="Nos casamos. Sábado 17 de abril de 2027, de 13 a 20 hs, en Quinta Querandí, General Rodríguez." />
+  <meta property="og:site_name" content="Cami & Ricky" />
+  <meta property="og:title" content="Cami & Ricky · ¡Nos casamos!" />
+  <meta property="og:description" content="Sábado 17 de abril de 2027 · Quinta Querandí, General Rodríguez. Toda la info y la confirmación, acá." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://camiyricky.vercel.app/" />
-  <meta property="og:image" content="https://camiyricky.vercel.app/og-image.jpg" />
+  <meta property="og:image" content="https://camiyricky.vercel.app/og-cami-ricky.jpg" />
+  <meta property="og:image:secure_url" content="https://camiyricky.vercel.app/og-cami-ricky.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Cami y Ricky · Sábado 17 de abril de 2027" />
   <meta property="og:locale" content="es_AR" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cami & Ricky · ¡Nos casamos!" />
+  <meta name="twitter:image" content="https://camiyricky.vercel.app/og-cami-ricky.jpg" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#FBF9F4" />
@@ -769,13 +775,6 @@
               </div>
             </div>
           </div>
-
-          <div class="center" style="margin-top:28px">
-            <a id="btn-invitacion" class="btn btn-light" target="_blank" rel="noopener" aria-disabled="true" data-pronto="La invitación formal en PDF la compartimos muy pronto.">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
-              <span id="btn-invitacion-text">Invitación formal (PDF) · muy pronto</span>
-            </a>
-          </div>
         </div>
       </div>
     </section>
@@ -1030,8 +1029,6 @@
       videoSaveTheDate: "/save-the-date.mp4",
       posterSaveTheDate: "/save-the-date.jpg",
 
-      // PDF de la invitación formal (cuando esté lista)
-      invitacionPdf: "",
 
       // Opciones de menú para la confirmación (lista fija)
       menus: ["Sin restricciones", "Celíaco (sin TACC)", "Vegetariano", "Vegano"],
@@ -1408,7 +1405,6 @@
         await copiar(L.busqueda);
         toast("Dirección copiada. Abrí DiDi o Cabify y pegala como destino.");
       });
-      setLink($("#btn-invitacion"), CONFIG.invitacionPdf, "Descargar invitación formal (PDF)");
     }
 
     /* =====================================================================
