@@ -1128,7 +1128,7 @@
     .pasaporte-cab { display: flex; align-items: center; gap: 16px; justify-content: center; margin-bottom: 20px; }
 
     /* Aviso de sello nuevo */
-    #aviso-sello { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 85; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; background: var(--ink); color: #fff; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5); transform: translate(-50%, 20px); opacity: 0; transition: transform .45s cubic-bezier(.2,1.3,.4,1), opacity .3s; pointer-events: none; max-width: calc(100% - 32px); }
+    #aviso-sello { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 79; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; background: var(--ink); color: #fff; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5); transform: translate(-50%, 20px); opacity: 0; transition: transform .45s cubic-bezier(.2,1.3,.4,1), opacity .3s; pointer-events: none; max-width: calc(100% - 32px); }
     #aviso-sello.show { transform: translate(-50%, 0); opacity: 1; }
     .modo-app #aviso-sello { bottom: calc(84px + env(safe-area-inset-bottom)); }
     #aviso-sello .disco { width: 40px; height: 40px; position: relative; display: flex; align-items: center; justify-content: center; flex: none; }
@@ -1224,6 +1224,38 @@
     .mis-lista input:checked { background: var(--ink); }
     .mis-lista input:checked::after { content: "✓"; color: #fff; font-size: 15px; }
     .mis-lista li.hecha span { color: var(--soft); text-decoration: line-through; }
+
+    /* Volver arriba */
+    #arriba { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 60; width: 50px; height: 50px; border-radius: 50%;
+      border: 0; background: rgba(251,249,244,.94); color: var(--ink); cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 18px -6px rgba(20,20,20,.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      opacity: 0; transform: translateY(14px) scale(.9); pointer-events: none; transition: opacity .3s, transform .35s cubic-bezier(.2,1.3,.4,1); }
+    #arriba.ver { opacity: 1; transform: none; pointer-events: auto; }
+    #arriba .aro { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    #arriba .aro circle { fill: none; stroke-width: 1.2; }
+    #arriba .aro .b { stroke: var(--line); }
+    #arriba .aro .v { stroke: var(--ink); stroke-dasharray: 150.8; stroke-dashoffset: calc(150.8 * (1 - var(--p, 0))); }
+    #arriba .fl { position: relative; width: 18px; height: 18px; }
+    #arriba:active { transform: scale(.92); }
+    .modo-app #arriba { bottom: calc(80px + env(safe-area-inset-bottom)); }
+    .post-boda #arriba { display: none; }
+
+    /* Cartel grande: instalar la app / activar avisos */
+    .cartel-app .hoja-box { text-align: center; padding-top: 30px; }
+    .cartel-app .ca-ico { width: 88px; height: 88px; margin: 0 auto 6px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.18)); animation: estampa .7s cubic-bezier(.3,1.6,.5,1) .15s both; }
+    .cartel-app .ca-ico img { width: 100%; height: 100%; border-radius: 22px; }
+    .cartel-app .ca-campana { width: 88px; height: 88px; margin: 0 auto 10px; border-radius: 50%; border: 1px solid var(--ink); display: flex; align-items: center; justify-content: center; animation: estampa .7s cubic-bezier(.3,1.6,.5,1) .15s both; }
+    .cartel-app .ca-campana svg { width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; transform-origin: 50% 10%; animation: campana 1.6s ease-in-out .8s 2; }
+    @keyframes campana { 0%,100% { transform: rotate(0); } 15% { transform: rotate(14deg); } 30% { transform: rotate(-12deg); } 45% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } }
+    .ca-lista { list-style: none; padding: 0; margin: 6px auto 22px; max-width: 360px; text-align: left; }
+    .ca-lista li { display: flex; gap: 14px; align-items: center; padding: 11px 0; border-bottom: 1px dashed var(--line); font-size: 17px; }
+    .ca-lista svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+    .cartel-app .btn { margin: 0; }
+    .ca-luego { display: block; margin: 14px auto 0; background: none; border: 0; font-family: var(--caps); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); cursor: pointer; padding: 8px; }
+
+    /* Preguntas frecuentes acotadas */
+    .faq-mas { text-align: center; margin-top: 18px; }
+    .faq-cuenta { text-align: center; font-family: var(--caps); font-size: 10px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; margin: 14px 0 0; }
   </style>
 </head>
 <body>
@@ -2752,12 +2784,12 @@
       const vis = lista.filter(p => todos || p.categoria === catalogo.filtro)
         .sort((a, b) => (Number(a.reservado) - Number(b.reservado)) || (todos ? a.azar - b.azar : b.precio - a.precio));
       // Con "Todos" se muestra una primera tanda; "Ver todos" despliega el resto y "Ver menos" lo vuelve a juntar.
-      const tope = matchMedia("(min-width: 700px)").matches ? 9 : 8;
-      const largo = todos && vis.length > tope + 2;
+      const tope = matchMedia("(min-width: 700px)").matches ? 6 : 4;
+      const largo = vis.length > tope + 1;
       const mostrar = largo && !catalogo.expandido ? vis.slice(0, tope) : vis;
       $("#cat-mas").innerHTML = !largo ? "" : catalogo.expandido
         ? `<button type="button" class="btn btn-light" data-cat-menos>Ver menos</button>`
-        : `<button type="button" class="btn btn-light" data-cat-mas>Ver todos los regalos (${vis.length})</button>`;
+        : `<button type="button" class="btn btn-light" data-cat-mas>${todos ? `Ver todos los regalos (${vis.length})` : `Ver los ${vis.length} de ${esc(catalogo.filtro)}`}</button>`;
       $("#cat-grid").innerHTML = vis.length ? mostrar.map(p => {
         const i = catalogo.productos.indexOf(p);
         const pct = Math.min(100, (p.aprobado / p.precio) * 100);
@@ -3047,7 +3079,19 @@
       fotos: ["Vestimenta y fotos", '<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>'],
       confirmar: ["Confirmación y regalos", '<rect x="3.5" y="6" width="17" height="12.5" rx="1"/><path d="M3.5 7l8.5 6.5L20.5 7"/>']
     };
-    const faq = { tema: "todas", q: "" };
+    const faq = { tema: "todas", q: "", todas: false };
+    const FAQ_VISIBLES = 5;
+    // Palabras que la gente escribe y cómo aparecen en las respuestas
+    const FAQ_SINONIMOS = {
+      auto: ["estacion", "auto", "llegar"], estacionar: ["estacion"], manejar: ["estacion", "llegar"], uber: ["uber", "llegar", "remis"],
+      nene: ["chic", "nin"], nenes: ["chic", "nin"], hijo: ["chic", "nin"], hijos: ["chic", "nin"], bebe: ["chic", "beb"],
+      comida: ["menu", "comida", "almuerzo"], comer: ["menu", "comida"], vegano: ["menu", "vegan"], vegetariano: ["menu", "vegetar"], celiaco: ["menu", "celiac", "tacc"], alergia: ["menu", "alerg"],
+      plata: ["regalo", "aporte", "transfer"], transferencia: ["transfer", "regalo", "alias"], regalar: ["regalo"], cbu: ["alias", "transfer"],
+      ropa: ["vestimenta", "dress", "vestido"], vestir: ["vestimenta", "dress"], traje: ["vestimenta", "dress"], zapatos: ["vestimenta", "taco"],
+      hora: ["hora", "horario"], llegar: ["llegar", "hora"], temprano: ["hora"], tarde: ["hora", "tarde"],
+      foto: ["foto"], celular: ["celu", "foto"], musica: ["music", "cancion", "dj"], tema: ["cancion", "music"],
+      confirmo: ["confirm"], confirmar: ["confirm"], lluvia: ["lluev", "lluvia", "clima"], frio: ["clima", "abrigo"], mesa: ["mesa"]
+    };
     function initPreguntas() {
       const temas = ["todas", ...Object.keys(TEMAS_FAQ)];
       $("#faq-cats").innerHTML = temas.map(t => `<button type="button" data-tema="${t}" aria-pressed="${t === "todas"}">${t === "todas" ? "Todas" : TEMAS_FAQ[t][0]}</button>`).join("");
@@ -3058,6 +3102,11 @@
         pintarPreguntas();
       });
       $("#faq-q").addEventListener("input", e => { faq.q = e.target.value; pintarPreguntas(); });
+      $("#faq-lista").insertAdjacentHTML("afterend", `<p class="faq-cuenta hidden" id="faq-cuenta"></p><div class="faq-mas" id="faq-mas"></div>`);
+      document.addEventListener("click", e => {
+        if (e.target.closest("[data-faq-mas]")) { faq.todas = true; pintarPreguntas(); }
+        if (e.target.closest("[data-faq-menos]")) { faq.todas = false; pintarPreguntas(); $("#preguntas").scrollIntoView({ behavior: "smooth" }); }
+      });
       $("#faq-lista").addEventListener("click", e => {
         const s = e.target.closest("summary"); if (!s) return;
         e.preventDefault();
@@ -3079,12 +3128,25 @@
       const marcar = t => {
         if (!q) return t;
         const plano = sinTildes(t); let out = "", i = 0, k;
-        while ((k = plano.indexOf(q, i)) >= 0) { out += t.slice(i, k) + "<mark>" + t.slice(k, k + q.length) + "</mark>"; i = k + q.length; }
+        const w = plano.includes(q) ? q : (q.split(/\s+/).find(x => x.length > 2 && plano.includes(x)) || q);
+        while ((k = plano.indexOf(w, i)) >= 0) { out += t.slice(i, k) + "<mark>" + t.slice(k, k + w.length) + "</mark>"; i = k + w.length; }
         return out + t.slice(i);
       };
-      const lista = CONFIG.preguntas.filter(p =>
-        (faq.tema === "todas" || p.tema === faq.tema) && (!q || sinTildes(p.q + " " + p.a).includes(q)));
-      $("#faq-lista").innerHTML = lista.map(p => `
+      // Cada palabra buscada (o alguno de sus sinónimos) tiene que aparecer en la pregunta o la respuesta
+      const palabras = q.split(/\s+/).filter(w => w.length > 1);
+      const coincide = p => {
+        const txt = sinTildes(p.q + " " + p.a);
+        return palabras.every(w => txt.includes(w) || (FAQ_SINONIMOS[w] || FAQ_SINONIMOS[w.replace(/s$/, "")] || []).some(x => txt.includes(x)));
+      };
+      const lista = CONFIG.preguntas.filter(p => (faq.tema === "todas" || p.tema === faq.tema) && (!q || coincide(p)));
+      const acotar = !q && !faq.todas && lista.length > FAQ_VISIBLES + 1;
+      const mostrar = acotar ? lista.slice(0, FAQ_VISIBLES) : lista;
+      $("#faq-mas").innerHTML = acotar ? `<button type="button" class="btn btn-light" data-faq-mas>Ver todas las preguntas (${lista.length})</button>`
+        : (!q && faq.todas && lista.length > FAQ_VISIBLES + 1 ? `<button type="button" class="btn btn-light" data-faq-menos>Ver menos</button>` : "");
+      const cuenta = $("#faq-cuenta");
+      cuenta.classList.toggle("hidden", !q || !lista.length);
+      cuenta.textContent = lista.length === 1 ? "1 respuesta" : `${lista.length} respuestas`;
+      $("#faq-lista").innerHTML = mostrar.map(p => `
         <details${q && lista.length <= 3 ? " open class=\"abierta\"" : ""}>
           <summary><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${(TEMAS_FAQ[p.tema] || TEMAS_FAQ.dia)[1]}</svg></span><span class="q">${marcar(p.q)}</span></summary>
           <div class="fq-r"><div><p>${marcar(p.a)}</p>${p.accion ? `<a class="btn btn-light btn-small" href="${p.accion[1]}">${p.accion[0]}</a>` : ""}</div></div>
@@ -3933,6 +3995,67 @@
       pintarAvisos();
     }
 
+
+    /* ---------- Botón volver arriba ---------- */
+    function initArriba() {
+      const b = document.createElement("button");
+      b.id = "arriba"; b.type = "button"; b.setAttribute("aria-label", "Volver al inicio");
+      b.innerHTML = `<svg class="aro" viewBox="0 0 50 50" aria-hidden="true"><circle class="b" cx="25" cy="25" r="24"/><circle class="v" cx="25" cy="25" r="24"/></svg>
+        <svg class="fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>`;
+      document.body.appendChild(b);
+      b.addEventListener("click", () => { vibrar(8); scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+      const f = () => {
+        const h = document.documentElement.scrollHeight - innerHeight;
+        b.style.setProperty("--p", h > 0 ? Math.min(1, scrollY / h) : 0);
+        b.classList.toggle("ver", scrollY > innerHeight * 1.1);
+      };
+      addEventListener("scroll", f, { passive: true }); f();
+    }
+
+    /* ---------- Cartel grande: instalá la app (web) / activá los avisos (app) ---------- */
+    const ICO_CA = {
+      mesa: '<circle cx="12" cy="12" r="5"/><circle cx="12" cy="3.5" r="1.3"/><circle cx="12" cy="20.5" r="1.3"/><circle cx="3.5" cy="12" r="1.3"/><circle cx="20.5" cy="12" r="1.3"/>',
+      campana: '<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>',
+      senal: '<path d="M4 18h2M9 18v-4M14 18v-8M19 18V6"/>',
+      reloj: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+      foto: '<rect x="3.5" y="7" width="17" height="12" rx="1"/><circle cx="12" cy="13" r="3.3"/><path d="M8.5 7l1.4-2.5h4.2L15.5 7"/>'
+    };
+    const liCA = (ico, t) => `<li><svg viewBox="0 0 24 24">${ICO_CA[ico]}</svg><span>${t}</span></li>`;
+    function initCartelApp() {
+      const ahora = Date.now();
+      const posponer = (k, dias) => LS.set(k, ahora + dias * 864e5);
+      const esMovil = matchMedia("(pointer: coarse)").matches;
+      let mostrado = false;
+      const intentar = async () => {
+        if (mostrado || $(".hoja") || document.documentElement.classList.contains("con-sobre") || document.documentElement.classList.contains("post-boda")) return;
+        if (scrollY < innerHeight * 0.9) return;
+        const instalada = esApp();
+        if (!instalada && esMovil && LS.get("cyr-cartel-instalar", 0) < Date.now()) {
+          mostrado = true; posponer("cyr-cartel-instalar", 3);
+          const h = abrirHoja("cartel-instalar", "Llevala en tu celu", "Gratis · sin pasar por ninguna tienda", `
+            <div class="ca-ico"><img src="/icon-192.png" alt=""></div>
+            <ul class="ca-lista">${liCA("campana", "Te avisamos de cada novedad hasta el gran día")}${liCA("mesa", "Tu mesa, el cronograma y cómo llegar, a un toque")}${liCA("senal", "Funciona aunque haya poca señal en la quinta")}${liCA("foto", "El día de la boda: misiones de fotos y el álbum")}</ul>
+            <button type="button" class="btn btn-dark btn-block" id="ca-instalar">Instalar la app</button>
+            <button type="button" class="ca-luego" data-cerrar>Ahora no</button>`);
+          h.classList.add("cartel-app");
+          $("#ca-instalar").addEventListener("click", () => { cerrarHoja(); setTimeout(instalar, 320); });
+          return;
+        }
+        if (instalada && CONFIG.oneSignalAppId && (await estadoAvisos()) === "pedir" && LS.get("cyr-cartel-avisos", 0) < Date.now()) {
+          mostrado = true; posponer("cyr-cartel-avisos", 2);
+          const h = abrirHoja("cartel-avisos", "Activá los avisos", "Para no perderte nada", `
+            <div class="ca-campana"><svg viewBox="0 0 24 24">${ICO_CA.campana}</svg></div>
+            <ul class="ca-lista">${liCA("reloj", "Cuándo se revela cada sección")}${liCA("mesa", "El aviso de que ya podés ver tu mesa")}${liCA("campana", "Recordatorios el día anterior y el mismo día")}</ul>
+            <button type="button" class="btn btn-dark btn-block" id="ca-avisos">Activar avisos</button>
+            <button type="button" class="ca-luego" data-cerrar>Ahora no</button>`);
+          h.classList.add("cartel-app");
+          $("#ca-avisos").addEventListener("click", () => { cerrarHoja(); activarAvisos(); });
+        }
+      };
+      let t;
+      addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(intentar, 900); }, { passive: true });
+    }
+
     function initApp() {
       if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/OneSignalSDKWorker.js", { scope: "/" }).catch(() => {});
       initLetra();
@@ -3945,6 +4068,8 @@
       initDesellar();
       initModoApp();
       mostrarInstalar();
+      initArriba();
+      initCartelApp();
     }
 
 
