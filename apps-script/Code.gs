@@ -435,7 +435,7 @@ function mandarAviso_(titulo, texto, url, cuando) {
   const appId = props.getProperty("ONESIGNAL_APP_ID"), key = props.getProperty("ONESIGNAL_API_KEY");
   if (!appId || !key) return { ok: false, error: "Faltan las claves de OneSignal" };
   if (!titulo || !texto) return { ok: false, error: "Faltan título o texto" };
-  const cuerpo = { app_id: appId, included_segments: ["Total Subscriptions"], headings: { en: titulo, es: titulo }, contents: { en: texto, es: texto },
+  const cuerpo = { app_id: appId, included_segments: ["Total Users"], headings: { en: titulo, es: titulo }, contents: { en: texto, es: texto },
                    url: url || "https://camiyricky.vercel.app" };
   if (cuando) cuerpo.send_after = cuando;
   const r = UrlFetchApp.fetch("https://api.onesignal.com/notifications", {
