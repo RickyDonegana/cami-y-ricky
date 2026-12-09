@@ -18,8 +18,6 @@ const HOJA_FIRMAS = "Libro de firmas";
 const COLUMNAS_FIRMAS = ["Fecha", "Nombre", "Mensaje", "Estado", "Código"];
 const HOJA_TRIVIA = "Trivia";
 const COLUMNAS_TRIVIA = ["Fecha", "Nombre", "Puntos", "Segundos", "Código"];
-const HOJA_VIAJES = "Viajes";
-const COLUMNAS_VIAJES = ["Fecha", "Nombre", "Ofrece o busca", "Zona", "Lugares", "Nota", "WhatsApp (si lo quiso mostrar)", "Estado", "Código"];
 // Las mesas se muestran desde esta fecha (en el buscador y en el perfil).
 const MESAS_DESDE = new Date("2027-04-03T00:00:00-03:00");
 // Clave del panel de los novios y clave de OneSignal: se cargan en
@@ -43,7 +41,6 @@ function doGet(e) {
   if (accion === "perfil") return json_(perfil_(String(e.parameter.i || "")));
   if (accion === "firmas") return json_({ ok: true, firmas: firmasAprobadas_() });
   if (accion === "trivia") return json_({ ok: true, ranking: rankingTrivia_() });
-  if (accion === "viajes") return json_({ ok: true, viajes: viajesVisibles_() });
   if (accion === "panel") return json_(panel_(String(e.parameter.clave || "")));
   return json_({ ok: true });
 }
@@ -56,7 +53,6 @@ function doPost(e) {
     if (datos.tipo === "regalo") return json_(guardarRegalo_(datos));
     if (datos.tipo === "firma") return json_(guardarFirma_(datos));
     if (datos.tipo === "trivia") return json_(guardarTrivia_(datos));
-    if (datos.tipo === "viaje") return json_(guardarViaje_(datos));
     if (datos.tipo === "aviso") return json_(enviarAviso_(datos));
     return json_({ ok: false, error: "Tipo desconocido" });
   } catch (err) {
@@ -373,27 +369,6 @@ function rankingTrivia_() {
 }
 
 /* =====================================================================
-   ¿COMPARTIMOS VIAJE? (el WhatsApp se muestra solo si la persona lo eligió)
-   ===================================================================== */
-function guardarViaje_(d) {
-  const tipo = d.tipoViaje === "Ofrece" ? "Ofrece" : "Busca";
-  const nombre = limpiar_(d.nombre).slice(0, 60), zona = limpiar_(d.zona).slice(0, 80);
-  if (!nombre || !zona) return { ok: false, error: "Faltan datos" };
-  const tel = d.mostrarWhatsapp ? String(d.telefono || "").replace(/\D/g, "").slice(0, 15) : "";
-  hojaConEstado_(HOJA_VIAJES, COLUMNAS_VIAJES, ["Visible", "Oculto"])
-    .appendRow([new Date(), nombre, tipo, zona, Math.max(0, Math.min(8, Number(d.lugares) || 0)), limpiar_(d.nota).slice(0, 200),
-                tel ? "'" + tel : "", "Visible", limpiar_(d.codigo || "")]);
-  return { ok: true };
-}
-function viajesVisibles_() {
-  return hoja_(HOJA_VIAJES, COLUMNAS_VIAJES).getDataRange().getValues().slice(1)
-    .filter(f => String(f[7]).trim() !== "Oculto")
-    .map(f => ({ nombre: String(f[1]).split(" ")[0], tipo: String(f[2]), zona: String(f[3]), lugares: Number(f[4]) || 0,
-                 nota: String(f[5]), whatsapp: String(f[6]).replace(/\D/g, "") }))
-    .reverse();
-}
-
-/* =====================================================================
    PANEL DE LOS NOVIOS (pide la clave guardada en CLAVE_PANEL)
    ===================================================================== */
 function claveOk_(clave) {
@@ -417,7 +392,7 @@ function panel_(clave) {
     ultimas: conf.slice(-8).reverse().map(f => ({ nombre: (String(f[1]) + " " + String(f[2])).trim(), asiste: String(f[3]), menu: String(f[6]) })),
     firmasPendientes: firmas.filter(f => String(f[3]) === "Pendiente").length, firmasAprobadas: firmas.filter(f => String(f[3]) === "Aprobado").length,
     regalosPendientes: regalos.filter(f => String(f[iEst]).trim() === "Pendiente").length,
-    recaudado: totalAprobado_(), trivia: rankingTrivia_().slice(0, 5), viajes: viajesVisibles_().length,
+    recaudado: totalAprobado_(), trivia: rankingTrivia_().slice(0, 5),
     lista: activos.length, conMesa: activos.filter(x => x.mesa).length,
     avisos: !!PropertiesService.getScriptProperties().getProperty("ONESIGNAL_API_KEY")
   };
