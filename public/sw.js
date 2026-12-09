@@ -1,7 +1,7 @@
 /* Service worker de la invitación: funciona con poca señal en la quinta.
    La página siempre se pide primero a internet (así los cambios llegan al toque)
    y, si no hay señal, se muestra la última versión guardada. */
-const VERSION = "cyr-v1";
+const VERSION = "cyr-v2";
 const BASICOS = ["/", "/index.html", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/fechas.ics"];
 
 self.addEventListener("install", e => {

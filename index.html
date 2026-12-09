@@ -2029,6 +2029,7 @@
 
       // Álbum compartido (Google Fotos) para el día de la boda
       albumUrl: "https://photos.app.goo.gl/N6zcZHoMbyu3icjX6",
+      oneSignalAppId: "9f22005e-620e-4c8c-bf01-617c3c27a482",   // avisos al celu (OneSignal)
       // Trivia: la primera opción de cada pregunta es la correcta (en la página se mezclan solas).
       trivia: [
         { q: "¿Dónde se conocieron?", o: ["En la iglesia", "En la facultad", "En un cumpleaños", "Por amigos en común"] },
@@ -3543,13 +3544,9 @@
     }
     function initPerfil() {
       const cod = codigoInvitado();
-      if (params.get("i")) {   // limpiamos la dirección para que no se comparta el link personal sin querer
-        const u = new URL(location.href); u.searchParams.delete("i");
-        history.replaceState(null, "", u.pathname + (u.search || "") + u.hash);
-      }
-      if (!cod) return;
       const man = $("link[rel=manifest]");
-      if (man) man.href = "/api/manifest?i=" + cod;
+      if (man && (cod || modoPrevia)) man.href = "/api/manifest?i=" + (cod || "") + (modoPrevia ? "&p=1" : "");
+      if (!cod) return;
       if (perfil) aplicarPerfil();
       if (!CONFIG.appsScriptUrl) return;
       fetch(CONFIG.appsScriptUrl + "?accion=perfil&i=" + encodeURIComponent(cod))
@@ -3753,7 +3750,9 @@
         <div class="lc-acciones">
           <a class="btn btn-dark btn-block" href="${linkAgendarHito(h)}" target="_blank" rel="noopener">Agendar un aviso ese día</a>
           <a class="btn btn-light btn-block" href="/fechas.ics">Agendar todas las fechas</a>
+          ${CONFIG.oneSignalAppId ? `<button type="button" class="btn btn-light btn-block hidden" data-avisos></button>` : ""}
         </div>`;
+      if (typeof pintarAvisos === "function") pintarAvisos();
       const nums = $$(".lc-cuenta b", lock);
       const tic = () => {
         if (!lock.isConnected) return clearInterval(iv);
@@ -3872,8 +3871,67 @@
       addEventListener("scroll", f, { passive: true }); f();
     }
 
+
+    /* ---------- Avisos al celu (OneSignal) ---------- */
+    let avisosListo = null;
+    function cargarOneSignal() {
+      if (avisosListo) return avisosListo;
+      avisosListo = new Promise(res => {
+        if (!CONFIG.oneSignalAppId || location.protocol !== "https:") return res(null);
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+        OneSignalDeferred.push(async OneSignal => {
+          try {
+            await OneSignal.init({ appId: CONFIG.oneSignalAppId, safari_web_id: "web.onesignal.auto.2bc028a8-3e83-466a-979b-b4e85ca9934f",
+              serviceWorkerPath: "OneSignalSDKWorker.js", serviceWorkerParam: { scope: "/" }, notifyButton: { enable: false }, autoResubscribe: true });
+            const cod = codigoInvitado(); if (cod) OneSignal.login(cod).catch(() => {});
+            OneSignal.Notifications.addEventListener("permissionChange", pintarAvisos);
+            res(OneSignal);
+          } catch (e) { res(null); }
+        });
+        const sc = document.createElement("script");
+        sc.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"; sc.defer = true; sc.onerror = () => res(null);
+        document.head.appendChild(sc);
+      });
+      return avisosListo;
+    }
+    const iosSinInstalar = () => esIOS && !(window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true);
+    async function estadoAvisos() {
+      if (!("Notification" in window) && !iosSinInstalar()) return "no";
+      if (iosSinInstalar()) return "instalar";
+      if (Notification.permission === "granted") return "activos";
+      if (Notification.permission === "denied") return "bloqueados";
+      return "pedir";
+    }
+    async function pintarAvisos() {
+      const st = await estadoAvisos();
+      $$("[data-avisos]").forEach(b => {
+        b.classList.toggle("hidden", st === "no" || st === "activos");
+        b.textContent = st === "instalar" ? "Instalá la app para recibir avisos" : st === "bloqueados" ? "Avisos bloqueados en este navegador" : "Activar avisos en este celu";
+        b.disabled = st === "bloqueados";
+      });
+      $$("[data-avisos-ok]").forEach(x => x.classList.toggle("hidden", st !== "activos"));
+    }
+    async function activarAvisos() {
+      if (iosSinInstalar()) { instalar(); return; }
+      const os = await cargarOneSignal();
+      if (!os) return;
+      try { await os.Notifications.requestPermission(); } catch (e) {}
+      if (Notification.permission === "granted") { vibrar([15, 30, 15]); darSello("app", true); }
+      pintarAvisos();
+    }
+    function initAvisos() {
+      if (!CONFIG.oneSignalAppId) return;
+      const px = $("#mi-panel");
+      if (px) px.insertAdjacentHTML("beforeend", `<button type="button" class="btn btn-light btn-block hidden" data-avisos style="margin:0"></button>
+        <p class="hint hidden" data-avisos-ok style="text-align:center;margin:0">🔔 Avisos activados: te escribimos cuando haya novedades 🤍</p>`);
+      document.addEventListener("click", e => { if (e.target.closest("[data-avisos]")) { e.preventDefault(); activarAvisos(); } });
+      if ("Notification" in window && Notification.permission === "granted") cargarOneSignal();
+      pintarAvisos();
+    }
+
     function initApp() {
-      if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
+      if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/OneSignalSDKWorker.js", { scope: "/" }).catch(() => {});
+      initAvisos();
       initLetra();
       initProgresoLectura();
       initMiPanel();
