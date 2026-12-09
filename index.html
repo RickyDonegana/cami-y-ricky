@@ -20,7 +20,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Cami & Ricky · ¡Nos casamos!" />
   <meta name="twitter:image" content="https://camiyricky.vercel.app/og-cami-ricky.jpg" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1256,6 +1257,163 @@
     /* Preguntas frecuentes acotadas */
     .faq-mas { text-align: center; margin-top: 18px; }
     .faq-cuenta { text-align: center; font-family: var(--caps); font-size: 10px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; margin: 14px 0 0; }
+
+    /* =====================================================================
+       EXTRAS: libro de firmas, panel, mi día, clima, probador, historias,
+       certificado, recuerdo, viajes, música en la app, venís de lejos
+       ===================================================================== */
+    .center { text-align: center; }
+    .field input[type=password], .field input[type=email] { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); background: var(--paper); border-radius: 3px; font-size: 17px; font-family: var(--body); }
+    .field input[type=password]:focus { outline: 2px solid var(--ink); outline-offset: 1px; background: #fff; }
+    .err-txt { color: #B3261E; font-size: 15px; margin: 10px 0 0; text-align: center; }
+    .x-cuenta { display: block; text-align: right; font-family: var(--caps); font-size: 10px; letter-spacing: .12em; color: var(--soft); margin-top: 4px; }
+    .x-kicker { font-family: var(--caps); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); text-align: center; margin: 0; }
+    .x-titulo { font-family: var(--script); font-weight: 400; font-size: 44px; line-height: 1.1; text-align: center; margin: 6px 0 8px; }
+    .x-intro { text-align: center; max-width: 38ch; margin: 0 auto 22px; }
+    .x-card + .x-card { margin-top: 22px; }
+
+    /* Libro de firmas */
+    .libro { padding-top: 34px !important; }
+    .libro form { max-width: 460px; margin: 0 auto; }
+    .libro .btn { margin-top: 18px; }
+    .firma-ok { text-align: center; }
+    .firma-ok .pluma { width: 54px; height: 54px; margin: 0 auto 6px; color: var(--ink); }
+    .firmas-lista { margin-top: 26px; }
+    .firmas { display: grid; gap: 14px; margin: 14px 0 6px; }
+    @media (min-width: 720px) { .firmas { grid-template-columns: 1fr 1fr; } }
+    .firma-item { position: relative; margin: 0; padding: 22px 22px 16px; background: var(--card); border: 1px solid var(--line); }
+    .firma-item::after { content: ""; position: absolute; inset: 4px; border: 1px solid var(--line-2); pointer-events: none; }
+    .firma-item blockquote { margin: 0; font-family: var(--display); font-style: italic; font-size: 20px; line-height: 1.45; color: var(--ink-2); white-space: pre-line; }
+    .firma-item blockquote::before { content: "“"; display: block; font-family: var(--display); font-size: 46px; line-height: .6; color: var(--soft); }
+    .firma-item figcaption { margin-top: 10px; font-family: var(--script); font-size: 28px; text-align: right; }
+
+    /* Botones chicos del inicio (Mi día) */
+    .midia-mini .ico-midia { flex: none; width: 58px; height: 58px; border: 1px solid var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .midia-mini .ico-midia svg { width: 26px; height: 26px; fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Hojas: Mi día */
+    .md-lista { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+    .md-lista > li { display: flex; gap: 14px; padding: 14px 2px; border-bottom: 1px solid var(--line-2); }
+    .md-lista > li:last-child { border-bottom: 0; }
+    .md-ico { flex: none; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .md-ico svg { width: 19px; height: 19px; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    .md-txt { flex: 1; min-width: 0; }
+    .md-txt .caps { display: block; font-size: 9.5px; color: var(--muted); }
+    .md-txt strong { display: block; font-family: var(--display); font-weight: 500; font-size: 21px; line-height: 1.25; }
+    .md-txt p { margin: 2px 0 0; font-size: 15.5px; color: var(--ink-2); line-height: 1.45; }
+    .md-txt a, .md-txt .link-btn { font-size: 15px; padding: 0; margin-top: 4px; display: inline-block; color: var(--ink); }
+    .md-crono { margin: 6px 0 0; padding: 0; list-style: none; font-size: 15px; }
+    .md-crono li { display: flex; gap: 10px; padding: 2px 0; }
+    .md-crono b { font-family: var(--caps); font-size: 10.5px; letter-spacing: .08em; font-weight: 500; min-width: 92px; padding-top: 3px; }
+    .md-acciones { display: grid; gap: 10px; margin-top: 18px; }
+
+    /* Clima */
+    .clima { display: flex; align-items: center; gap: 16px; }
+    .clima-ico { flex: none; width: 58px; height: 58px; }
+    .clima-ico svg { width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+    .clima-temp { font-family: var(--display); font-size: 34px; line-height: 1; font-weight: 500; }
+    .clima-temp small { font-size: 18px; color: var(--muted); font-weight: 400; }
+    .clima-det { font-family: var(--caps); font-size: 10px; letter-spacing: .14em; color: var(--muted); margin-top: 4px; text-transform: uppercase; }
+    .clima-consejo { margin: 10px 0 0; font-size: 16px; color: var(--ink-2); }
+    .clima-horas { display: flex; gap: 4px; margin-top: 14px; }
+    .clima-horas div { flex: 1 1 0; min-width: 0; text-align: center; border: 1px solid var(--line-2); padding: 6px 0; font-size: 14px; }
+    .clima-horas span { display: block; font-family: var(--caps); font-size: 9px; letter-spacing: .1em; color: var(--muted); }
+    #clima-card { margin-top: 22px; }
+
+    /* Probador de colores */
+    .probador { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line-2); text-align: center; }
+    .probador .caps { font-size: 11px; }
+    .pr-grilla { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 14px 0 6px; }
+    .pr-tono { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(20,20,20,.18); background: var(--c); cursor: pointer; padding: 0; transition: transform .15s, box-shadow .15s; }
+    .pr-tono:hover { transform: scale(1.08); }
+    .pr-tono[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); transform: scale(1.08); }
+    .pr-otro { position: relative; overflow: hidden; background: conic-gradient(#e53935, #fdd835, #43a047, #1e88e5, #8e24aa, #e53935); }
+    .pr-otro input { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); opacity: 0; cursor: pointer; }
+    .pr-res { display: flex; align-items: center; gap: 12px; justify-content: center; min-height: 54px; margin-top: 10px; padding: 10px 14px; border: 1px solid var(--line); background: var(--card); text-align: left; }
+    .pr-res .muestra { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(20,20,20,.2); }
+    .pr-res b { display: block; font-family: var(--display); font-size: 19px; font-weight: 500; line-height: 1.2; }
+    .pr-res span { display: block; font-size: 14.5px; color: var(--ink-2); line-height: 1.4; }
+    .pr-res.no b { color: #8E1F17; }
+    .pr-res.ojo b { color: #7A5A12; }
+
+    /* Historias y certificado */
+    .prev-img { display: block; margin: 0 auto 16px; width: min(62%, 240px); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .prev-img.ancha { width: min(86%, 340px); }
+    .prev-carga { text-align: center; padding: 40px 0; color: var(--muted); font-style: italic; }
+    .cert-pide { max-width: 360px; margin: 0 auto; }
+
+    /* Panel de los novios */
+    .pn-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .pn-kpi { border: 1px solid var(--line); background: var(--card); padding: 12px 10px; text-align: center; }
+    .pn-kpi b { display: block; font-family: var(--display); font-size: 34px; font-weight: 500; line-height: 1; }
+    .pn-kpi span { display: block; font-family: var(--caps); font-size: 9px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; margin-top: 6px; }
+    .pn-bloque { border-top: 1px solid var(--line-2); padding: 14px 0; }
+    .pn-bloque h4 { margin: 0 0 8px; font-family: var(--caps); font-size: 10.5px; letter-spacing: .18em; font-weight: 500; text-transform: uppercase; color: var(--ink-2); }
+    .pn-fila { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; padding: 3px 0; }
+    .pn-fila span:last-child { font-family: var(--display); font-size: 18px; }
+    .pn-barra { height: 6px; background: var(--line-2); margin: 6px 0 4px; }
+    .pn-barra span { display: block; height: 100%; background: var(--ink); }
+    .pn-alerta { display: inline-block; font-family: var(--caps); font-size: 9.5px; letter-spacing: .12em; padding: 3px 8px; background: var(--ink); color: #fff; margin-left: 6px; }
+    .pn-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+    .pn-chips button { border: 1px solid var(--line); background: var(--paper); font-size: 13.5px; padding: 5px 10px; cursor: pointer; border-radius: 20px; color: var(--ink); }
+    .pn-noti { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 12px 0; box-shadow: var(--shadow); }
+    .pn-noti img { width: 34px; height: 34px; border-radius: 8px; }
+    .pn-noti b { display: block; font-size: 15px; font-family: var(--body); }
+    .pn-noti span { display: block; font-size: 14px; color: var(--ink-2); line-height: 1.35; }
+    .pn-pie { display: flex; justify-content: space-between; margin-top: 10px; }
+    .btn.confirmar { background: #8E1F17; border-color: #8E1F17; color: #fff; }
+
+    /* Recuerdo (después de la boda) */
+    .recuerdo { margin-top: 30px; text-align: left; }
+    .recuerdo .x-kicker { margin-bottom: 10px; }
+    .rec-firmas { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; }
+    .rec-firmas .firma-item { flex: 0 0 82%; scroll-snap-align: center; }
+    .rec-trivia { list-style: none; padding: 0; margin: 0 0 6px; }
+    .rec-trivia li { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line-2); }
+    .rec-trivia b { font-family: var(--display); font-size: 22px; font-weight: 500; width: 24px; }
+    .rec-trivia span { flex: 1; }
+    .rec-trivia small { font-family: var(--caps); font-size: 10px; letter-spacing: .12em; color: var(--muted); }
+    .rec-bloque + .rec-bloque { margin-top: 24px; }
+
+    /* Compartimos viaje */
+    .vj-filtros { display: flex; justify-content: center; gap: 8px; margin: 0 0 14px; }
+    .vj-filtros button { border: 1px solid var(--line); background: var(--paper); font-family: var(--caps); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; padding: 8px 12px; cursor: pointer; color: var(--ink); }
+    .vj-filtros button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .vj-lista { display: grid; gap: 10px; }
+    .vj-item { border: 1px solid var(--line); background: var(--card); padding: 14px 16px; }
+    .vj-item header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .vj-item strong { font-family: var(--display); font-size: 21px; font-weight: 500; }
+    .vj-tipo { font-family: var(--caps); font-size: 9.5px; letter-spacing: .14em; padding: 3px 8px; border: 1px solid var(--ink); white-space: nowrap; }
+    .vj-tipo.ofrece { background: var(--ink); color: #fff; }
+    .vj-item p { margin: 4px 0 0; font-size: 15.5px; color: var(--ink-2); }
+    .vj-item a { display: inline-block; margin-top: 8px; font-size: 15px; color: var(--ink); }
+    .vj-vacio { text-align: center; color: var(--muted); font-style: italic; margin: 8px 0; }
+    .vj-form { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line-2); }
+    .vj-tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .vj-tipos label { position: relative; }
+    .vj-tipos input { position: absolute; opacity: 0; }
+    .vj-tipos span { display: block; text-align: center; padding: 12px 8px; border: 1px solid var(--line); background: var(--paper); cursor: pointer; font-size: 16px; }
+    .vj-tipos input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .vj-tipos input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .vj-check { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; margin-top: 14px; cursor: pointer; }
+    .vj-check input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--ink); }
+
+    /* Música dentro de la app */
+    .pl-aca { display: block; margin: 6px auto 14px; font-size: 15px; }
+    .pl-frame { margin: 0 0 16px; }
+    .pl-frame iframe { width: 100%; height: 352px; border: 0; border-radius: 12px; background: var(--line-2); }
+
+    /* Venís de lejos */
+    .lejos-lista { list-style: none; padding: 0; margin: 0; }
+    .lejos-lista li { padding: 14px 0; border-bottom: 1px solid var(--line-2); }
+    .lejos-lista li:last-child { border-bottom: 0; }
+    .lejos-lista strong { display: block; font-family: var(--display); font-size: 21px; font-weight: 500; }
+    .lejos-lista p { margin: 4px 0 0; font-size: 16px; color: var(--ink-2); }
+    .lejos-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .lejos-btns .btn { flex: 1 1 auto; }
+
+    .letra-grande .firma-item blockquote { font-size: 23px; }
+    .letra-grande .md-txt p, .letra-grande .vj-item p, .letra-grande .lejos-lista p { font-size: 18px; }
   </style>
 </head>
 <body>
@@ -1348,6 +1506,7 @@
     <a href="#preboda">Nuestra preboda</a>
     <a href="#fotos">Fotos del día</a>
     <a href="#trivia">Trivia</a>
+    <a href="#firmas">Libro de firmas</a>
     <a href="#preguntas">Preguntas frecuentes</a>
     <a href="#consultas">Consultas</a>
   </div>
@@ -1518,6 +1677,7 @@
               </div>
             </div>
           </div>
+          <div id="extras-ubicacion"></div>
         </div>
       </div>
     </section>
@@ -1552,6 +1712,7 @@
               <div class="rsvp-ok-acciones">
                 <a class="btn btn-dark" id="ok-agendar" href="/boda.ics">Agendar la fecha</a>
                 <a class="btn btn-light" href="#cronograma">Ver el cronograma</a>
+                <button type="button" class="btn btn-light" data-historia style="grid-column:1/-1">Compartir en mis historias</button>
               </div>
               <p class="hint" style="margin:18px 0 4px">¿Cambió algo? Escribinos y lo corregimos.</p>
               <button type="button" class="link-btn" id="rsvp-otra">Confirmar por otra persona</button>
@@ -1798,6 +1959,45 @@
         <div class="module-content">
           <div class="card framed trivia" id="trivia-box" aria-live="polite"></div>
           <div class="trivia-ranking hidden" id="trivia-ranking"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LIBRO DE FIRMAS (se publican solo las que aprueban los novios)
+         ===================================================================== -->
+    <section id="firmas" class="section" data-unlock="2027-01-17">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Libro de firmas</h2>
+          <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
+          <p class="phrase">Dejanos unas palabras, un deseo o un consejo para esta nueva etapa. Las vamos a guardar para siempre.</p>
+          <p class="verse">«Sobre toda cosa guardada, guarda tu corazón.»<cite>Proverbios 4:23</cite></p>
+        </div>
+        <div class="module-content">
+          <div class="card framed libro">
+            <form id="firma-form" novalidate>
+              <div class="field papel">
+                <label for="firma-nombre">Tu nombre</label>
+                <input type="text" id="firma-nombre" maxlength="60" autocomplete="name" autocapitalize="words" placeholder="Como querés que aparezca" />
+              </div>
+              <div class="field papel">
+                <label for="firma-texto">Tu mensaje</label>
+                <textarea id="firma-texto" maxlength="600" placeholder="Escribinos lo que te salga del corazón…"></textarea>
+                <span class="x-cuenta" id="firma-cuenta">0/600</span>
+              </div>
+              <div class="form-msg hidden" id="firma-msg" role="status"></div>
+              <button type="submit" class="btn btn-dark btn-block" id="firma-enviar">Firmar el libro</button>
+              <p class="hint center">Lo leemos y lo publicamos acá en unos días.</p>
+            </form>
+            <div class="firma-ok hidden" id="firma-ok" aria-live="polite">
+              <svg class="pluma" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 6C26 8 16 18 12 34l-3 8"/><path d="M40 6c-1 10-8 20-22 24"/><path d="M15 26c5 0 10-2 14-6"/><path d="M6 42h14"/></svg>
+              <p class="x-titulo">¡Gracias, <span id="firma-ok-nombre"></span>!</p>
+              <p style="margin:0 auto;max-width:34ch">Ya nos llegó tu firma. La vamos a leer con mucho amor y en unos días la vas a ver publicada acá 🤍</p>
+              <button type="button" class="link-btn" id="firma-otra" style="margin-top:12px">Escribir otra</button>
+            </div>
+          </div>
+          <div class="firmas-lista" id="firmas-lista"></div>
         </div>
       </div>
     </section>
@@ -2058,6 +2258,13 @@
       // Álbum compartido (Google Fotos) para el día de la boda
       albumUrl: "https://photos.app.goo.gl/N6zcZHoMbyu3icjX6",
       oneSignalAppId: "9f22005e-620e-4c8c-bf01-617c3c27a482",   // avisos al celu (OneSignal)
+
+      // Extras que se pueden apagar poniendo false
+      extras: {
+        viajes: true,        // «¿Compartimos viaje?» en Ubicación
+        musicaEnApp: true,   // reproductor de Spotify dentro de la sección Música
+        deLejos: true        // «¿Venís de lejos?» para la familia de Chile y los que viajan
+      },
       // Trivia: la primera opción de cada pregunta es la correcta (en la página se mezclan solas).
       trivia: [
         { q: "¿Dónde se conocieron?", o: ["En la iglesia", "En la facultad", "En un cumpleaños", "Por amigos en común"] },
@@ -3615,7 +3822,11 @@
     const esNovios = p => { const g = (p.grupo || []).map(x => (x.nombre + " " + x.apellido).toLowerCase()); return g.includes("cami ermacora") && g.includes("ricky donegana"); };
     function aplicarPerfil() {
       if (!perfil) return;
-      if (esNovios(perfil)) { $("#saludo")?.remove(); if (window.__rsvpPerfil) window.__rsvpPerfil(perfil); return; }
+      if (esNovios(perfil)) {
+        $("#saludo")?.remove(); if (window.__rsvpPerfil) window.__rsvpPerfil(perfil);
+        if (!$("#btn-panel-novios") && $("#mi-panel")) $("#mi-panel").insertAdjacentHTML("beforeend", `<button type="button" class="btn btn-light btn-block" id="btn-panel-novios" data-panel style="margin:0">Panel de novios</button>`);
+        return;
+      }
       const nombre = perfil.nombre;
       const quien = $("#env-quien");
       if (quien && !document.documentElement.classList.contains("post-boda")) quien.textContent = nombre;
@@ -3846,8 +4057,8 @@
     /* ---------- Modo app: barra inferior, actualizar deslizando ---------- */
     const TABS = [
       { href: "#inicio", t: "Inicio", ico: '<path d="M4 11l8-6.5 8 6.5V20h-5v-5h-6v5H4z"/>' },
-      { href: "#cronograma", t: "El día", ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>' },
-      { href: "#mesas", t: "Mi lugar", ico: '<circle cx="12" cy="12" r="5"/><circle cx="12" cy="3.5" r="1.3"/><circle cx="12" cy="20.5" r="1.3"/><circle cx="3.5" cy="12" r="1.3"/><circle cx="20.5" cy="12" r="1.3"/>' },
+      { href: "#cronograma", t: "Cronograma", ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>' },
+      { href: "", id: "tab-midia", t: "Mi día", ico: '<path d="M3.5 7.5h17v3a2 2 0 000 3v3h-17v-3a2 2 0 000-3z"/><path d="M14.5 7.5v9" stroke-dasharray="1.5 2"/>' },
       { href: "#fotos", t: "Fotos", ico: '<rect x="3.5" y="7" width="17" height="12" rx="1"/><circle cx="12" cy="13" r="3.3"/><path d="M8.5 7l1.4-2.5h4.2L15.5 7"/>' },
       { href: "", t: "Más", ico: '<circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/>' }
     ];
@@ -3858,7 +4069,7 @@
       nav.className = "tabbar"; nav.setAttribute("aria-label", "Secciones de la app");
       nav.innerHTML = TABS.map(x => x.href
         ? `<a href="${x.href}"><svg viewBox="0 0 24 24">${x.ico}</svg><span>${x.t}</span></a>`
-        : `<button type="button" id="tab-mas"><svg viewBox="0 0 24 24">${x.ico}</svg><span>${x.t}</span></button>`).join("");
+        : `<button type="button" id="${x.id || "tab-mas"}"${x.id === "tab-midia" ? " data-midia" : ""}><svg viewBox="0 0 24 24">${x.ico}</svg><span>${x.t}</span></button>`).join("");
       document.body.appendChild(nav);
       nav.addEventListener("click", e => { if (e.target.closest("a,button")) vibrar(8); });
       $("#tab-mas").addEventListener("click", abrirMas);
@@ -3866,7 +4077,7 @@
         const y = scrollY + innerHeight * 0.35;
         const dentro = h => { const el = $(h); return el && el.offsetTop <= y && y < el.offsetTop + el.offsetHeight; };
         const std = $("#save-the-date");
-        const actual = y < std.offsetTop + std.offsetHeight ? "#inicio" : ["#cronograma", "#mesas", "#fotos"].find(dentro) || "";
+        const actual = y < std.offsetTop + std.offsetHeight ? "#inicio" : ["#cronograma", "#fotos"].find(dentro) || "";
         $$(".tabbar a").forEach(a => a.classList.toggle("activo", a.getAttribute("href") === actual));
       };
       addEventListener("scroll", marcar, { passive: true }); marcar();
@@ -3879,6 +4090,9 @@
       }).join("");
       abrirHoja("hoja-mas", "Más", "", `<div class="menu-mas">
         <button type="button" id="mas-pasaporte">Tu pasaporte <small>${Object.keys(sellos).length}/${SELLOS.length}</small></button>
+        <button type="button" data-midia>Mi día <small>Tu tarjeta</small></button>
+        <button type="button" data-historia>Compartir en historias</button>
+        ${(perfil && esNovios(perfil)) || modoPrevia ? `<button type="button" data-panel>Panel de novios <small>Con clave</small></button>` : ""}
         ${items}
         <button type="button" role="switch" id="mas-letra" aria-checked="${document.documentElement.classList.contains("letra-grande")}">Letra más grande <span class="interruptor"></span></button>
       </div>`);
@@ -4162,6 +4376,681 @@
       pintar();
     }
 
+
+    /* =====================================================================
+       EXTRAS · íconos de línea compartidos
+       ===================================================================== */
+    const ICO_X = {
+      reloj: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+      pin: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+      mesa: '<circle cx="12" cy="12" r="5"/><circle cx="12" cy="3.5" r="1.3"/><circle cx="12" cy="20.5" r="1.3"/><circle cx="3.5" cy="12" r="1.3"/><circle cx="20.5" cy="12" r="1.3"/>',
+      plato: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="4"/><path d="M2.5 4v5a1.5 1.5 0 003 0V4M4 9v11M21.5 4c-1.5 0-2.5 2-2.5 5s1 3 2.5 3V20"/>',
+      gente: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14.5 14.2c.8-.4 1.6-.6 2.5-.6 2.4 0 4 1.8 4 4.4"/>',
+      percha: '<path d="M12 6.5a2 2 0 112 2c-1 .4-2 1-2 2v.8M12 11.3L3 17.5h18z"/>',
+      sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+      nube: '<path d="M7 18h10a4 4 0 00.6-8 5.5 5.5 0 00-10.6 1.2A3.4 3.4 0 007 18z"/>',
+      solnube: '<path d="M8.5 4.5v1.6M3.6 9.5h1.6M5 6l1.1 1.1M13 6l-1.1 1.1"/><path d="M6.2 11.6a3 3 0 015.2-2.8"/><path d="M9 19.5h8.5a3.5 3.5 0 00.5-7 4.8 4.8 0 00-9.2 1A3 3 0 009 19.5z"/>',
+      lluvia: '<path d="M7 15h10a4 4 0 00.6-8 5.5 5.5 0 00-10.6 1.2A3.4 3.4 0 007 15z"/><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/>',
+      tormenta: '<path d="M7 14.5h10a4 4 0 00.6-8 5.5 5.5 0 00-10.6 1.2A3.4 3.4 0 007 14.5z"/><path d="M12.5 15.5l-2 3.5h3l-2 3.5"/>',
+      niebla: '<path d="M4 9h16M3 13h18M5 17h14"/>',
+      ticket: '<path d="M3.5 7.5h17v3a2 2 0 000 3v3h-17v-3a2 2 0 000-3z"/><path d="M14.5 7.5v9" stroke-dasharray="1.5 2"/>',
+      historia: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><circle cx="12" cy="11" r="3"/><path d="M10 18h4"/>',
+      llave: '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/>'
+    };
+    const icoX = (k, cls) => `<svg class="${cls || ""}" viewBox="0 0 24 24" aria-hidden="true">${ICO_X[k]}</svg>`;
+    const extra = k => !CONFIG.extras || CONFIG.extras[k] !== false;
+    const seccionAbierta = id => {
+      const s = $("#" + id);
+      return mostrarTodo || !s || !s.dataset.unlock || new Date(s.dataset.unlock + "T00:00:00-03:00") <= ahoraReal();
+    };
+    const miNombre = () => perfil && !esNovios(perfil) ? (perfil.nombre + " " + (perfil.apellido || "")).trim() : "";
+    async function pedirPlanilla(accion, extraQ) {
+      if (!CONFIG.appsScriptUrl) throw new Error("sin planilla");
+      const r = await fetch(CONFIG.appsScriptUrl + "?accion=" + accion + (extraQ || ""));
+      return r.json();
+    }
+
+    /* =====================================================================
+       LIBRO DE FIRMAS
+       ===================================================================== */
+    let firmasCache = null;
+    function initFirmas() {
+      const form = $("#firma-form");
+      if (!form) return;
+      const nom = $("#firma-nombre"), txt = $("#firma-texto"), msg = $("#firma-msg"), btn = $("#firma-enviar");
+      const ponerNombre = () => { if (!nom.value && miNombre()) nom.value = miNombre(); };
+      ponerNombre(); setTimeout(ponerNombre, 3000);
+      txt.addEventListener("input", () => { $("#firma-cuenta").textContent = `${txt.value.length}/600`; });
+      const enviada = f => {
+        form.classList.add("hidden");
+        $("#firma-ok").classList.remove("hidden");
+        $("#firma-ok-nombre").textContent = f.nombre.split(" ")[0];
+      };
+      const previa = LS.get("cyr-firma", null);
+      if (previa) enviada(previa);
+      $("#firma-otra").addEventListener("click", () => {
+        form.classList.remove("hidden"); $("#firma-ok").classList.add("hidden");
+        txt.value = ""; $("#firma-cuenta").textContent = "0/600"; msg.classList.add("hidden"); txt.focus();
+      });
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const n = nom.value.trim(), m = txt.value.trim();
+        if (!n || m.length < 3) { mostrarMsg(msg, "Escribí tu nombre y tu mensaje, así sabemos de quién es 🤍"); return; }
+        if (!CONFIG.appsScriptUrl) { mostrarMsg(msg, "El libro de firmas se habilita muy pronto."); return; }
+        btn.disabled = true; btn.textContent = "Enviando…";
+        try {
+          await enviar({ tipo: "firma", nombre: n, mensaje: m });
+          const f = { nombre: n, mensaje: m, fecha: new Date().toISOString() };
+          LS.set("cyr-firma", f); msg.classList.add("hidden"); enviada(f); vibrar([15, 30, 15]);
+        } catch (err) {
+          mostrarMsg(msg, "No pudimos enviar tu firma. Probá de nuevo en un ratito.");
+        } finally { btn.disabled = false; btn.textContent = "Firmar el libro"; }
+      });
+      cargarFirmas();
+    }
+    async function cargarFirmas() {
+      try {
+        const d = await pedirPlanilla("firmas");
+        if (!d.ok) return;
+        firmasCache = d.firmas || [];
+        pintarFirmas(false); pintarRecuerdo();
+      } catch (e) {}
+    }
+    const firmaHTML = f => `<figure class="firma-item"><blockquote>${esc(f.mensaje)}</blockquote><figcaption>${esc(f.nombre)}</figcaption></figure>`;
+    function pintarFirmas(todas) {
+      const box = $("#firmas-lista");
+      if (!box || !firmasCache) return;
+      if (!firmasCache.length) { box.innerHTML = `<p class="hint center">Todavía no hay firmas publicadas. ¡Estrenalo vos!</p>`; return; }
+      const N = matchMedia("(min-width: 720px)").matches ? 6 : 3;
+      const ver = todas ? firmasCache : firmasCache.slice(0, N);
+      box.innerHTML = `<p class="x-kicker">Lo que nos dejaron · ${firmasCache.length}</p><div class="firmas">${ver.map(firmaHTML).join("")}</div>
+        ${firmasCache.length > N ? `<p class="center" style="margin:6px 0 0"><button type="button" class="link-btn" id="firmas-mas">${todas ? "Ver menos" : `Ver todas las firmas (${firmasCache.length})`}</button></p>` : ""}`;
+      $("#firmas-mas")?.addEventListener("click", () => { pintarFirmas(!todas); if (todas) $("#firmas").scrollIntoView({ behavior: "smooth" }); });
+    }
+
+    /* =====================================================================
+       PANEL DE LOS NOVIOS (con la clave CLAVE_PANEL del Apps Script)
+       ===================================================================== */
+    const PLANTILLAS_AVISO = [
+      ["Empieza la ceremonia", "En 5 minutos empieza la ceremonia", "Te pedimos el celu en silencio para vivirlo juntos 🙏🏻🤍", "#cronograma"],
+      ["Primera tanda", "¡Arranca el baile! 💃🏻", "Primera tanda: Rebobinando, años 80 y 90 🪩", "#musica"],
+      ["Fotos", "Subí tus fotos 📸", "Queremos verlo todo: subí tus fotos y videos al álbum 👇🏻", "#fotos"],
+      ["Brindis", "Brindis final 🥂", "Vení a la pista, que brindamos todos juntos 🤍", "#cronograma"],
+      ["Recordatorio", "¿Ya nos confirmaste? 👀", "Es un minuto y nos ayuda un montón 🤍", "#confirmar"]
+    ];
+    const DESTINOS_AVISO = [["", "Inicio"], ["#ubicacion", "Ubicación"], ["#confirmar", "Confirmar"], ["#regalos", "Regalos"], ["#cronograma", "Cronograma"],
+      ["#mesas", "Mesas"], ["#musica", "Música"], ["#preboda", "Preboda"], ["#fotos", "Fotos del día"], ["#trivia", "Trivia"], ["#firmas", "Libro de firmas"]];
+    function abrirPanel() {
+      abrirHoja("hoja-panel", "Panel de novios", "Solo para Cami y Ricky", `<div id="panel-cuerpo"></div>`);
+      const clave = LS.get("cyr-panel-clave", "");
+      clave ? cargarPanel(clave) : pedirClavePanel();
+    }
+    function pedirClavePanel(error) {
+      const c = $("#panel-cuerpo"); if (!c) return;
+      c.innerHTML = `<form id="panel-login" class="cert-pide" autocomplete="on">
+          <div class="field"><label for="panel-clave">Clave del panel</label><input type="password" id="panel-clave" autocomplete="current-password" /></div>
+          ${error ? `<p class="err-txt">${error}</p>` : ""}
+          <button type="submit" class="btn btn-dark btn-block" style="margin-top:16px">Entrar</button>
+          <p class="hint center">Es la clave que cargaron como CLAVE_PANEL en el Apps Script.</p>
+        </form>`;
+      setTimeout(() => $("#panel-clave")?.focus(), 350);
+      $("#panel-login").addEventListener("submit", e => { e.preventDefault(); const v = $("#panel-clave").value.trim(); if (v) cargarPanel(v); });
+    }
+    async function cargarPanel(clave) {
+      const c = $("#panel-cuerpo"); if (!c) return;
+      c.innerHTML = `<p class="prev-carga">Trayendo los números de la planilla…</p>`;
+      let d;
+      try { d = await pedirPlanilla("panel", "&clave=" + encodeURIComponent(clave)); }
+      catch (e) { c.innerHTML = `<p class="err-txt">No pudimos conectar con la planilla. Probá de nuevo en un rato.</p>`; return; }
+      if (!d.ok) { LS.set("cyr-panel-clave", ""); pedirClavePanel("Esa clave no es la correcta."); return; }
+      LS.set("cyr-panel-clave", clave);
+      const pct = (a, b) => b ? Math.min(100, Math.round(a / b * 100)) : 0;
+      const meta = (CONFIG.fondo && CONFIG.fondo.meta) || 0;
+      const fila = (a, b) => `<div class="pn-fila"><span>${a}</span><span>${b}</span></div>`;
+      const menus = Object.entries(d.menus || {}).sort((a, b) => b[1] - a[1]);
+      c.innerHTML = `
+        <div class="pn-kpis">
+          <div class="pn-kpi"><b>${d.asisten}</b><span>Vienen</span></div>
+          <div class="pn-kpi"><b>${d.noAsisten}</b><span>No pueden</span></div>
+          <div class="pn-kpi"><b>${d.respuestas}</b><span>Respuestas</span></div>
+          <div class="pn-kpi"><b>${d.lista}</b><span>En la lista</span></div>
+        </div>
+        <div class="pn-bloque"><h4>Confirmaciones</h4>
+          <div class="pn-barra"><span style="width:${pct(d.respuestas, d.lista)}%"></span></div>
+          <p class="hint" style="margin:0">Respondieron ${d.respuestas} de ${d.lista} personas (${pct(d.respuestas, d.lista)} %).</p>
+          ${(d.ultimas || []).length ? `<div style="margin-top:10px">${d.ultimas.map(u => fila(esc(u.nombre), u.asiste === "Sí" ? esc(u.menu || "Viene") : "No viene")).join("")}</div>` : ""}
+        </div>
+        ${menus.length ? `<div class="pn-bloque"><h4>Menús</h4>${menus.map(([m, n]) => fila(esc(m), n)).join("")}</div>` : ""}
+        <div class="pn-bloque"><h4>Fondo de regalos ${d.regalosPendientes ? `<span class="pn-alerta">${d.regalosPendientes} por aprobar</span>` : ""}</h4>
+          ${meta ? `<div class="pn-barra"><span style="width:${pct(d.recaudado, meta)}%"></span></div>` : ""}
+          <p class="hint" style="margin:0">${pesos(d.recaudado || 0)}${meta ? ` de ${pesos(meta)} (${pct(d.recaudado, meta)} %)` : ""}. Solo suman los aprobados.</p>
+        </div>
+        <div class="pn-bloque"><h4>Libro de firmas ${d.firmasPendientes ? `<span class="pn-alerta">${d.firmasPendientes} por aprobar</span>` : ""}</h4>
+          ${fila("Publicadas", d.firmasAprobadas)}${fila("Esperando tu aprobación", d.firmasPendientes)}
+          <p class="hint" style="margin:4px 0 0">Se aprueban en la planilla, pestaña «Libro de firmas», columna Estado.</p>
+        </div>
+        <div class="pn-bloque"><h4>Mesas</h4>${fila("Invitados con mesa asignada", `${d.conMesa} de ${d.lista}`)}</div>
+        ${(d.trivia || []).length ? `<div class="pn-bloque"><h4>Trivia · los que más los conocen</h4>${d.trivia.map((t, i) => fila(`${i + 1}. ${esc(t.nombre)}`, `${t.puntos}/${(CONFIG.trivia || []).length} · ${t.segundos} s`)).join("")}</div>` : ""}
+        ${extra("viajes") ? `<div class="pn-bloque"><h4>Compartimos viaje</h4>${fila("Publicaciones visibles", d.viajes)}</div>` : ""}
+        <div class="pn-bloque"><h4>Mandar un aviso a todos</h4>
+          ${d.avisos ? `
+          <div class="pn-chips">${PLANTILLAS_AVISO.map((p, i) => `<button type="button" data-pl="${i}">${p[0]}</button>`).join("")}</div>
+          <form id="pn-aviso" novalidate>
+            <div class="field"><label for="pn-titulo">Título</label><input type="text" id="pn-titulo" maxlength="60" placeholder="¡Arranca el baile! 💃🏻" /></div>
+            <div class="field"><label for="pn-texto">Mensaje</label><textarea id="pn-texto" maxlength="180" placeholder="Escribí el aviso, cortito y cálido 🤍"></textarea></div>
+            <div class="field"><label for="pn-destino">Al tocarlo, abre</label><select id="pn-destino">${DESTINOS_AVISO.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></div>
+            <div class="pn-noti" aria-hidden="true"><img src="/icon-192.png" alt=""><div><b id="pn-p-t">Cami &amp; Ricky</b><span id="pn-p-x">Así le va a llegar a cada invitado.</span></div></div>
+            <div class="form-msg hidden" id="pn-msg" role="status"></div>
+            <button type="submit" class="btn btn-dark btn-block" id="pn-enviar">Enviar a todos</button>
+            <p class="hint center">Les llega a todos los que activaron los avisos. No se puede deshacer.</p>
+          </form>` : `<p class="hint" style="margin:0">Faltan las claves de OneSignal en el Apps Script.</p>`}
+        </div>
+        <div class="pn-pie"><button type="button" class="link-btn" id="pn-actualizar">Actualizar</button><button type="button" class="link-btn" id="pn-salir">Salir del panel</button></div>`;
+      $("#pn-actualizar").addEventListener("click", () => cargarPanel(clave));
+      $("#pn-salir").addEventListener("click", () => { LS.set("cyr-panel-clave", ""); cerrarHoja(); toast("Cerraste el panel en este celu."); });
+      const f = $("#pn-aviso");
+      if (!f) return;
+      const prev = () => { $("#pn-p-t").textContent = $("#pn-titulo").value || "Cami & Ricky"; $("#pn-p-x").textContent = $("#pn-texto").value || "Así le va a llegar a cada invitado."; };
+      f.addEventListener("input", () => { prev(); armado = false; $("#pn-enviar").textContent = "Enviar a todos"; $("#pn-enviar").classList.remove("confirmar"); });
+      $$("[data-pl]", c).forEach(b => b.addEventListener("click", () => {
+        const p = PLANTILLAS_AVISO[+b.dataset.pl];
+        $("#pn-titulo").value = p[1]; $("#pn-texto").value = p[2]; $("#pn-destino").value = p[3];
+        f.dispatchEvent(new Event("input"));
+      }));
+      let armado = false;
+      f.addEventListener("submit", async e => {
+        e.preventDefault();
+        const titulo = $("#pn-titulo").value.trim(), texto = $("#pn-texto").value.trim(), btn = $("#pn-enviar"), msg = $("#pn-msg");
+        if (!titulo || !texto) { mostrarMsg(msg, "Completá el título y el mensaje."); return; }
+        if (!armado) { armado = true; btn.textContent = "¿Seguro? Tocá de nuevo para enviar"; btn.classList.add("confirmar"); return; }
+        armado = false; btn.disabled = true; btn.textContent = "Enviando…"; btn.classList.remove("confirmar");
+        try {
+          await enviar({ tipo: "aviso", clave, titulo, texto, url: "https://camiyricky.vercel.app/" + $("#pn-destino").value });
+          mostrarMsg(msg, "¡Listo! El aviso salió para todos 🤍", true);
+          f.reset(); prev();
+        } catch (err) {
+          mostrarMsg(msg, /subscribed/i.test(String(err.message)) ? "Todavía no hay nadie con los avisos activados." : "No se pudo enviar el aviso. Probá de nuevo.");
+        } finally { btn.disabled = false; btn.textContent = "Enviar a todos"; }
+      });
+    }
+    function initPanel() {
+      document.addEventListener("click", e => { if (e.target.closest("[data-panel]")) { e.preventDefault(); abrirPanel(); } });
+      const bar = $("#preview-bar");
+      if (bar && modoPrevia) bar.insertAdjacentHTML("beforeend", `<button type="button" data-panel>Panel</button>`);
+      if (params.has("panel")) setTimeout(abrirPanel, 600);
+    }
+
+    /* =====================================================================
+       CLIMA DEL 17/4 (Open-Meteo, gratis y sin clave). Aparece una semana antes.
+       ===================================================================== */
+    const CLIMA_DIAS = 7;
+    const climaIcono = c => c <= 1 ? "sol" : c <= 2 ? "solnube" : c <= 3 ? "nube" : c <= 48 ? "niebla" : c >= 95 ? "tormenta" : "lluvia";
+    const climaTexto = c => c <= 1 ? "Despejado" : c <= 2 ? "Algo nublado" : c <= 3 ? "Nublado" : c <= 48 ? "Neblina" : c <= 57 ? "Llovizna" : c <= 67 ? "Lluvia" : c <= 77 ? "Nieve" : c <= 82 ? "Chaparrones" : "Tormentas";
+    let climaPromesa = null;
+    function climaDisponible() {
+      const falta = new Date(CONFIG.inicio) - ahoraReal();
+      return falta <= CLIMA_DIAS * 864e5 && ahoraReal() < new Date(CONFIG.fin);
+    }
+    function obtenerClima() {
+      if (climaPromesa) return climaPromesa;
+      const guardado = LS.get("cyr-clima", null);
+      if (guardado && Date.now() - guardado.t < 3 * 36e5) return (climaPromesa = Promise.resolve(guardado.d));
+      const dia = CONFIG.inicio.slice(0, 10), L = CONFIG.lugar;
+      const q = new URLSearchParams({ latitude: L.lat, longitude: L.lng, timezone: "America/Argentina/Buenos_Aires", start_date: dia, end_date: dia,
+        daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+        hourly: "temperature_2m,precipitation_probability,weather_code" });
+      climaPromesa = fetch("https://api.open-meteo.com/v1/forecast?" + q).then(r => r.json()).then(j => {
+        if (!j.daily || !j.daily.time || !j.daily.time.length) throw new Error("sin pronóstico");
+        const horas = (j.hourly.time || []).map((t, i) => ({ h: +t.slice(11, 13), temp: j.hourly.temperature_2m[i], lluvia: j.hourly.precipitation_probability[i], code: j.hourly.weather_code[i] }))
+          .filter(x => x.h >= 13 && x.h <= 20);
+        const d = { code: j.daily.weather_code[0], max: j.daily.temperature_2m_max[0], min: j.daily.temperature_2m_min[0], lluvia: j.daily.precipitation_probability_max[0], horas };
+        LS.set("cyr-clima", { t: Date.now(), d });
+        return d;
+      }).catch(() => { climaPromesa = null; return null; });
+      return climaPromesa;
+    }
+    function climaConsejo(d) {
+      const tardeMin = d.horas.length ? Math.min(...d.horas.map(h => h.temp)) : d.min;
+      const c = [];
+      if (d.lluvia >= 40) c.push("Puede llover: la quinta tiene salón techado, pero traé paraguas para el camino.");
+      if (tardeMin <= 15) c.push("A la tarde refresca: traé un abrigo liviano.");
+      if (d.max >= 28) c.push("Va a hacer calor: protector solar y mucha agua.");
+      return c.length ? c.join(" ") : "Un día lindo para celebrar juntos 🤍";
+    }
+    function climaHTML(d, completo) {
+      return `<div class="clima"><div class="clima-ico">${icoX(climaIcono(d.code))}</div><div>
+          <div class="clima-temp">${Math.round(d.max)}° <small>/ ${Math.round(d.min)}°</small></div>
+          <div class="clima-det">${climaTexto(d.code)} · lluvia ${d.lluvia == null ? "–" : d.lluvia + " %"}</div></div></div>
+        <p class="clima-consejo">${climaConsejo(d)}</p>
+        ${completo && d.horas.length ? `<div class="clima-horas">${d.horas.filter((x, i) => i % 1 === 0).map(x => `<div><span>${x.h} h</span>${Math.round(x.temp)}°</div>`).join("")}</div>` : ""}`;
+    }
+    async function initClima() {
+      const sec = $("#ubicacion .module-content");
+      if (!sec || !climaDisponible()) return;
+      const d = await obtenerClima();
+      if (!d) return;
+      let c = $("#clima-card");
+      if (!c) { c = document.createElement("div"); c.id = "clima-card"; c.className = "card framed"; $(".grid-2", sec).after(c); }
+      c.innerHTML = `<p class="x-kicker" style="margin-bottom:14px">El clima del 17 de abril en la quinta</p>${climaHTML(d, true)}
+        <p class="hint" style="margin-top:12px;text-align:center">Pronóstico de Open-Meteo. Se actualiza cada vez que entrás.</p>`;
+    }
+
+    /* =====================================================================
+       PROBADOR DE COLORES (dress code)
+       ===================================================================== */
+    const TONOS_PROBADOR = [
+      ["Negro", "#141414"], ["Azul marino", "#1F2A44"], ["Azul", "#2F5DA8"], ["Celeste", "#9CC3E6"], ["Verde", "#2E6B4F"], ["Verde agua", "#8FCFC0"],
+      ["Lila", "#B7A3D9"], ["Violeta", "#5B3A8C"], ["Rosa", "#E8A3B5"], ["Fucsia", "#C2185B"], ["Bordó", "#6D1A2A"], ["Rojo", "#C62828"],
+      ["Coral", "#F2735E"], ["Naranja", "#E8833A"], ["Amarillo", "#F2C94C"], ["Dorado", "#C9A24B"], ["Plateado", "#BFC3C7"], ["Gris", "#7A7D82"],
+      ["Marrón", "#6B4A35"], ["Nude", "#E3C4A8"], ["Beige", "#D8C6A5"], ["Crudo", "#E7DDC7"], ["Marfil", "#F7F2E3"], ["Blanco", "#FFFFFF"]
+    ];
+    function hsl(hex) {
+      const n = parseInt(hex.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+      if (!d) return [0, 0, l];
+      const s = d / (1 - Math.abs(2 * l - 1));
+      let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h = (h * 60 + 360) % 360;
+      return [h, s, l];
+    }
+    function evaluarColor(hex) {
+      const [h, s, l] = hsl(hex);
+      const rojizo = h <= 14 || h >= 342;
+      if (l >= 0.9 || (h >= 20 && h <= 62 && s <= 0.6 && l >= 0.72) || (s <= 0.12 && l >= 0.84))
+        return ["no", "Reservado para Cami", "El blanco y sus tonos (marfil, hueso, crudo, beige) quedan para la novia. ¡Elegí otro!"];
+      if (rojizo && s >= 0.45 && l >= 0.3 && l <= 0.62)
+        return ["no", "El rojo, para nadie", "Es el único color que pedimos no usar. Probá con otro 🤍"];
+      if (rojizo && s >= 0.4 && ((l > 0.62 && l <= 0.74) || (l >= 0.16 && l < 0.3)))
+        return ["ojo", "Mejor evitalo", "Está muy cerca del rojo. Si tenés dudas, escribinos y lo vemos."];
+      return ["si", "¡Va perfecto!", "Ese color está buenísimo para la fiesta. Recordá: formal y, si sos mujer, vestido largo."];
+    }
+    function initProbador() {
+      const pal = $("#paleta");
+      if (!pal) return;
+      const box = document.createElement("div");
+      box.className = "probador"; box.id = "probador";
+      box.innerHTML = `<p class="caps muted" style="margin:0">¿Va mi color?</p>
+        <p class="hint" style="margin:4px 0 0">Tocá el color de tu ropa y te decimos.</p>
+        <div class="pr-grilla" role="group" aria-label="Colores">${TONOS_PROBADOR.map(([n, c]) => `<button type="button" class="pr-tono" style="--c:${c}" data-c="${c}" data-n="${n}" aria-label="${n}" aria-pressed="false" title="${n}"></button>`).join("")}
+          <label class="pr-tono pr-otro" title="Otro color"><span class="sr-only">Elegir otro color</span><input type="color" id="pr-otro" value="#3a6ea5"></label></div>
+        <div class="pr-res" id="pr-res" aria-live="polite"><span>Elegí un color para probar.</span></div>`;
+      pal.after(box);
+      const mostrar = (hex, nombre) => {
+        const [k, t, x] = evaluarColor(hex);
+        const r = $("#pr-res");
+        r.className = "pr-res " + k;
+        r.innerHTML = `<span class="muestra" style="background:${hex}"></span><div><b>${nombre ? esc(nombre) + ": " : ""}${t}</b><span>${x}</span></div>`;
+        vibrar(k === "si" ? 10 : [20, 30, 20]);
+      };
+      box.addEventListener("click", e => {
+        const b = e.target.closest("button[data-c]");
+        if (!b) return;
+        $$(".pr-tono", box).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        mostrar(b.dataset.c, b.dataset.n);
+      });
+      $("#pr-otro").addEventListener("input", e => { $$("button.pr-tono", box).forEach(x => x.setAttribute("aria-pressed", "false")); mostrar(e.target.value, ""); });
+    }
+
+    /* =====================================================================
+       MI DÍA: tarjeta personal
+       ===================================================================== */
+    function misRespuestas() {
+      if (perfil && perfil.respuestas && perfil.respuestas.length) return perfil.respuestas;
+      const r = LS.get("rsvp-cami-ricky", null);
+      return r && r.personas ? r.personas : [];
+    }
+    async function abrirMiDia() {
+      const p = perfil && !esNovios(perfil) ? perfil : null;
+      const resp = misRespuestas();
+      const yo = resp.find(x => p && x.nombre === p.nombre) || resp[0];
+      const vienen = resp.filter(x => x.asiste === "Sí");
+      const maps = ($("#link-maps") || {}).href || "#ubicacion";
+      const mesaAbierta = seccionAbierta("mesas"), cronoAbierto = seccionAbierta("cronograma");
+      const li = (ico, k, t, x) => `<li><span class="md-ico">${icoX(ico)}</span><div class="md-txt"><span class="caps">${k}</span><strong>${t}</strong>${x || ""}</div></li>`;
+      const mesa = p && p.mesa ? li("mesa", "Tu mesa", `Mesa ${esc(p.mesa)}`, p.companeros && p.companeros.length ? `<p>Con ${esc(p.companeros.slice(0, 6).join(", "))}${p.companeros.length > 6 ? " y más" : ""}.</p>` : "")
+        : mesaAbierta ? li("mesa", "Tu mesa", "Buscala por tu nombre", `<a href="#mesas" data-cerrar>Ir a Mesas</a>`)
+        : li("mesa", "Tu mesa", "Se revela el 3 de abril", `<p>Te avisamos cuando esté lista 🤍</p>`);
+      const menu = yo && yo.asiste === "Sí" ? li("plato", "Tu menú", esc(yo.menu || "Sin restricciones"), vienen.length > 1 ? `<p>${vienen.map(x => `${esc(x.nombre)}: ${esc(x.menu || "Sin restricciones")}`).join(" · ")}</p>` : "")
+        : yo ? li("plato", "Tu respuesta", "Nos avisaste que no podés venir", `<p>Te vamos a tener presente ese día 🤍</p>`)
+        : li("plato", "Tu menú", "Lo elegís al confirmar", `<a href="#confirmar" data-cerrar>Confirmar asistencia</a>`);
+      const crono = cronoAbierto ? li("reloj", "El cronograma", "Así va el día", `<ul class="md-crono">${CONFIG.cronograma.map(c => `<li><b>${esc(c.hora)}</b><span>${esc(c.que)}</span></li>`).join("")}</ul>`)
+        : li("reloj", "El cronograma", "Se revela el 17 de febrero", "");
+      const h = abrirHoja("hoja-midia", "Mi día", p ? `Tu día, ${esc(p.nombre)}` : "Todo lo tuyo, en un solo lugar", `
+        <ul class="md-lista">
+          ${li("ticket", "Llegada", "Sábado 17 de abril, 13 hs", `<p>La ceremonia empieza a las 14 hs en punto.</p>`)}
+          ${li("pin", "Dónde", esc(CONFIG.lugar.nombre), `<p>${esc(CONFIG.lugar.direccion)}</p><a href="${maps}" target="_blank" rel="noopener">Cómo llegar</a>`)}
+          ${mesa}
+          ${menu}
+          ${vienen.length > 1 ? li("gente", "Van", `${vienen.length} de tu grupo`, `<p>${vienen.map(x => esc(x.nombre)).join(", ")}</p>`) : ""}
+          ${li("percha", "Vestimenta", "Formal", `<p>Mujeres con vestido largo. Ni rojo ni blanco.</p><a href="#probador" data-cerrar>Probar mi color</a>`)}
+          <li id="md-clima"></li>
+          ${crono}
+        </ul>
+        <div class="md-acciones">
+          <button type="button" class="btn btn-dark btn-block" data-historia>Compartir en mis historias</button>
+          ${!yo ? `<a class="btn btn-light btn-block" href="#confirmar" data-cerrar>Confirmar asistencia</a>` : ""}
+        </div>`);
+      const cl = $("#md-clima", h);
+      if (!climaDisponible()) { cl.outerHTML = li("sol", "El clima", "El pronóstico aparece el 10 de abril", ""); return; }
+      cl.outerHTML = li("sol", "El clima", "Buscando el pronóstico…", "").replace("<li>", '<li id="md-clima">');
+      const d = await obtenerClima();
+      const nuevo = $("#md-clima", h);
+      if (!nuevo) return;
+      nuevo.outerHTML = d ? li(climaIcono(d.code), "El clima", `${climaTexto(d.code)} · ${Math.round(d.max)}° / ${Math.round(d.min)}°`, `<p>${climaConsejo(d)}</p>`)
+        : li("sol", "El clima", "No pudimos traer el pronóstico", `<p>Probá de nuevo en un rato.</p>`);
+    }
+    function initMiDia() {
+      document.addEventListener("click", e => { if (e.target.closest("[data-midia]")) { e.preventDefault(); abrirMiDia(); } });
+      const pm = $("#btn-pasaporte");
+      if (pm) pm.insertAdjacentHTML("afterend", `<button type="button" class="pasaporte-mini midia-mini" data-midia aria-haspopup="dialog">
+          <span class="ico-midia">${icoX("ticket")}</span>
+          <span class="pm-txt"><span class="caps">Tu tarjeta personal</span><strong>Mi día</strong><small>Llegada, mesa, menú y clima</small></span>
+          <svg class="pm-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg>
+        </button>`);
+    }
+
+    /* =====================================================================
+       IMÁGENES: historia de Instagram y certificado del pasaporte
+       ===================================================================== */
+    async function fuentesListas() {
+      try {
+        await Promise.all(['400 200px "Pinyon Script"', '500 80px "Cormorant Garamond"', 'italic 400 80px "Cormorant Garamond"', '500 40px "Cinzel"', '400 40px "EB Garamond"'].map(f => document.fonts.load(f)));
+        await document.fonts.ready;
+      } catch (e) {}
+    }
+    function textoEspaciado(g, t, x, y, esp) {
+      const ancho = [...t].reduce((a, ch) => a + g.measureText(ch).width + esp, -esp);
+      let cx = x - ancho / 2;
+      const al = g.textAlign; g.textAlign = "left";
+      [...t].forEach(ch => { g.fillText(ch, cx, y); cx += g.measureText(ch).width + esp; });
+      g.textAlign = al;
+    }
+    function marcoDoble(g, w, h, m) {
+      g.strokeStyle = "#141414"; g.lineWidth = 3; g.strokeRect(m, m, w - 2 * m, h - 2 * m);
+      g.strokeStyle = "#CFC7B8"; g.lineWidth = 1.5; g.strokeRect(m + 22, m + 22, w - 2 * m - 44, h - 2 * m - 44);
+    }
+    function logoAro(g, x, y, r) {
+      g.strokeStyle = "#141414"; g.lineWidth = r * 0.045; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+      g.strokeStyle = "#CFC7B8"; g.lineWidth = r * 0.015; g.beginPath(); g.arc(x, y, r * 0.9, 0, 7); g.stroke();
+      g.fillStyle = "#141414"; g.font = `500 ${r * 0.62}px "Cormorant Garamond"`; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText("C&R", x, y + r * 0.02); g.textBaseline = "alphabetic";
+    }
+    function estrella(g, x, y, s) {
+      g.fillStyle = "#141414"; g.beginPath();
+      g.moveTo(x, y - s); g.lineTo(x + s * .28, y - s * .28); g.lineTo(x + s, y); g.lineTo(x + s * .28, y + s * .28);
+      g.lineTo(x, y + s); g.lineTo(x - s * .28, y + s * .28); g.lineTo(x - s, y); g.lineTo(x - s * .28, y - s * .28); g.closePath(); g.fill();
+    }
+    async function imagenHistoria() {
+      await fuentesListas();
+      const W = 1080, H = 1920, c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      const g = c.getContext("2d");
+      g.fillStyle = "#FBF9F4"; g.fillRect(0, 0, W, H);
+      marcoDoble(g, W, H, 56);
+      logoAro(g, W / 2, 330, 96);
+      g.fillStyle = "#6B665E"; g.font = '500 30px "Cinzel"'; g.textAlign = "center";
+      textoEspaciado(g, "VOY AL CASAMIENTO DE", W / 2, 560, 7);
+      g.fillStyle = "#141414"; g.font = '400 230px "Pinyon Script"';
+      g.fillText("Cami", W / 2, 800);
+      g.font = 'italic 400 110px "Cormorant Garamond"'; g.fillText("&", W / 2, 925);
+      g.font = '400 230px "Pinyon Script"'; g.fillText("Ricky", W / 2, 1120);
+      estrella(g, W / 2, 1200, 16);
+      g.font = '500 58px "Cormorant Garamond"'; g.fillText("Sábado 17 de abril de 2027", W / 2, 1310);
+      g.fillStyle = "#3A3835"; g.font = '500 26px "Cinzel"';
+      textoEspaciado(g, "QUINTA QUERANDÍ · GENERAL RODRÍGUEZ", W / 2, 1375, 4);
+      const dias = Math.ceil((new Date(CONFIG.inicio) - ahoraReal()) / 864e5);
+      g.fillStyle = "#141414"; g.font = 'italic 400 64px "Cormorant Garamond"';
+      g.fillText(dias > 1 ? `Faltan ${dias} días` : dias === 1 ? "¡Es mañana!" : dias >= -1 && ahoraReal() < new Date(CONFIG.fin) ? "¡Es hoy!" : "¡Ya nos casamos!", W / 2, 1520);
+      const nom = perfil && !esNovios(perfil) ? perfil.nombre : "";
+      if (nom) {
+        g.fillStyle = "#6B665E"; g.font = '500 24px "Cinzel"'; textoEspaciado(g, "CON CARIÑO,", W / 2, 1630, 6);
+        g.fillStyle = "#141414"; g.font = '400 96px "Pinyon Script"'; g.fillText(nom, W / 2, 1730);
+      }
+      g.fillStyle = "#9A948A"; g.font = '500 22px "Cinzel"'; textoEspaciado(g, "CAMIYRICKY.VERCEL.APP", W / 2, 1810, 5);
+      return new Promise(r => c.toBlob(r, "image/png"));
+    }
+    async function imagenCertificado(nombre) {
+      await fuentesListas();
+      const W = 1080, H = 1350, c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      const g = c.getContext("2d");
+      g.fillStyle = "#FBF9F4"; g.fillRect(0, 0, W, H);
+      marcoDoble(g, W, H, 46);
+      logoAro(g, W / 2, 210, 70);
+      g.textAlign = "center"; g.fillStyle = "#6B665E"; g.font = '500 30px "Cinzel"';
+      textoEspaciado(g, "CERTIFICADO DE HONOR", W / 2, 360, 10);
+      g.fillStyle = "#141414"; g.font = '400 128px "Pinyon Script"'; g.fillText("Pasaporte completo", W / 2, 500);
+      g.font = 'italic 400 40px "Cormorant Garamond"'; g.fillStyle = "#3A3835"; g.fillText("Otorgado a", W / 2, 590);
+      g.fillStyle = "#141414"; g.font = '500 76px "Cormorant Garamond"'; g.fillText(nombre, W / 2, 680);
+      g.strokeStyle = "#CFC7B8"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(W / 2 - 300, 710); g.lineTo(W / 2 + 300, 710); g.stroke();
+      g.fillStyle = "#3A3835"; g.font = '400 36px "EB Garamond"';
+      g.fillText("por completar los ocho sellos del pasaporte", W / 2, 780);
+      g.fillText("rumbo a la boda de Cami y Ricky.", W / 2, 828);
+      const R = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+      R.forEach((n, i) => {
+        const x = W / 2 + (i - 3.5) * 106, y = 960;
+        g.fillStyle = "#1c1c1c"; g.beginPath();
+        for (let k = 0; k <= 40; k++) { const a = k / 40 * Math.PI * 2, rr = 42 + (k % 2 ? 2.5 : -1.5); g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+        g.fill();
+        g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 1.2; g.beginPath(); g.arc(x, y, 31, 0, 7); g.stroke();
+        g.fillStyle = "#F4EFE5"; g.font = '500 24px "Cinzel"'; g.textBaseline = "middle"; g.fillText(n, x, y + 1); g.textBaseline = "alphabetic";
+      });
+      g.fillStyle = "#141414"; g.font = '400 84px "Pinyon Script"'; g.fillText("Cami & Ricky", W / 2, 1150);
+      g.fillStyle = "#6B665E"; g.font = '500 24px "Cinzel"'; textoEspaciado(g, "17 · 04 · 2027 · GENERAL RODRÍGUEZ", W / 2, 1220, 5);
+      return new Promise(r => c.toBlob(r, "image/png"));
+    }
+    /* Muestra la imagen en una hoja y la comparte (o la descarga) con un toque */
+    async function hojaImagen(id, titulo, sub, crear, archivo, ancha, nota) {
+      const h = abrirHoja(id, titulo, sub, `<div id="${id}-prev"><p class="prev-carga">Preparando la imagen…</p></div>
+        <div class="md-acciones"><button type="button" class="btn btn-dark btn-block" id="${id}-compartir" disabled>Compartir</button>
+        <button type="button" class="btn btn-light btn-block" id="${id}-bajar" disabled>Descargar</button></div>${nota ? `<p class="hint center">${nota}</p>` : ""}`);
+      const blob = await crear();
+      if (!blob || !h.isConnected) return;
+      const url = URL.createObjectURL(blob), file = new File([blob], archivo, { type: "image/png" });
+      $(`#${id}-prev`, h).innerHTML = `<img class="prev-img${ancha ? " ancha" : ""}" src="${url}" alt="${titulo}">`;
+      const bajar = () => { const a = document.createElement("a"); a.href = url; a.download = archivo; document.body.appendChild(a); a.click(); a.remove(); toast("Imagen guardada 🤍"); };
+      const puede = navigator.canShare && navigator.canShare({ files: [file] });
+      const bc = $(`#${id}-compartir`, h), bd = $(`#${id}-bajar`, h);
+      bc.disabled = false; bd.disabled = false;
+      if (!puede) bc.remove();
+      bc.addEventListener("click", async () => { try { await navigator.share({ files: [file], title: "Cami & Ricky" }); } catch (e) { if (e.name !== "AbortError") bajar(); } });
+      bd.addEventListener("click", bajar);
+    }
+    function abrirHistoria() {
+      hojaImagen("hoja-historia", "Para tus historias", "Compartí que venís", imagenHistoria, "cami-y-ricky-historia.png", false,
+        "Tocá Compartir y elegí Instagram. Si no aparece, descargala y subila a tus historias.");
+    }
+    function abrirCertificado() {
+      const completo = SELLOS.every(s => sellos[s.id]);
+      if (!completo) { toast("Completá los 8 sellos y te ganás el certificado 🤍", 3500); return; }
+      const nom = miNombre() || LS.get("cyr-cert-nombre", "");
+      const seguir = n => { LS.set("cyr-cert-nombre", n); hojaImagen("hoja-cert", "Tu certificado", "Pasaporte completo", () => imagenCertificado(n), "certificado-cami-y-ricky.png", true, "¡Gracias por acompañarnos en cada paso! 🤍"); };
+      if (nom) return seguir(nom);
+      abrirHoja("hoja-cert", "Tu certificado", "¿A nombre de quién?", `<form class="cert-pide" id="cert-form"><div class="field"><label for="cert-nombre">Tu nombre</label><input type="text" id="cert-nombre" maxlength="40" autocapitalize="words"></div>
+        <button type="submit" class="btn btn-dark btn-block" style="margin-top:16px">Ver mi certificado</button></form>`);
+      $("#cert-form").addEventListener("submit", e => { e.preventDefault(); const n = $("#cert-nombre").value.trim(); if (n) seguir(n); });
+    }
+    function initImagenes() {
+      document.addEventListener("click", e => {
+        if (e.target.closest("[data-historia]")) { e.preventDefault(); abrirHistoria(); }
+        if (e.target.closest("[data-certificado]")) { e.preventDefault(); abrirCertificado(); }
+      });
+    }
+    /* El pasaporte suma el botón del certificado */
+    const pintarPasaporteBase = pintarPasaporte;
+    pintarPasaporte = function () {
+      pintarPasaporteBase();
+      const grid = $("#sellos");
+      if (!grid) return;
+      const completo = SELLOS.every(s => sellos[s.id]);
+      let b = $("#cert-box");
+      if (!b) { b = document.createElement("div"); b.id = "cert-box"; b.className = "md-acciones"; grid.after(b); }
+      b.innerHTML = completo ? `<button type="button" class="btn btn-dark btn-block" data-certificado>Ver mi certificado</button>`
+        : `<p class="hint center" style="margin:0">Completá los ${SELLOS.length} sellos y te ganás un certificado de honor 🤍</p>`;
+    };
+
+    /* =====================================================================
+       RECUERDO (después de la boda): firmas y trivia en el agradecimiento
+       ===================================================================== */
+    let triviaTop = null;
+    async function pintarRecuerdo() {
+      if (!esPostBoda()) return;
+      const g = $("#gracias");
+      if (!g) return;
+      let r = $("#recuerdo");
+      if (!r) { r = document.createElement("div"); r.id = "recuerdo"; r.className = "recuerdo"; g.appendChild(r); }
+      if (triviaTop === null) { triviaTop = []; try { const d = await pedirPlanilla("trivia"); triviaTop = d.ranking || []; } catch (e) {} }
+      const f = firmasCache || [];
+      const completo = SELLOS.every(s => sellos[s.id]);
+      r.innerHTML = `
+        ${f.length ? `<div class="rec-bloque"><p class="x-kicker">Lo que nos dejaron</p><div class="rec-firmas">${f.slice(0, 12).map(firmaHTML).join("")}</div>
+          <p class="center" style="margin:0"><a class="link-btn" href="#firmas">Leer todo el libro de firmas</a></p></div>` : ""}
+        ${triviaTop.length ? `<div class="rec-bloque"><p class="x-kicker">Los que más nos conocen</p><ol class="rec-trivia">${triviaTop.slice(0, 3).map((t, i) => `<li><b>${["🥇", "🥈", "🥉"][i]}</b><span>${esc(t.nombre)}</span><small>${t.puntos}/${(CONFIG.trivia || []).length}</small></li>`).join("")}</ol></div>` : ""}
+        <div class="rec-bloque md-acciones">${completo ? `<button type="button" class="btn btn-light btn-block" data-certificado>Ver mi certificado de honor</button>` : ""}</div>`;
+    }
+
+    /* =====================================================================
+       ¿COMPARTIMOS VIAJE?  (extra: CONFIG.extras.viajes)
+       ===================================================================== */
+    let viajes = [], filtroViaje = "todos";
+    function initViajes() {
+      const cont = $("#extras-ubicacion");
+      if (!cont || !extra("viajes")) return;
+      const c = document.createElement("div");
+      c.className = "card framed x-card"; c.id = "viajes";
+      c.innerHTML = `<p class="x-kicker">No hay transporte organizado</p>
+        <p class="x-titulo">¿Compartimos viaje?</p>
+        <p class="x-intro">Si tenés lugar en el auto o buscás con quién ir, sumate acá. Así llegamos todos y gastamos menos.</p>
+        <div class="vj-filtros" role="group" aria-label="Filtrar">
+          <button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="Ofrece" aria-pressed="false">Ofrecen lugar</button><button type="button" data-f="Busca" aria-pressed="false">Buscan lugar</button>
+        </div>
+        <div class="vj-lista" id="vj-lista"><p class="vj-vacio">Cargando…</p></div>
+        <p class="center" style="margin:16px 0 0"><button type="button" class="btn btn-dark" id="vj-sumarme">Sumarme</button></p>
+        <form class="vj-form hidden" id="vj-form" novalidate>
+          <div class="vj-tipos" role="radiogroup" aria-label="¿Ofrecés o buscás?">
+            <label><input type="radio" name="vj-tipo" value="Ofrece" checked><span>Tengo lugar</span></label>
+            <label><input type="radio" name="vj-tipo" value="Busca"><span>Busco lugar</span></label>
+          </div>
+          <div class="field papel" style="margin-top:16px"><label for="vj-nombre">Tu nombre</label><input type="text" id="vj-nombre" maxlength="60" autocapitalize="words"></div>
+          <div class="field papel"><label for="vj-zona">¿Desde dónde salís?</label><input type="text" id="vj-zona" maxlength="80" placeholder="Ej.: Moreno, Capital, Luján"></div>
+          <div class="field papel" id="vj-lugares-f"><label for="vj-lugares">Lugares libres</label><select id="vj-lugares"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div>
+          <div class="field papel"><label for="vj-nota">Algo más (opcional)</label><input type="text" id="vj-nota" maxlength="200" placeholder="Ej.: salgo 11:30, paso por Acceso Oeste"></div>
+          <label class="vj-check"><input type="checkbox" id="vj-mostrar"><span>Mostrar mi WhatsApp para que me escriban</span></label>
+          <div class="field papel hidden" id="vj-tel-f" style="margin-top:12px"><label for="vj-tel">Tu WhatsApp</label><input type="tel" id="vj-tel" inputmode="tel" placeholder="11 2345 6789"></div>
+          <div class="form-msg hidden" id="vj-msg" role="status"></div>
+          <button type="submit" class="btn btn-dark btn-block" id="vj-enviar" style="margin-top:16px">Publicar</button>
+          <p class="hint center">Se muestra solo tu primer nombre. Si no mostrás tu WhatsApp, los que quieran sumarse se contactan con los organizadores.</p>
+        </form>`;
+      cont.appendChild(c);
+      observarReveal(c);
+      $$(".vj-filtros button", c).forEach(b => b.addEventListener("click", () => {
+        filtroViaje = b.dataset.f; $$(".vj-filtros button", c).forEach(x => x.setAttribute("aria-pressed", String(x === b))); pintarViajes();
+      }));
+      $("#vj-sumarme").addEventListener("click", () => {
+        $("#vj-form").classList.remove("hidden"); $("#vj-sumarme").parentElement.classList.add("hidden");
+        if (!$("#vj-nombre").value) $("#vj-nombre").value = miNombre();
+      });
+      $$('input[name="vj-tipo"]', c).forEach(r => r.addEventListener("change", () => $("#vj-lugares-f").classList.toggle("hidden", r.value === "Busca" && r.checked)));
+      $("#vj-mostrar").addEventListener("change", e => $("#vj-tel-f").classList.toggle("hidden", !e.target.checked));
+      $("#vj-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        const msg = $("#vj-msg"), btn = $("#vj-enviar");
+        const tipoViaje = $('input[name="vj-tipo"]:checked', c).value, nombre = $("#vj-nombre").value.trim(), zona = $("#vj-zona").value.trim();
+        const mostrarWhatsapp = $("#vj-mostrar").checked;
+        const tel = mostrarWhatsapp ? normalizarTelefono($("#vj-tel").value) : "";
+        if (!nombre || !zona) { mostrarMsg(msg, "Completá tu nombre y desde dónde salís."); return; }
+        if (mostrarWhatsapp && !tel) { mostrarMsg(msg, "Revisá el número de WhatsApp."); return; }
+        if (!CONFIG.appsScriptUrl) { mostrarMsg(msg, "Muy pronto vas a poder publicar acá."); return; }
+        btn.disabled = true; btn.textContent = "Publicando…";
+        try {
+          await enviar({ tipo: "viaje", tipoViaje, nombre, zona, lugares: tipoViaje === "Ofrece" ? +$("#vj-lugares").value : 0, nota: $("#vj-nota").value.trim(), mostrarWhatsapp, telefono: tel });
+          $("#vj-form").reset(); $("#vj-form").classList.add("hidden"); $("#vj-sumarme").parentElement.classList.remove("hidden");
+          $("#vj-tel-f").classList.add("hidden"); msg.classList.add("hidden");
+          toast("¡Listo! Ya figurás en la lista 🚗"); cargarViajes();
+        } catch (err) { mostrarMsg(msg, "No pudimos publicarlo. Probá de nuevo en un rato."); }
+        finally { btn.disabled = false; btn.textContent = "Publicar"; }
+      });
+      cargarViajes();
+    }
+    async function cargarViajes() {
+      try { const d = await pedirPlanilla("viajes"); viajes = d.viajes || []; } catch (e) { viajes = []; }
+      pintarViajes();
+    }
+    function pintarViajes() {
+      const l = $("#vj-lista"); if (!l) return;
+      const ver = viajes.filter(v => filtroViaje === "todos" || v.tipo === filtroViaje);
+      if (!ver.length) { l.innerHTML = `<p class="vj-vacio">${viajes.length ? "No hay nada en este filtro todavía." : "Todavía nadie se sumó. ¡Arrancá vos!"}</p>`; return; }
+      const org = (CONFIG.contactos || [])[0];
+      l.innerHTML = ver.map(v => {
+        const texto = encodeURIComponent(`Hola ${v.nombre}, vi en la invitación de Cami y Ricky que ${v.tipo === "Ofrece" ? "tenés lugar en el auto" : "buscás lugar para ir"} desde ${v.zona}. ¿Coordinamos?`);
+        const link = v.whatsapp ? `<a href="https://wa.me/${v.whatsapp}?text=${texto}" target="_blank" rel="noopener">Escribirle por WhatsApp</a>`
+          : org ? `<a href="https://wa.me/${org.whatsapp}?text=${encodeURIComponent(`Hola, quiero coordinar viaje con ${v.nombre} (sale desde ${v.zona}) para la boda de Cami y Ricky.`)}" target="_blank" rel="noopener">Contactarlo por los organizadores</a>` : "";
+        return `<article class="vj-item"><header><strong>${esc(v.nombre)}</strong><span class="vj-tipo ${v.tipo === "Ofrece" ? "ofrece" : ""}">${v.tipo === "Ofrece" ? `Ofrece ${v.lugares || ""} ${v.lugares === 1 ? "lugar" : "lugares"}` : "Busca lugar"}</span></header>
+          <p>Sale desde ${esc(v.zona)}${v.nota ? ` · ${esc(v.nota)}` : ""}</p>${link}</article>`;
+      }).join("");
+    }
+
+    /* =====================================================================
+       ¿VENÍS DE LEJOS?  (extra: CONFIG.extras.deLejos)
+       ===================================================================== */
+    function initDeLejos() {
+      const cont = $("#extras-ubicacion");
+      if (!cont || !extra("deLejos")) return;
+      const L = CONFIG.lugar;
+      const maps = `https://www.google.com/maps/search/alojamiento/@${L.lat},${L.lng},12z`;
+      const booking = "https://www.booking.com/searchresults.es.html?" + new URLSearchParams({ ss: "General Rodríguez, Buenos Aires, Argentina", checkin: "2027-04-16", checkout: "2027-04-18", group_adults: "2" });
+      const org = (CONFIG.contactos || [])[0];
+      const c = document.createElement("div");
+      c.className = "card framed x-card"; c.id = "de-lejos";
+      c.innerHTML = `<p class="x-kicker">Para la familia de Chile y los que viajan</p>
+        <p class="x-titulo">¿Venís de lejos?</p>
+        <p class="x-intro">Nos emociona que hagan el viaje. Les dejamos algunos datos para que todo sea más fácil.</p>
+        <ul class="lejos-lista">
+          <li><strong>Dónde quedarse</strong><p>Lo más cómodo es alojarse en General Rodríguez o en Luján, a unos 20 minutos. Moreno y Paso del Rey también quedan cerca y tienen más opciones.</p>
+            <div class="lejos-btns"><a class="btn btn-light" href="${maps}" target="_blank" rel="noopener">Ver alojamientos en el mapa</a><a class="btn btn-light" href="${booking}" target="_blank" rel="noopener">Buscar en Booking</a></div></li>
+          <li><strong>Desde el aeropuerto</strong><p>Desde Ezeiza o Aeroparque son unos 55 km hasta la quinta, alrededor de una hora en auto. Uber, Cabify y DiDi funcionan en la zona.</p></li>
+          <li><strong>Plata y celular</strong><p>Conviene tener algo de efectivo en pesos. Para tener datos, en cualquier kiosco venden chips prepagos de Personal, Claro o Movistar.</p></li>
+          <li><strong>¿Necesitás una mano?</strong><p>Escribinos o escribiles a los maestros de ceremonia y te ayudamos con lo que haga falta.</p>
+            ${org ? `<div class="lejos-btns"><a class="btn btn-dark" href="https://wa.me/${org.whatsapp}?text=${encodeURIComponent("Hola, vengo de viaje para la boda de Cami y Ricky y tengo una consulta.")}" target="_blank" rel="noopener">Escribirle a ${esc(org.nombre.split(" ")[0])}</a></div>` : ""}</li>
+        </ul>`;
+      cont.appendChild(c);
+      observarReveal(c);
+    }
+
+    /* =====================================================================
+       MÚSICA DENTRO DE LA APP  (extra: CONFIG.extras.musicaEnApp)
+       ===================================================================== */
+    function initMusicaEnApp() {
+      if (!extra("musicaEnApp")) return;
+      $$("#playlists .pl-card").forEach((card, i) => {
+        const m = CONFIG.musica[i];
+        const id = (m.url.match(/playlist\/([A-Za-z0-9]+)/) || [])[1];
+        if (!id) return;
+        card.insertAdjacentHTML("afterend", `<button type="button" class="link-btn pl-aca" data-i="${i}" aria-expanded="false">Escuchar acá, sin salir</button><div class="pl-frame hidden" id="pl-frame-${i}"></div>`);
+        const b = card.nextElementSibling, f = b.nextElementSibling;
+        b.addEventListener("click", () => {
+          const abrir = f.classList.contains("hidden");
+          if (abrir && !f.firstChild) f.innerHTML = `<iframe title="Playlist ${esc(m.titulo)}" src="https://open.spotify.com/embed/playlist/${id}?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+          f.classList.toggle("hidden", !abrir);
+          b.setAttribute("aria-expanded", String(abrir));
+          b.textContent = abrir ? "Cerrar el reproductor" : "Escuchar acá, sin salir";
+        });
+      });
+    }
+
+    function initExtras() {
+      initFirmas();
+      initPanel();
+      initProbador();
+      initMiDia();
+      initImagenes();
+      initViajes();
+      initDeLejos();
+      initMusicaEnApp();
+      initClima();
+      pintarRecuerdo();
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       initSobre();
       initCancion();
@@ -4192,6 +5081,7 @@
       initTrivia();
       initMisiones();
       initApp();
+      initExtras();
       initScrollSpy();
     });
   </script>

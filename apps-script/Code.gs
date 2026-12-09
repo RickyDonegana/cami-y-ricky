@@ -349,7 +349,7 @@ function firmasAprobadas_() {
    TRIVIA (queda el mejor intento de cada persona)
    ===================================================================== */
 function guardarTrivia_(d) {
-  const puntos = Math.max(0, Math.min(10, Math.round(Number(d.puntos) || 0)));
+  const puntos = Math.max(0, Math.min(50, Math.round(Number(d.puntos) || 0)));
   const segundos = Math.max(0, Math.round(Number(d.segundos) || 0));
   const nombre = limpiar_(d.nombre).slice(0, 60), codigo = limpiar_(d.codigo || "");
   if (!nombre) return { ok: false, error: "Falta el nombre" };
