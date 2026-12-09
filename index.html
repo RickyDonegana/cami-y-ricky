@@ -1183,6 +1183,47 @@
     [aria-checked="true"] .interruptor::after { transform: translateX(18px); background: #fff; }
 
     @media (prefers-reduced-motion: reduce) { .lock-card .lacre-lock, .sello .disco, .saludo { animation: none !important; } }
+
+    /* Trivia */
+    .trivia { text-align: center; padding: 34px 22px !important; }
+    .tv-meta { display: flex; justify-content: space-between; font-family: var(--caps); font-size: 10px; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; }
+    .tv-barra { height: 2px; background: var(--line-2); margin: 10px 0 22px; }
+    .tv-barra span { display: block; height: 100%; background: var(--ink); transition: width .4s; }
+    .tv-q { font-family: var(--display); font-weight: 500; font-size: clamp(24px, 6vw, 30px); line-height: 1.2; margin: 0 0 20px; animation: subeCarta .45s ease both; }
+    .tv-ops { display: grid; gap: 10px; }
+    .tv-op { position: relative; width: 100%; padding: 15px 18px 15px 52px; border: 1px solid var(--line); background: var(--paper); font: inherit; font-size: 18px; text-align: left; color: var(--ink); cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
+    .tv-op::before { content: attr(data-l); position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--caps); font-size: 11px; color: var(--muted); }
+    .tv-op:hover:not(:disabled) { border-color: var(--ink); }
+    .tv-op:active:not(:disabled) { transform: scale(.98); }
+    .tv-op.bien { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .tv-op.bien::before { content: "✓"; border-color: #fff; color: #fff; }
+    .tv-op.mal { border-color: var(--ink); text-decoration: line-through; color: var(--soft); }
+    .tv-op.mal::before { content: "✕"; }
+    .tv-op:disabled { cursor: default; }
+    .tv-res .num { font-family: var(--display); font-size: 72px; line-height: 1; margin: 8px 0 4px; }
+    .tv-res .num small { font-size: 30px; color: var(--muted); }
+    .tv-res .titulo { font-family: var(--script); font-size: 44px; line-height: 1.1; margin: 6px 0 8px; }
+    .tv-nombre { max-width: 320px; margin: 18px auto 0; }
+    .trivia-ranking { margin-top: 18px; }
+    .trivia-ranking ol { list-style: none; padding: 0; margin: 0; }
+    .trivia-ranking li { display: flex; align-items: baseline; gap: 12px; padding: 10px 4px; border-bottom: 1px solid var(--line-2); font-size: 17px; }
+    .trivia-ranking li b { font-family: var(--display); font-weight: 500; width: 26px; }
+    .trivia-ranking li span { flex: 1; }
+    .trivia-ranking li small { font-family: var(--caps); font-size: 10px; letter-spacing: .12em; color: var(--muted); }
+    /* Misiones */
+    .misiones { margin-top: 18px; }
+    .mis-intro { text-align: center; font-family: var(--display); font-style: italic; font-size: 18px; color: var(--ink-2); margin: 12px auto 16px; max-width: 40ch; }
+    .mis-barra { height: 3px; background: var(--line-2); }
+    .mis-barra span { display: block; height: 100%; width: 0; background: var(--ink); transition: width .5s; }
+    .mis-cuenta { text-align: center; font-family: var(--caps); font-size: 10px; letter-spacing: .18em; color: var(--muted); margin: 8px 0 10px; text-transform: uppercase; }
+    .mis-lista { list-style: none; padding: 0; margin: 0; counter-reset: m; }
+    .mis-lista li { counter-increment: m; display: flex; align-items: center; gap: 12px; padding: 12px 2px; border-bottom: 1px dashed var(--line); }
+    .mis-lista li::before { content: counter(m, upper-roman); flex: none; width: 34px; font-family: var(--display); font-size: 14px; color: var(--muted); }
+    .mis-lista label { flex: 1; display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: 17px; }
+    .mis-lista input { appearance: none; -webkit-appearance: none; flex: none; width: 24px; height: 24px; border: 1px solid var(--ink); margin: 0; display: grid; place-items: center; cursor: pointer; background: var(--paper); }
+    .mis-lista input:checked { background: var(--ink); }
+    .mis-lista input:checked::after { content: "✓"; color: #fff; font-size: 15px; }
+    .mis-lista li.hecha span { color: var(--soft); text-decoration: line-through; }
   </style>
 </head>
 <body>
@@ -1275,6 +1316,7 @@
     <a href="#musica">Música</a>
     <a href="#fotos">Fotos del día</a>
     <a href="#preguntas">Preguntas frecuentes</a>
+    <a href="#trivia">Trivia</a>
     <a href="#consultas">Consultas</a>
   </div>
 
@@ -1702,6 +1744,15 @@
             <p class="firma">Cami y Ricky</p>
             <a id="btn-album" class="btn btn-dark" target="_blank" rel="noopener" aria-disabled="true" data-pronto="El álbum se habilita muy pronto.">Ir al álbum compartido</a>
           </div>
+          <div class="card framed misiones" id="misiones">
+            <p class="caps muted" style="margin:0;font-size:11px;letter-spacing:.2em;text-align:center">Misiones de fotos</p>
+            <p class="mis-intro">Diecisiete fotos para cazar durante la fiesta. Marcá las que vas cumpliendo y subilas al álbum. Ninguna es durante la ceremonia: ahí, celu guardado y corazón presente 🤍</p>
+            <div class="mis-barra" aria-hidden="true"><span id="mis-barra"></span></div>
+            <p class="mis-cuenta" id="mis-cuenta"></p>
+            <ol class="mis-lista" id="mis-lista"></ol>
+            <a class="btn btn-dark btn-block" id="mis-album" target="_blank" rel="noopener" style="margin-top:20px">Subir mis fotos al álbum</a>
+          </div>
+
         </div>
       </div>
     </section>
@@ -1741,6 +1792,20 @@
     <!-- =====================================================================
          CONSULTAS (siempre visible)
          ===================================================================== -->
+    <section id="trivia" class="section" data-unlock="2027-01-17">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">¿Cuánto nos conocés?</h2>
+          <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
+          <p class="phrase">Diecisiete preguntas sobre nosotros y nuestro día. Sin presión: es para reírnos un rato y ver quién nos conoce de memoria.</p>
+        </div>
+        <div class="module-content">
+          <div class="card framed trivia" id="trivia-box" aria-live="polite"></div>
+          <div class="trivia-ranking hidden" id="trivia-ranking"></div>
+        </div>
+      </div>
+    </section>
+
     <section id="consultas" class="section">
       <div class="wrap">
         <div class="sec-head">
@@ -1964,6 +2029,36 @@
 
       // Álbum compartido (Google Fotos) para el día de la boda
       albumUrl: "https://photos.app.goo.gl/N6zcZHoMbyu3icjX6",
+      // Trivia: la primera opción de cada pregunta es la correcta (en la página se mezclan solas).
+      trivia: [
+        { q: "¿Dónde se conocieron?", o: ["En la iglesia", "En la facultad", "En un cumpleaños", "Por amigos en común"] },
+        { q: "¿Cuándo empezaron a salir?", o: ["En diciembre de 2024", "En marzo de 2024", "En diciembre de 2023", "En enero de 2025"] },
+        { q: "¿Quién dio el primer paso?", o: ["Los dos", "Cami", "Ricky", "Un amigo que hizo de Cupido"] },
+        { q: "¿Cómo fue su primera cita?", o: ["Salieron a merendar", "Fueron al cine", "Salieron a cenar", "Caminaron por una plaza"] },
+        { q: "¿Quién dijo «te amo» primero?", o: ["Ricky", "Cami", "Los dos a la vez", "Todavía lo discuten"] },
+        { q: "¿De qué artista es fan número uno Cami?", o: ["Taylor Swift", "Dua Lipa", "Bad Bunny", "Justin Bieber"] },
+        { q: "¿Cuál fue su primer viaje juntos?", o: ["Mar del Plata", "Córdoba", "Bariloche", "Chile"] },
+        { q: "¿Quién es más probable que llegue tarde?", o: ["Cami", "Ricky", "Los dos por igual", "Ninguno: son puntualísimos"] },
+        { q: "¿Qué versículo eligieron como lema?", o: ["Rut 1:16", "Eclesiastés 4:12", "1 Corintios 13:4", "Cantares 8:7"] },
+        { q: "¿Qué estudió Cami?", o: ["Nutrición", "Psicología", "Kinesiología", "Enfermería"] },
+        { q: "¿Qué instrumento toca Ricky?", o: ["La guitarra", "El piano", "La batería", "El bajo"] },
+        { q: "¿Cuánto tiempo van a llevar juntos el día de la boda?", o: ["Casi dos años y medio", "Seis meses", "Un año", "Cinco años"] },
+        { q: "¿Desde qué país viaja parte de la familia?", o: ["Chile", "Uruguay", "Paraguay", "Brasil"] },
+        { q: "¿Cómo se llama el lugar de la fiesta?", o: ["Quinta Querandí", "Quinta Los Aromos", "Estancia La Candelaria", "Quinta San Jorge"] },
+        { q: "¿A qué hora empieza la ceremonia?", o: ["A las 14 en punto", "A las 13", "A las 15", "A las 16"] },
+        { q: "Además del blanco, ¿qué color no se puede usar?", o: ["Rojo", "Negro", "Azul", "Dorado"] },
+        { q: "Para las mujeres, el vestido tiene que ser…", o: ["Largo", "Corto", "Por la rodilla", "Como quieran"] }
+      ],
+      // Misiones de fotos del día (se activan el 17/4)
+      misiones: [
+        "Una selfie con los novios", "Tres generaciones en una sola foto", "Con alguien que conociste hoy",
+        "Tu mesa completa, todos mirando a cámara", "Un brindis con las copas chocando en primer plano",
+        "La pista llena en la primera tanda", "Alguien que se esté dando con todo en la tanda retro",
+        "Los mejores pasos de la tanda de los 2000", "El detalle más lindo de la decoración",
+        "La mesa dulce antes de que desaparezca", "Una foto en blanco y negro, como la invitación",
+        "Un abrazo de reencuentro", "Quien viajó desde más lejos", "Los zapatos que más bailaron",
+        "El cielo de la tarde en la quinta", "Un gesto de los novios que nadie más vio", "Una foto con el DJ"
+      ],
       albumAbre: "2027-04-17", // el botón del álbum se activa el día de la boda
 
       // Contactos para consultas (WhatsApp, número en formato internacional sin + ni espacios)
@@ -3415,6 +3510,8 @@
       musica: { nombre: "La música", frase: "Las tres tandas de baile, para llegar con los pasos practicados.", sello: "Música" },
       fotos: { nombre: "El álbum del día", frase: "Para que entre todos guardemos cada momento.", sello: "Álbum" }
     };
+    // Texto de los avisos de calendario: el mismo tono que los mensajes de WhatsApp
+    const AVISOS_WEB = {"cronograma": ["Se reveló el cronograma ⏳", "Ya podés ver cómo va a ser nuestro día, momento a momento 👇🏻"], "preboda": ["¡Falta un mes! 💍", "Te mostramos las fotos de nuestra preboda 📸🤍"], "mesas": ["¡Ya falta nada! ⏳", "Ya están armadas las mesas. Entrá y fijate dónde te toca 🤍"], "musica": ["Falta una semana 🎶", "Escuchá las tres tandas de baile y llegá con los pasos practicados 💃🏻🕺🏻"], "fotos": ["¡Hoy nos casamos! 🤍", "Hoy se abre el álbum y las misiones de fotos 📸"]};
     function proximosHitos() {
       const t = ahoraReal();
       return $$("[data-unlock]").map(s => ({ id: s.id, iso: s.dataset.unlock, abre: new Date(s.dataset.unlock + "T00:00:00-03:00") }))
@@ -3422,10 +3519,10 @@
     }
     function linkGoogleHito(h) {
       const d = h.iso.replace(/-/g, "");
-      const info = HITOS[h.id] || { nombre: "Novedades" };
-      const q = new URLSearchParams({ action: "TEMPLATE", text: `${info.nombre} · Boda Cami & Ricky`,
+      const av = AVISOS_WEB[h.id] || ["Novedades en la invitación 🤍", "Entrá a ver lo nuevo 👇🏻"];
+      const q = new URLSearchParams({ action: "TEMPLATE", text: av[0],
         dates: `${d}T100000/${d}T101500`, ctz: "America/Argentina/Buenos_Aires",
-        details: `Hoy se revela en la invitación: ${info.nombre.toLowerCase()}. https://camiyricky.vercel.app/#${h.id}` });
+        details: `${av[1]}\nhttps://camiyricky.vercel.app/#${h.id}\n\nLos queremos,\nCami y Ricky` });
       return "https://calendar.google.com/calendar/render?" + q;
     }
     const linkAgendarHito = h => esIOS ? "/fechas.ics" : linkGoogleHito(h);
@@ -3788,6 +3885,105 @@
       mostrarInstalar();
     }
 
+
+    /* =====================================================================
+       TRIVIA «¿Cuánto nos conocés?»
+       ===================================================================== */
+    function initTrivia() {
+      const box = $("#trivia-box"), rk = $("#trivia-ranking");
+      if (!box || !CONFIG.trivia) return;
+      const total = CONFIG.trivia.length;
+      const mezclar = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      let orden, i, puntos, t0;
+      const mejor = () => LS.get("cyr-trivia", null);
+      function portada() {
+        const m = mejor();
+        box.innerHTML = `<p class="caps muted" style="margin:0;font-size:11px;letter-spacing:.2em">Trivia</p>
+          <p class="titulo" style="font-family:var(--script);font-size:46px;margin:8px 0 6px">${m ? "¿Revancha?" : "¿Te animás?"}</p>
+          <p style="margin:0 auto 22px;max-width:34ch">${m ? `Tu mejor marca: <b>${m.puntos} de ${total}</b>. Podés jugar las veces que quieras; queda la mejor.` : `${total} preguntas, cuatro opciones cada una. Gana quien acierte más; si hay empate, quien termine más rápido.`}</p>
+          <button type="button" class="btn btn-dark" id="tv-empezar">${m ? "Jugar de nuevo" : "Empezar"}</button>`;
+        $("#tv-empezar").addEventListener("click", empezar);
+      }
+      function empezar() { orden = mezclar(CONFIG.trivia.map((x, k) => k)); i = 0; puntos = 0; t0 = Date.now(); pregunta(); }
+      function pregunta() {
+        const p = CONFIG.trivia[orden[i]];
+        const ops = mezclar(p.o.map((t, k) => ({ t, ok: k === 0 })));
+        box.innerHTML = `<div class="tv-meta"><span>Pregunta ${i + 1} de ${total}</span><span>${puntos} ${puntos === 1 ? "acierto" : "aciertos"}</span></div>
+          <div class="tv-barra"><span style="width:${(i / total) * 100}%"></span></div>
+          <p class="tv-q">${esc(p.q)}</p>
+          <div class="tv-ops">${ops.map((o, k) => `<button type="button" class="tv-op" data-l="${"ABCD"[k]}" data-ok="${o.ok ? 1 : ""}">${esc(o.t)}</button>`).join("")}</div>`;
+        $$(".tv-op", box).forEach(b => b.addEventListener("click", () => {
+          const ok = !!b.dataset.ok;
+          $$(".tv-op", box).forEach(x => { x.disabled = true; if (x.dataset.ok) x.classList.add("bien"); });
+          if (ok) { puntos++; vibrar(12); } else { b.classList.add("mal"); vibrar([30, 40, 30]); }
+          setTimeout(() => { i++; i < total ? pregunta() : final(); }, ok ? 750 : 1300);
+        }));
+      }
+      function final() {
+        const seg = Math.round((Date.now() - t0) / 1000);
+        const m = mejor();
+        const esMejor = !m || puntos > m.puntos || (puntos === m.puntos && seg < m.segundos);
+        if (esMejor) LS.set("cyr-trivia", { puntos, segundos: seg });
+        const frase = puntos === total ? "¡Nos conocés de memoria!" : puntos >= total * 0.75 ? "¡Sos de la familia!" : puntos >= total * 0.45 ? "¡Muy bien!" : "Ya nos vas a conocer más";
+        const nombre = perfil ? (perfil.nombre + " " + (perfil.apellido || "")).trim() : LS.get("cyr-trivia-nombre", "");
+        box.innerHTML = `<div class="tv-res"><p class="caps muted" style="margin:0;font-size:11px;letter-spacing:.2em">Tu resultado</p>
+          <p class="num">${puntos}<small>/${total}</small></p><p class="titulo">${frase}</p>
+          <p class="hint" style="margin:0">En ${seg >= 60 ? Math.floor(seg / 60) + " min " : ""}${seg % 60} s${esMejor && m ? " · ¡nueva mejor marca!" : ""}</p>
+          ${nombre ? "" : `<div class="field papel tv-nombre"><label for="tv-nom">Tu nombre, para el ranking</label><input type="text" id="tv-nom" autocomplete="name" autocapitalize="words"></div>`}
+          <div class="hero-actions" style="margin-top:22px">
+            ${esMejor ? `<button type="button" class="btn btn-dark btn-block" id="tv-guardar">Sumarme al ranking</button>` : ""}
+            <button type="button" class="btn btn-light btn-block" id="tv-otra">Jugar de nuevo</button></div></div>`;
+        if (puntos === total && typeof lluviaDePetalos === "function") lluviaDePetalos();
+        $("#tv-otra").addEventListener("click", empezar);
+        const g = $("#tv-guardar");
+        if (g) g.addEventListener("click", async () => {
+          const n = nombre || capitalizar(($("#tv-nom") || {}).value || "");
+          if (!n) { $("#tv-nom").focus(); return; }
+          LS.set("cyr-trivia-nombre", n);
+          g.disabled = true; g.textContent = "Guardando…";
+          try { if (CONFIG.appsScriptUrl) await enviar({ tipo: "trivia", nombre: n, puntos, segundos: seg }); g.textContent = "¡Listo, ya estás!"; ranking(); }
+          catch (e) { g.disabled = false; g.textContent = "Probar de nuevo"; }
+        });
+      }
+      async function ranking() {
+        if (!CONFIG.appsScriptUrl) return;
+        try {
+          const d = await (await fetch(CONFIG.appsScriptUrl + "?accion=trivia")).json();
+          if (!d.ok || !d.ranking || !d.ranking.length) return;
+          rk.innerHTML = `<p class="caps muted" style="text-align:center;font-size:11px;letter-spacing:.2em;margin:0 0 8px">Los que más nos conocen</p><ol>${d.ranking.map((r, k) =>
+            `<li><b>${k + 1}</b><span>${esc(r.nombre)}</span><small>${r.puntos}/${total} · ${r.segundos} s</small></li>`).join("")}</ol>`;
+          rk.classList.remove("hidden");
+        } catch (e) {}
+      }
+      portada(); ranking();
+    }
+
+    /* =====================================================================
+       MISIONES DE FOTOS
+       ===================================================================== */
+    function initMisiones() {
+      const lista = $("#mis-lista");
+      if (!lista || !CONFIG.misiones) return;
+      if (CONFIG.albumUrl) $("#mis-album").href = CONFIG.albumUrl; else $("#mis-album").remove();
+      let hechas = LS.get("cyr-misiones", []);
+      const total = CONFIG.misiones.length;
+      const pintar = () => {
+        const n = hechas.length;
+        $("#mis-barra").style.width = (n / total * 100) + "%";
+        $("#mis-cuenta").textContent = n === total ? "¡Las cumpliste todas! Gracias 🤍" : `${n} de ${total} cumplidas`;
+      };
+      lista.innerHTML = CONFIG.misiones.map((m, k) => `<li class="${hechas.includes(k) ? "hecha" : ""}"><label><input type="checkbox" data-k="${k}" ${hechas.includes(k) ? "checked" : ""}><span>${esc(m)}</span></label></li>`).join("");
+      lista.addEventListener("change", e => {
+        const k = +e.target.dataset.k;
+        hechas = e.target.checked ? [...new Set([...hechas, k])] : hechas.filter(x => x !== k);
+        LS.set("cyr-misiones", hechas);
+        e.target.closest("li").classList.toggle("hecha", e.target.checked);
+        if (e.target.checked) { vibrar(15); if (hechas.length === total && typeof lluviaDePetalos === "function") lluviaDePetalos(); }
+        pintar();
+      });
+      pintar();
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       initSobre();
       initCancion();
@@ -3815,6 +4011,8 @@
       alAparecer($("#calendario"));
       alAparecer($("#paleta"));
       aplicarBloqueos();
+      initTrivia();
+      initMisiones();
       initApp();
       initScrollSpy();
     });

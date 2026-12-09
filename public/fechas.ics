@@ -10,12 +10,12 @@ UID:cyr-hito-0@camiyricky.vercel.app
 DTSTAMP:20261209T120000Z
 DTSTART:20270214T130000Z
 DTEND:20270214T131500Z
-SUMMARY:Quedan 3 días para confirmar · Boda Cami & Ricky
-DESCRIPTION:¿Ya nos confirmaste? Tenés tiempo hasta el 17 de febrero. https://camiyricky.vercel.app/#confirmar
+SUMMARY:¿Ya nos confirmaste? 👀
+DESCRIPTION:El 17 de febrero cierra la confirmación. Es un minuto y nos ayuda un montón 🤍 https://camiyricky.vercel.app/#confirmar\n\nLos queremos\, Cami y Ricky
 URL:https://camiyricky.vercel.app/#confirmar
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Quedan 3 días para confirmar · Boda Cami & Ricky
+DESCRIPTION:¿Ya nos confirmaste? 👀
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -24,12 +24,12 @@ UID:cyr-hito-1@camiyricky.vercel.app
 DTSTAMP:20261209T120000Z
 DTSTART:20270217T130000Z
 DTEND:20270217T131500Z
-SUMMARY:Se revela el cronograma · Boda Cami & Ricky
-DESCRIPTION:Ya podés ver cómo va a ser nuestro día\, momento por momento. https://camiyricky.vercel.app/#cronograma
+SUMMARY:Se reveló el cronograma ⏳
+DESCRIPTION:Ya podés ver cómo va a ser nuestro día\, momento a momento 👇🏻 https://camiyricky.vercel.app/#cronograma\n\nLos queremos\, Cami y Ricky
 URL:https://camiyricky.vercel.app/#cronograma
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Se revela el cronograma · Boda Cami & Ricky
+DESCRIPTION:Se reveló el cronograma ⏳
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -38,12 +38,12 @@ UID:cyr-hito-2@camiyricky.vercel.app
 DTSTAMP:20261209T120000Z
 DTSTART:20270317T130000Z
 DTEND:20270317T131500Z
-SUMMARY:Falta un mes · Fotos de la preboda
-DESCRIPTION:Te mostramos las fotos de nuestra preboda. https://camiyricky.vercel.app/#preboda
+SUMMARY:¡Falta un mes! 💍
+DESCRIPTION:Te mostramos las fotos de nuestra preboda 📸🤍 https://camiyricky.vercel.app/#preboda\n\nLos queremos\, Cami y Ricky
 URL:https://camiyricky.vercel.app/#preboda
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Falta un mes · Fotos de la preboda
+DESCRIPTION:¡Falta un mes! 💍
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -52,12 +52,12 @@ UID:cyr-hito-3@camiyricky.vercel.app
 DTSTAMP:20261209T120000Z
 DTSTART:20270403T130000Z
 DTEND:20270403T131500Z
-SUMMARY:¡Ya podés ver tu mesa! · Boda Cami & Ricky
-DESCRIPTION:Entrá y descubrí con quién vas a compartir la tarde. https://camiyricky.vercel.app/#mesas
+SUMMARY:¡Ya falta nada! ⏳
+DESCRIPTION:Ya están armadas las mesas. Entrá y fijate dónde te toca 🤍 https://camiyricky.vercel.app/#mesas\n\nLos queremos\, Cami y Ricky
 URL:https://camiyricky.vercel.app/#mesas
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:¡Ya podés ver tu mesa! · Boda Cami & Ricky
+DESCRIPTION:¡Ya falta nada! ⏳
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -66,12 +66,12 @@ UID:cyr-hito-4@camiyricky.vercel.app
 DTSTAMP:20261209T120000Z
 DTSTART:20270410T130000Z
 DTEND:20270410T131500Z
-SUMMARY:Falta una semana · Música de la boda
-DESCRIPTION:Escuchá las tres tandas de baile y llegá con los pasos practicados. https://camiyricky.vercel.app/#musica
+SUMMARY:Falta una semana 🎶
+DESCRIPTION:Escuchá las tres tandas de baile y llegá con los pasos practicados 💃🏻🕺🏻 https://camiyricky.vercel.app/#musica\n\nLos queremos\, Cami y Ricky
 URL:https://camiyricky.vercel.app/#musica
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Falta una semana · Música de la boda
+DESCRIPTION:Falta una semana 🎶
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -80,18 +80,18 @@ UID:cyr-boda@camiyricky.vercel.app
 DTSTAMP:20261209T120000Z
 DTSTART:20270417T160000Z
 DTEND:20270417T230000Z
-SUMMARY:Casamiento de Cami & Ricky
+SUMMARY:Casamiento de Cami & Ricky 💍
 LOCATION:Quinta Querandí\, Azcuénaga 1318\, General Rodríguez\, Buenos Aires
-DESCRIPTION:Recepción 13 hs. Ceremonia 14 hs en punto. Todo en https://camiyricky.vercel.app
+DESCRIPTION:Recepción 13 hs. Ceremonia 14 hs en punto 🤍 Todo en https://camiyricky.vercel.app\n\nLos queremos\, Cami y Ricky
 URL:https://camiyricky.vercel.app
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:¡Mañana nos casamos!
-TRIGGER:-PT19H
+DESCRIPTION:¡Mañana es el gran día! 💍
+TRIGGER:-PT22H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoy es el día: salí con tiempo
+DESCRIPTION:¡Hoy nos casamos! 🤍 Salí con tiempo
 TRIGGER:-PT90M
 END:VALARM
 END:VEVENT

@@ -444,3 +444,33 @@ function mandarAviso_(titulo, texto, url, cuando) {
   });
   return { ok: r.getResponseCode() < 300, respuesta: r.getContentText().slice(0, 300) };
 }
+
+
+/* =====================================================================
+   AVISOS PROGRAMADOS (mismo tono que los mensajes de WhatsApp)
+   Una vez cargadas las claves de OneSignal, ejecutar programarAvisos()
+   una sola vez desde el editor: deja todos los avisos agendados.
+   ===================================================================== */
+const AVISOS = [
+  ["2027-02-14T10:00-03:00", "¿Ya nos confirmaste? 👀", "El 17 de febrero cierra la confirmación. Es un minuto y nos ayuda un montón 🤍", "#confirmar"],
+  ["2027-02-17T10:00-03:00", "Se reveló el cronograma ⏳", "Ya podés ver cómo va a ser nuestro día, momento a momento 👇🏻", "#cronograma"],
+  ["2027-03-17T10:00-03:00", "¡Falta un mes! 💍", "Te mostramos las fotos de nuestra preboda 📸🤍", "#preboda"],
+  ["2027-04-03T10:00-03:00", "¡Ya falta nada! ⏳", "Ya están armadas las mesas. Entrá y fijate dónde te toca 🤍", "#mesas"],
+  ["2027-04-10T10:00-03:00", "Falta una semana 🎶", "Escuchá las tres tandas de baile y llegá con los pasos practicados 💃🏻🕺🏻", "#musica"],
+  ["2027-04-16T18:00-03:00", "¡Mañana es el gran día! 💍", "Te esperamos a las 13 hs en Quinta Querandí. La ceremonia empieza a las 14 en punto 🤍", ""],
+  ["2027-04-17T11:30-03:00", "¡Hoy nos casamos! 🤍", "Salí con tiempo: la recepción arranca a las 13 hs. Cómo llegar 👇🏻", "#ubicacion"],
+  ["2027-04-17T13:55-03:00", "En 5 minutos empieza la ceremonia", "Te pedimos el celu en silencio para vivirlo juntos 🙏🏻🤍", "#cronograma"],
+  ["2027-04-17T15:30-03:00", "Misiones de fotos activadas 📸", "Cumplilas y subí tus fotos al álbum. ¡Queremos verlo todo!", "#fotos"],
+  ["2027-04-17T17:00-03:00", "¡Arranca el baile! 💃🏻", "Primera tanda: Rebobinando, años 80 y 90 🪩", "#musica"],
+  ["2027-04-17T18:00-03:00", "Segunda tanda 🎶", "Dosmil y pico: ¡todos a la pista!", "#musica"],
+  ["2027-04-17T19:00-03:00", "La última y nos vamos 🔥", "Tercera tanda, de 2010 a hoy. ¡Con todo!", "#musica"],
+  ["2027-04-17T19:30-03:00", "Brindis final 🥂", "Vení a la pista, que brindamos todos juntos 🤍", "#cronograma"],
+  ["2027-04-17T20:30-03:00", "¡Gracias por ser parte de nuestro día! 🤍", "Fue un día soñado y fue así porque estuviste. Los queremos, Cami y Ricky", ""],
+  ["2027-04-18T11:00-03:00", "¿Sacaste fotos o videos? 📸", "Subilos al álbum compartido así los vemos todos 👇🏻", "#fotos"]
+];
+function programarAvisos() {
+  const ahora = new Date();
+  const res = AVISOS.filter(a => new Date(a[0]) > ahora).map(a =>
+    mandarAviso_(a[1], a[2], "https://camiyricky.vercel.app/" + a[3], new Date(a[0]).toUTCString()));
+  Logger.log(JSON.stringify(res));
+}
