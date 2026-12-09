@@ -22,6 +22,11 @@
   <meta name="twitter:image" content="https://camiyricky.vercel.app/og-cami-ricky.jpg" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Cami & Ricky" />
   <meta name="theme-color" content="#FBF9F4" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1034,6 +1039,150 @@
       .cal-grilla .dia-boda path, .tono-c line { stroke-dashoffset: 0; }
       #btn-cancion[aria-pressed="true"] svg { animation: none; }
     }
+
+    /* =====================================================================
+       APP: perfil, pasaporte, lacradas, barra inferior, instalación
+       ===================================================================== */
+    /* Barra de avance de lectura */
+    #progreso-lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
+    #progreso-lectura span { display: block; height: 100%; width: 100%; background: var(--ink); transform-origin: left; transform: scaleX(var(--p, 0)); }
+    .site-header { position: sticky; }
+
+    /* Saludo personal */
+    .saludo { margin: 0 0 18px; display: flex; flex-direction: column; align-items: center; gap: 2px; animation: subeCarta .8s ease both; }
+    .saludo .caps { font-size: 10px; color: var(--muted); }
+    .saludo .script { font-size: 40px; line-height: 1.1; }
+
+    /* Portada personal: pasaporte + lo próximo */
+    .mi-panel { display: grid; gap: 12px; max-width: 460px; margin: 26px auto 0; text-align: left; }
+    .pasaporte-mini, .proximo { position: relative; display: flex; align-items: center; gap: 16px; padding: 16px 18px; border: 1px solid var(--line); background: var(--card); width: 100%; font: inherit; color: inherit; text-align: left; }
+    .pasaporte-mini { cursor: pointer; transition: border-color .2s, transform .2s; }
+    .pasaporte-mini:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .pasaporte-mini::after, .proximo::after { content: ""; position: absolute; inset: 4px; border: 1px solid var(--line-2); pointer-events: none; }
+    .anillo { flex: none; position: relative; width: 58px; height: 58px; }
+    .anillo svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .anillo circle { fill: none; stroke-width: 3; }
+    .anillo .base { stroke: var(--line); }
+    .anillo .valor { stroke: var(--ink); stroke-linecap: round; transition: stroke-dashoffset 1s cubic-bezier(.3,.7,.2,1); }
+    .anillo b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 500; font-size: 19px; }
+    .pm-txt { flex: 1; min-width: 0; }
+    .pm-txt .caps, .proximo .caps { display: block; font-size: 9.5px; color: var(--muted); margin-bottom: 3px; }
+    .pm-txt strong, .proximo strong { display: block; font-family: var(--display); font-weight: 500; font-size: 21px; line-height: 1.2; }
+    .pm-txt small, .proximo small { display: block; font-size: 14px; color: var(--ink-2); margin-top: 2px; }
+    .pm-flecha { flex: none; width: 18px; height: 18px; color: var(--muted); }
+    .proximo .lacre-chico { flex: none; width: 52px; height: 52px; filter: drop-shadow(0 3px 3px rgba(0,0,0,.25)); }
+    .proximo .acciones { display: flex; gap: 14px; margin-top: 8px; flex-wrap: wrap; }
+    .proximo .acciones a { font-family: var(--caps); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+
+    /* Sección lacrada */
+    .lock-card { text-align: center; padding-top: 46px !important; }
+    .lock-card .lacre-lock { width: 74px; height: 74px; margin: 0 auto 14px; filter: drop-shadow(0 4px 5px rgba(0,0,0,.28)); animation: lacreRespira 4s ease-in-out infinite; }
+    @keyframes lacreRespira { 50% { transform: scale(1.04) rotate(-2deg); } }
+    .lock-card h3 { font-family: var(--display); font-weight: 500; font-size: 26px; margin: 0 0 6px; }
+    .lc-cuenta { display: flex; justify-content: center; gap: 8px; margin: 18px 0 16px; }
+    .lc-cuenta div { min-width: 62px; padding: 10px 4px 8px; border: 1px solid var(--line); background: var(--paper); }
+    .lc-cuenta b { display: block; font-family: var(--display); font-weight: 500; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .lc-cuenta span { font-family: var(--caps); font-size: 8.5px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+    .lc-acciones { display: grid; gap: 8px; max-width: 320px; margin: 0 auto; }
+    .lc-acciones .btn { margin: 0; }
+
+    /* Desellado: la primera vez que se abre una sección nueva */
+    .desellar { position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; background: rgba(251,249,244,.9); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); transition: opacity .7s .55s, visibility 0s 1.3s; }
+    .desellar .env-lacre { position: relative; left: auto; top: auto; transform: none; width: 96px; }
+    .desellar p { position: absolute; bottom: calc(50% - 90px); left: 0; right: 0; text-align: center; font-family: var(--display); font-style: italic; font-size: 18px; color: var(--ink-2); transition: opacity .3s; }
+    .desellar.rompe .izq { transform: translate(-60%, 30%) rotate(-32deg); opacity: 0; }
+    .desellar.rompe .der { transform: translate(60%, 34%) rotate(28deg); opacity: 0; }
+    .desellar.rompe .env-lacre { animation: lacreTiembla .2s ease-in-out; }
+    .desellar.rompe .env-lacre .mitad { transition-delay: .18s; }
+    .desellar.rompe { opacity: 0; visibility: hidden; }
+    .desellar.rompe p { opacity: 0; }
+    .module-content.con-sello { position: relative; }
+
+    /* Hojas (paneles que suben desde abajo) */
+    .hoja { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; background: rgba(20,20,20,.38); opacity: 0; transition: opacity .3s; }
+    .hoja.abierta { opacity: 1; }
+    .hoja-box { position: relative; width: min(100%, 560px); max-height: 88vh; overflow: auto; background: var(--paper); padding: 26px 22px calc(26px + env(safe-area-inset-bottom)); border-top: 1px solid var(--ink); transform: translateY(40px); transition: transform .45s cubic-bezier(.2,.8,.2,1); overscroll-behavior: contain; }
+    .hoja.abierta .hoja-box { transform: none; }
+    .hoja-box::before { content: ""; display: block; width: 40px; height: 3px; border-radius: 3px; background: var(--line); margin: -10px auto 18px; }
+    .hoja-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; color: var(--ink-2); }
+    .hoja h3 { font-family: var(--script); font-weight: 400; font-size: 42px; line-height: 1.1; margin: 0; text-align: center; }
+    .hoja .sub { text-align: center; font-family: var(--caps); font-size: 10px; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; margin: 6px 0 20px; }
+    @media (min-width: 700px) { .hoja { align-items: center; } .hoja-box { border: 1px solid var(--ink); } }
+
+    /* Pasaporte */
+    .sellos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 520px) { .sellos { grid-template-columns: repeat(3, 1fr); } }
+    .sello { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px 12px; border: 1px solid var(--line); background: var(--card); text-align: center; }
+    .sello .disco { position: relative; width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; }
+    .sello .disco > svg.cera { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .sello .disco .ico { position: relative; width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+    .sello:not(.hecho) .disco { border: 1.5px dashed var(--line); border-radius: 50%; }
+    .sello:not(.hecho) .disco > svg.cera { display: none; }
+    .sello:not(.hecho) .disco .ico { stroke: var(--soft); }
+    .sello .nom { font-family: var(--display); font-size: 16px; line-height: 1.2; }
+    .sello .cuando { font-family: var(--caps); font-size: 8.5px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+    .sello.hecho .disco { animation: estampa .6s cubic-bezier(.3,1.6,.5,1) both; }
+    .sello.nuevo .disco { animation: estampa .7s cubic-bezier(.3,1.6,.5,1) .3s both; }
+    @keyframes estampa { 0% { transform: scale(2.2) rotate(-25deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+    .sello button { margin-top: 2px; }
+    .pasaporte-cab { display: flex; align-items: center; gap: 16px; justify-content: center; margin-bottom: 20px; }
+
+    /* Aviso de sello nuevo */
+    #aviso-sello { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 85; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; background: var(--ink); color: #fff; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5); transform: translate(-50%, 20px); opacity: 0; transition: transform .45s cubic-bezier(.2,1.3,.4,1), opacity .3s; pointer-events: none; max-width: calc(100% - 32px); }
+    #aviso-sello.show { transform: translate(-50%, 0); opacity: 1; }
+    .modo-app #aviso-sello { bottom: calc(84px + env(safe-area-inset-bottom)); }
+    #aviso-sello .disco { width: 40px; height: 40px; position: relative; display: flex; align-items: center; justify-content: center; flex: none; }
+    #aviso-sello .disco svg.cera { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #aviso-sello .disco .ico { position: relative; width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    #aviso-sello small { display: block; font-family: var(--caps); font-size: 8.5px; letter-spacing: .18em; opacity: .7; text-transform: uppercase; }
+    #aviso-sello b { font-family: var(--display); font-weight: 500; font-size: 18px; }
+
+    /* Instalar */
+    .instalar-pasos { list-style: none; padding: 0; margin: 0 0 18px; counter-reset: p; }
+    .instalar-pasos li { counter-increment: p; display: flex; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px dashed var(--line); font-size: 17px; }
+    .instalar-pasos li::before { content: counter(p, upper-roman); flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 14px; }
+    .instalar-pasos svg { width: 22px; height: 22px; vertical-align: -5px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .instalar-card { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 16px; border: 1px solid var(--ink); background: var(--card); text-align: left; }
+    .instalar-card img { width: 52px; height: 52px; flex: none; }
+    .instalar-card p { margin: 0; font-size: 15px; }
+    .instalar-card b { display: block; font-family: var(--display); font-weight: 500; font-size: 19px; }
+    .instalar-card .btn { margin: 0; flex: none; }
+
+    /* Barra inferior (solo en la app instalada) */
+    .tabbar { display: none; }
+    .modo-app .tabbar {
+      display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+      background: rgba(251,249,244,.96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    .tabbar a, .tabbar button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; border: 0; background: none; color: var(--soft); font: inherit; cursor: pointer; text-decoration: none; position: relative; -webkit-tap-highlight-color: transparent; }
+    .tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+    .tabbar span { font-family: var(--caps); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
+    .tabbar .activo { color: var(--ink); }
+    .tabbar .activo svg { transform: translateY(-2px); }
+    .tabbar .activo::before { content: ""; position: absolute; top: -7px; left: 30%; right: 30%; height: 2px; background: var(--ink); }
+    .modo-app body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+    .modo-app .scroll-cue, .modo-app #btn-menu, .modo-app .nav-desktop { display: none !important; }
+    .modo-app .site-header { padding-top: env(safe-area-inset-top); }
+    .modo-app #btn-cancion { bottom: calc(80px + env(safe-area-inset-bottom)); }
+    .post-boda .tabbar { display: none !important; }
+    .menu-mas { display: grid; gap: 2px; }
+    .menu-mas a, .menu-mas button { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 6px; border: 0; border-bottom: 1px solid var(--line-2); background: none; font-family: var(--display); font-size: 20px; color: var(--ink); text-decoration: none; cursor: pointer; text-align: left; width: 100%; }
+    .menu-mas small { font-family: var(--caps); font-size: 9px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+
+    /* Deslizar para actualizar */
+    #ptr { position: fixed; top: calc(60px + env(safe-area-inset-top)); left: 50%; z-index: 75; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(-30px); pointer-events: none; }
+    #ptr svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1.5; }
+    #ptr.listo svg { animation: gira .8s linear infinite; }
+
+    /* Letra más grande */
+    html.letra-grande main, html.letra-grande .hoja-box, html.letra-grande footer { zoom: 1.14; }
+    .interruptor { position: relative; width: 44px; height: 26px; flex: none; border-radius: 26px; border: 1px solid var(--ink); background: var(--paper); transition: background .2s; }
+    .interruptor::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); transition: transform .2s, background .2s; }
+    [aria-checked="true"] .interruptor { background: var(--ink); }
+    [aria-checked="true"] .interruptor::after { transform: translateX(18px); background: #fff; }
+
+    @media (prefers-reduced-motion: reduce) { .lock-card .lacre-lock, .sello .disco, .saludo { animation: none !important; } }
   </style>
 </head>
 <body>
@@ -1244,7 +1393,7 @@
     <!-- =====================================================================
          I · NUESTRA PREBODA
          ===================================================================== -->
-    <section id="preboda" class="section" data-unlock="2027-01-17">
+    <section id="preboda" class="section" data-unlock="2027-03-17">
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-num">I</div>
@@ -1263,7 +1412,7 @@
     <!-- =====================================================================
          II · CRONOGRAMA
          ===================================================================== -->
-    <section id="cronograma" class="section" data-unlock="2027-01-17">
+    <section id="cronograma" class="section" data-unlock="2027-02-17">
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-num">II</div>
@@ -1482,7 +1631,7 @@
     <!-- =====================================================================
          VI · MESAS
          ===================================================================== -->
-    <section id="mesas" class="section" data-unlock="2027-01-17">
+    <section id="mesas" class="section" data-unlock="2027-04-03">
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-num">VI</div>
@@ -1519,7 +1668,7 @@
     <!-- =====================================================================
          VII · MÚSICA
          ===================================================================== -->
-    <section id="musica" class="section" data-unlock="2027-01-17">
+    <section id="musica" class="section" data-unlock="2027-04-10">
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-num">VII</div>
@@ -1537,7 +1686,7 @@
     <!-- =====================================================================
          VIII · FOTOS DEL DÍA
          ===================================================================== -->
-    <section id="fotos" class="section" data-unlock="2027-01-17">
+    <section id="fotos" class="section" data-unlock="2027-04-17">
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-num">VIII</div>
@@ -1815,7 +1964,7 @@
 
       // Álbum compartido (Google Fotos) para el día de la boda
       albumUrl: "https://photos.app.goo.gl/N6zcZHoMbyu3icjX6",
-      albumAbre: "2027-01-17", // el botón del álbum se activa este día (junto con la invitación)
+      albumAbre: "2027-04-17", // el botón del álbum se activa el día de la boda
 
       // Contactos para consultas (WhatsApp, número en formato internacional sin + ni espacios)
       contactos: [
@@ -1881,7 +2030,7 @@
        ===================================================================== */
     const params = new URLSearchParams(location.search);
     const modoPrevia = params.get("vista") === "previa";
-    let mostrarTodo = modoPrevia;
+    let mostrarTodo = modoPrevia && !params.get("ahora");   // con &ahora= se simula la fecha real
     /* Hora actual. En la vista previa se puede simular: ?vista=previa&ahora=2027-04-17T14:30 */
     function ahoraReal() {
       const s = modoPrevia && params.get("ahora");
@@ -1913,6 +2062,7 @@
               <span class="faltan">${dias === 1 ? "Falta 1 día" : "Faltan " + dias + " días"}</span>`;
             $(".wrap", sec).appendChild(lock);
             observarReveal(lock);
+            if (typeof pintarLacrada === "function") pintarLacrada(sec);
           }
         }
         // Menú: marcar secciones bloqueadas
@@ -2082,7 +2232,7 @@
       const r = await fetch(CONFIG.appsScriptUrl, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(Object.assign({ codigo: (typeof codigoInvitado === "function" && codigoInvitado()) || "" }, payload))
       });
       const data = await r.json();
       if (!data.ok) throw new Error(data.error || "Error");
@@ -2349,6 +2499,23 @@
         reiniciar(false);
         ok.classList.add("hidden"); box.classList.remove("hidden"); msg.classList.add("hidden");
       });
+
+      /* ---------- Perfil: grupo familiar precargado ---------- */
+      window.__rsvpPerfil = pf => {
+        const yaLocal = (() => { try { return !!localStorage.getItem(HECHO); } catch (e) { return false; } })();
+        if (pf.confirmo && !yaLocal && pf.respuestas && pf.respuestas.length) {
+          mostrarGracias({ nombre: pf.nombre, personas: pf.respuestas }, false); return;
+        }
+        const tocado = (() => { try { return !!localStorage.getItem(BORRADOR); } catch (e) { return false; } })();
+        if (yaLocal || tocado || paso !== 1) return;
+        const g = (pf.grupo || []).slice().sort((a, b) => (b.yo ? 1 : 0) - (a.yo ? 1 : 0)).slice(0, MAX);
+        if (!g.length) return;
+        restaurando = true;
+        cont.innerHTML = "";
+        g.forEach((p, i) => cont.appendChild(bloquePersona(i === 0, { nombre: p.nombre, apellido: p.apellido })));
+        actualizarBoton();
+        restaurando = false;
+      };
 
       /* ---------- Eventos ---------- */
       reiniciar(true);
@@ -2964,6 +3131,7 @@
       const s = $("#sobre");
       if (s.classList.contains("fuera")) return;
       guardarSobreVisto();
+      setTimeout(() => typeof darSello === "function" && darSello("sobre"), 1400);
       sobreOcupado = true;
       s.classList.add("fuera");
       raiz.classList.remove("con-sobre");
@@ -3104,7 +3272,7 @@
         : "Con tu nombre alcanza. Si hay varios, elegís el tuyo.";
       const res = $("#mesa-res");
       const mostrar = html => { res.innerHTML = html; res.classList.remove("hidden"); };
-      const pintar = d => {
+      const pintar = window.__mesaPintar = d => {
         $$(".table-dot.mia, .head-table.mia").forEach(x => x.classList.remove("mia"));
         res.classList.remove("con-tarjeta");
         if (d.estado === "ok") {
@@ -3226,6 +3394,400 @@
     /* =====================================================================
        INICIO
        ===================================================================== */
+
+    /* =====================================================================
+       APP: perfil personal, pasaporte, lacradas, instalación y extras
+       ===================================================================== */
+    const LS = {
+      get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    };
+    const esApp = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true || params.get("app") === "1";
+    const esIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const vibrar = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+    const LACRE_SVG = () => { const s = $(".env-lacre .izq svg"); return s ? s.outerHTML : ""; };
+
+    /* Hitos: qué se revela y cuándo (sale de los data-unlock de cada sección) */
+    const HITOS = {
+      cronograma: { nombre: "El cronograma", frase: "Cómo va a ser nuestro día, momento por momento.", sello: "Cronograma" },
+      preboda: { nombre: "Las fotos de la preboda", frase: "Un pedacito de nuestra historia, antes del gran día.", sello: "Preboda" },
+      mesas: { nombre: "Tu mesa", frase: "Con quién vas a compartir la tarde.", sello: "Mi mesa" },
+      musica: { nombre: "La música", frase: "Las tres tandas de baile, para llegar con los pasos practicados.", sello: "Música" },
+      fotos: { nombre: "El álbum del día", frase: "Para que entre todos guardemos cada momento.", sello: "Álbum" }
+    };
+    function proximosHitos() {
+      const t = ahoraReal();
+      return $$("[data-unlock]").map(s => ({ id: s.id, iso: s.dataset.unlock, abre: new Date(s.dataset.unlock + "T00:00:00-03:00") }))
+        .filter(h => HITOS[h.id] && h.abre > t).sort((a, b) => a.abre - b.abre);
+    }
+    function linkGoogleHito(h) {
+      const d = h.iso.replace(/-/g, "");
+      const info = HITOS[h.id] || { nombre: "Novedades" };
+      const q = new URLSearchParams({ action: "TEMPLATE", text: `${info.nombre} · Boda Cami & Ricky`,
+        dates: `${d}T100000/${d}T101500`, ctz: "America/Argentina/Buenos_Aires",
+        details: `Hoy se revela en la invitación: ${info.nombre.toLowerCase()}. https://camiyricky.vercel.app/#${h.id}` });
+      return "https://calendar.google.com/calendar/render?" + q;
+    }
+    const linkAgendarHito = h => esIOS ? "/fechas.ics" : linkGoogleHito(h);
+    function partesFaltan(ms) {
+      ms = Math.max(0, ms);
+      return [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60];
+    }
+
+    /* ---------- Perfil (link personal ?i=CODIGO, sin iniciar sesión) ---------- */
+    let perfil = LS.get("cyr-perfil", null);
+    function codigoInvitado() {
+      const p = params.get("i");
+      if (p && /^[A-Za-z0-9]{6}$/.test(p)) {
+        if (LS.get("cyr-codigo", "") !== p) { perfil = null; LS.set("cyr-perfil", null); }
+        LS.set("cyr-codigo", p);
+      }
+      return LS.get("cyr-codigo", "");
+    }
+    function initPerfil() {
+      const cod = codigoInvitado();
+      if (params.get("i")) {   // limpiamos la dirección para que no se comparta el link personal sin querer
+        const u = new URL(location.href); u.searchParams.delete("i");
+        history.replaceState(null, "", u.pathname + (u.search || "") + u.hash);
+      }
+      if (!cod) return;
+      const man = $("link[rel=manifest]");
+      if (man) man.href = "/api/manifest?i=" + cod;
+      if (perfil) aplicarPerfil();
+      if (!CONFIG.appsScriptUrl) return;
+      fetch(CONFIG.appsScriptUrl + "?accion=perfil&i=" + encodeURIComponent(cod))
+        .then(r => r.json()).then(d => {
+          if (!d.ok || !d.encontrado) return;
+          perfil = d; LS.set("cyr-perfil", d); aplicarPerfil();
+        }).catch(() => {});
+    }
+    function aplicarPerfil() {
+      if (!perfil) return;
+      const nombre = perfil.nombre;
+      const quien = $("#env-quien");
+      if (quien && !document.documentElement.classList.contains("post-boda")) quien.textContent = nombre;
+      let s = $("#saludo");
+      if (!s) {
+        s = document.createElement("div"); s.id = "saludo"; s.className = "saludo";
+        $("#inicio .kicker").before(s);
+      }
+      const otros = (perfil.grupo || []).filter(x => !x.yo).map(x => x.nombre);
+      s.innerHTML = `<span class="caps">Querid${/a$/i.test(nombre) ? "a" : "o"}</span><span class="script">${esc(nombre)}</span>${otros.length ? `<span class="caps" style="margin-top:2px">${otros.length === 1 ? "y " + esc(otros[0]) : "y familia"}</span>` : ""}`;
+      if (window.__rsvpPerfil) window.__rsvpPerfil(perfil);
+      if (perfil.mesa && window.__mesaPintar && !$("#mesas .lock-card")) {
+        window.__mesaPintar({ estado: "ok", nombre: (perfil.nombre + " " + perfil.apellido).trim(), mesa: perfil.mesa, companeros: perfil.companeros || [] });
+        darSello("mesa");
+      }
+      if (perfil.confirmo) darSello("confirmo", true);
+    }
+
+    /* ---------- Pasaporte de sellos ---------- */
+    const ICO_SELLO = {
+      sobre: '<path d="M3 7h18v12H3z"/><path d="M3 7l9 7 9-7"/>',
+      std: '<path d="M8 5l11 7-11 7z"/>',
+      confirmo: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+      llegar: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+      cronograma: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+      preboda: '<rect x="3.5" y="7" width="17" height="12" rx="1"/><circle cx="12" cy="13" r="3.3"/><path d="M8.5 7l1.4-2.5h4.2L15.5 7"/>',
+      mesa: '<circle cx="12" cy="12" r="5"/><circle cx="12" cy="3.5" r="1.3"/><circle cx="12" cy="20.5" r="1.3"/><circle cx="3.5" cy="12" r="1.3"/><circle cx="20.5" cy="12" r="1.3"/>',
+      app: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>'
+    };
+    const SELLOS = [
+      { id: "sobre", nom: "Abriste el sobre" },
+      { id: "std", nom: "Viste el save the date" },
+      { id: "confirmo", nom: "Confirmaste" },
+      { id: "llegar", nom: "Sabés cómo llegar" },
+      { id: "cronograma", nom: "Conocés el cronograma", abre: "cronograma" },
+      { id: "preboda", nom: "Viste la preboda", abre: "preboda" },
+      { id: "mesa", nom: "Encontraste tu mesa", abre: "mesas" },
+      { id: "app", nom: "Instalaste la app" }
+    ];
+    const CERA = () => `<svg class="cera" viewBox="0 0 100 100" aria-hidden="true">${(($(".env-lacre .izq svg path") || {}).outerHTML) || ""}</svg>`;
+    const discoSello = id => `<span class="disco">${CERA()}<svg class="ico" viewBox="0 0 24 24">${ICO_SELLO[id]}</svg></span>`;
+    let sellos = LS.get("cyr-sellos", {});
+    function darSello(id, silencioso) {
+      if (sellos[id]) return;
+      sellos[id] = new Date().toISOString(); LS.set("cyr-sellos", sellos);
+      pintarPasaporte();
+      if (silencioso || document.documentElement.classList.contains("con-sobre")) return;
+      const s = SELLOS.find(x => x.id === id);
+      let av = $("#aviso-sello");
+      if (!av) { av = document.createElement("div"); av.id = "aviso-sello"; av.setAttribute("role", "status"); document.body.appendChild(av); }
+      av.innerHTML = `${discoSello(id)}<div><small>Nuevo sello · ${Object.keys(sellos).length} de ${SELLOS.length}</small><b>${s.nom}</b></div>`;
+      av.classList.add("show"); vibrar([18, 40, 18]);
+      clearTimeout(av._t); av._t = setTimeout(() => av.classList.remove("show"), 3200);
+      if (Object.keys(sellos).length === SELLOS.length && typeof lluviaDePetalos === "function") setTimeout(lluviaDePetalos, 600);
+    }
+    function pintarPasaporte() {
+      const n = SELLOS.filter(s => sellos[s.id]).length;
+      const anillo = $("#pm-anillo");
+      if (anillo) {
+        const c = 2 * Math.PI * 25;
+        $(".valor", anillo).style.strokeDasharray = c;
+        $(".valor", anillo).style.strokeDashoffset = c * (1 - n / SELLOS.length);
+        $("b", anillo).textContent = n;
+        $("#pm-sub").textContent = n === SELLOS.length ? "¡Lo completaste! Nos vemos el 17." : `${n} de ${SELLOS.length} sellos · tocá para verlos`;
+      }
+      const grid = $("#sellos");
+      if (!grid) return;
+      const t = ahoraReal();
+      grid.innerHTML = SELLOS.map(s => {
+        const hecho = !!sellos[s.id];
+        const sec = s.abre && $("#" + s.abre);
+        const cerrado = sec && sec.dataset.unlock && new Date(sec.dataset.unlock + "T00:00:00-03:00") > t && !mostrarTodo;
+        const cuando = hecho ? "Sellado" : cerrado ? "Desde el " + sec.dataset.unlock.slice(8, 10) + "/" + sec.dataset.unlock.slice(5, 7) : s.id === "app" ? "" : "Pendiente";
+        const ir = !hecho && !cerrado ? (s.id === "app" ? `<button type="button" class="link-btn" data-instalar>Instalar</button>`
+          : `<a class="link-btn" href="#${{ sobre: "inicio", std: "save-the-date", confirmo: "confirmar", llegar: "ubicacion", cronograma: "cronograma", preboda: "preboda", mesa: "mesas" }[s.id]}" data-cerrar>Ir</a>`) : "";
+        return `<div class="sello${hecho ? " hecho" : ""}">${discoSello(s.id)}<span class="nom">${s.nom}</span><span class="cuando">${cuando}</span>${ir}</div>`;
+      }).join("");
+    }
+    /* Se gana un sello al ver la sección un ratito */
+    function observarSellos() {
+      try { if (localStorage.getItem("cyr-sobre") || !$("#sobre")) darSello("sobre", true); } catch (e) {}
+      const mira = { std: "#save-the-date", llegar: "#ubicacion .module-content", cronograma: "#cronograma .module-content", preboda: "#preboda .module-content", mesa: "#mesas .module-content" };
+      if (!("IntersectionObserver" in window)) return;
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        const id = e.target.dataset.selloId;
+        clearTimeout(e.target._t);
+        if (e.isIntersecting && !e.target.classList.contains("hidden")) e.target._t = setTimeout(() => {
+          if (id === "mesa" && !perfil?.mesa) return;   // la mesa se sella al encontrarla
+          darSello(id);
+        }, 2200);
+      }), { threshold: 0.35 });
+      Object.entries(mira).forEach(([id, sel]) => { const el = $(sel); if (el) { el.dataset.selloId = id; io.observe(el); } });
+      const v = $("#save-the-date video");
+      if (v) v.addEventListener("play", () => darSello("std"));
+      if (LS.get("rsvp-cami-ricky", null)) darSello("confirmo", true);
+      if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true) darSello("app", true);
+    }
+
+    /* ---------- Portada personal: pasaporte + lo próximo ---------- */
+    function initMiPanel() {
+      const p = document.createElement("div");
+      p.className = "mi-panel"; p.id = "mi-panel";
+      p.innerHTML = `
+        <button type="button" class="pasaporte-mini" id="btn-pasaporte" aria-haspopup="dialog">
+          <span class="anillo" id="pm-anillo"><svg viewBox="0 0 58 58"><circle class="base" cx="29" cy="29" r="25"/><circle class="valor" cx="29" cy="29" r="25"/></svg><b>0</b></span>
+          <span class="pm-txt"><span class="caps">Tu pasaporte de invitado</span><strong>Juntá los sellos</strong><small id="pm-sub"></small></span>
+          <svg class="pm-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <div class="proximo hidden" id="proximo"></div>
+        <div class="instalar-card hidden" id="instalar-card">
+          <img src="/icon-192.png" alt="" width="52" height="52">
+          <p><b>Llevala en el celu</b>Instalá la invitación como app: avisos, tu mesa y todo a mano.</p>
+          <button type="button" class="btn btn-dark btn-small" data-instalar>Instalar</button>
+        </div>`;
+      $("#hero-acciones").after(p);
+      $("#btn-pasaporte").addEventListener("click", abrirPasaporte);
+      pintarPasaporte();
+      pintarProximo();
+      setInterval(pintarProximo, 1000);
+    }
+    function pintarProximo() {
+      const box = $("#proximo");
+      if (!box) return;
+      const h = proximosHitos()[0];
+      if (!h || mostrarTodo) { box.classList.add("hidden"); return; }
+      const [d, hs, m] = partesFaltan(h.abre - ahoraReal());
+      const falta = d > 1 ? `Faltan ${d} días` : d === 1 ? "Falta 1 día" : `Faltan ${hs} h ${m} min`;
+      const txt = `<span class="caps">Lo próximo · ${fechaLarga(h.iso)}</span><strong>${HITOS[h.id].nombre}</strong><small>${falta}</small>`;
+      if (box.dataset.id === h.id) { $(".px-txt", box).innerHTML = txt; return; }
+      box.dataset.id = h.id;
+      box.innerHTML = `<span class="lacre-chico">${LACRE_SVG()}</span><div class="pm-txt"><div class="px-txt">${txt}</div>
+        <div class="acciones"><a href="${linkAgendarHito(h)}" target="_blank" rel="noopener">Agendar aviso</a><a href="/fechas.ics">Todas las fechas</a></div></div>`;
+      box.classList.remove("hidden");
+    }
+
+    /* ---------- Hojas (paneles) ---------- */
+    function abrirHoja(id, titulo, sub, html) {
+      cerrarHoja();
+      const h = document.createElement("div");
+      h.className = "hoja"; h.id = id; h.setAttribute("role", "dialog"); h.setAttribute("aria-modal", "true"); h.setAttribute("aria-label", titulo);
+      h.innerHTML = `<div class="hoja-box"><button type="button" class="hoja-x" aria-label="Cerrar">×</button><h3>${titulo}</h3>${sub ? `<p class="sub">${sub}</p>` : ""}${html}</div>`;
+      document.body.appendChild(h);
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => h.classList.add("abierta"));
+      h.addEventListener("click", e => { if (e.target === h || e.target.closest(".hoja-x") || e.target.closest("[data-cerrar]")) cerrarHoja(); });
+      return h;
+    }
+    function cerrarHoja() {
+      $$(".hoja").forEach(h => { h.classList.remove("abierta"); setTimeout(() => h.remove(), 300); });
+      document.body.style.overflow = "";
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarHoja(); });
+    function abrirPasaporte() {
+      abrirHoja("hoja-pasaporte", "Tu pasaporte", "Un sello por cada paso hasta el gran día", `<div class="sellos" id="sellos"></div>`);
+      pintarPasaporte();
+    }
+
+    /* ---------- Instalar la app ---------- */
+    let promptInstalar = null;
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); promptInstalar = e; mostrarInstalar(); });
+    window.addEventListener("appinstalled", () => { darSello("app"); $("#instalar-card")?.classList.add("hidden"); });
+    function mostrarInstalar() {
+      const c = $("#instalar-card");
+      if (!c || esApp()) return;
+      if (promptInstalar || (esIOS && /Safari/i.test(navigator.userAgent) && !/CriOS|FxiOS/i.test(navigator.userAgent))) c.classList.remove("hidden");
+    }
+    async function instalar() {
+      if (promptInstalar) { promptInstalar.prompt(); const r = await promptInstalar.userChoice; promptInstalar = null; if (r.outcome === "accepted") $("#instalar-card")?.classList.add("hidden"); return; }
+      const compartir = '<svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+      const mas = '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>';
+      abrirHoja("hoja-instalar", "Llevala en el celu", esIOS ? "En iPhone, desde Safari" : "Desde el navegador", esIOS
+        ? `<ol class="instalar-pasos"><li>Tocá el botón Compartir ${compartir} abajo en Safari.</li><li>Elegí «Agregar a inicio» ${mas}.</li><li>Tocá «Agregar». ¡Listo! Queda con nuestro lacre como ícono.</li></ol>
+           <p class="hint" style="text-align:center">Si abriste el link desde WhatsApp, primero tocá los tres puntos y elegí «Abrir en Safari».</p>`
+        : `<ol class="instalar-pasos"><li>Abrí el menú del navegador (los tres puntos).</li><li>Elegí «Instalar app» o «Agregar a pantalla principal».</li><li>Confirmá. ¡Listo!</li></ol>`);
+    }
+    document.addEventListener("click", e => { if (e.target.closest("[data-instalar]")) { e.preventDefault(); instalar(); } });
+
+    /* ---------- Secciones lacradas ---------- */
+    function pintarLacrada(sec) {
+      const lock = $(".lock-card", sec);
+      if (!lock || lock.dataset.lacrada) return;
+      lock.dataset.lacrada = "1";
+      const iso = sec.dataset.unlock, info = HITOS[sec.id] || { nombre: "Esta sección", frase: "" };
+      const h = { id: sec.id, iso, abre: new Date(iso + "T00:00:00-03:00") };
+      lock.innerHTML = `
+        <div class="lacre-lock" aria-hidden="true">${LACRE_SVG()}</div>
+        <p class="caps" style="font-size:10px;color:var(--muted);margin:0 0 6px">Todavía lacrado</p>
+        <h3>Se revela el ${fechaLarga(iso)}</h3>
+        <p style="margin:0 auto;max-width:34ch">${info.frase}</p>
+        <div class="lc-cuenta" aria-label="Cuenta regresiva"><div><b>–</b><span>Días</span></div><div><b>–</b><span>Horas</span></div><div><b>–</b><span>Min</span></div><div><b>–</b><span>Seg</span></div></div>
+        <div class="lc-acciones">
+          <a class="btn btn-dark btn-block" href="${linkAgendarHito(h)}" target="_blank" rel="noopener">Agendar un aviso ese día</a>
+          <a class="btn btn-light btn-block" href="/fechas.ics">Agendar todas las fechas</a>
+        </div>`;
+      const nums = $$(".lc-cuenta b", lock);
+      const tic = () => {
+        if (!lock.isConnected) return clearInterval(iv);
+        const ms = h.abre - ahoraReal();
+        if (ms <= 0) { clearInterval(iv); aplicarBloqueos(); return; }
+        partesFaltan(ms).forEach((v, i) => { nums[i].textContent = String(v).padStart(i ? 2 : 1, "0"); });
+      };
+      const iv = setInterval(tic, 1000); tic();
+    }
+    /* La primera vez que se ve una sección recién revelada, se rompe el lacre */
+    function initDesellar() {
+      if (mostrarTodo || !("IntersectionObserver" in window)) return;
+      const vistas = LS.get("cyr-reveladas", null);
+      const t = ahoraReal();
+      const abiertas = $$("[data-unlock]").filter(s => HITOS[s.id] && new Date(s.dataset.unlock + "T00:00:00-03:00") <= t);
+      if (vistas === null) { LS.set("cyr-reveladas", abiertas.map(s => s.id)); return; }   // primera visita: ya está todo a la vista
+      abiertas.filter(s => !vistas.includes(s.id)).forEach(sec => {
+        const cont = $(".module-content", sec);
+        if (!cont) return;
+        cont.classList.add("con-sello");
+        const ov = document.createElement("div");
+        ov.className = "desellar";
+        ov.innerHTML = `<span class="env-lacre">${$(".env-lacre").innerHTML}</span><p>Recién revelado</p>`;
+        cont.appendChild(ov);
+        const io = new IntersectionObserver(es => {
+          if (!es[0].isIntersecting) return;
+          io.disconnect();
+          setTimeout(() => { ov.classList.add("rompe"); vibrar(30); setTimeout(() => ov.remove(), 1500); }, 500);
+          LS.set("cyr-reveladas", [...new Set([...(LS.get("cyr-reveladas", [])), sec.id])]);
+        }, { threshold: 0.4 });
+        io.observe(ov);
+      });
+    }
+
+    /* ---------- Modo app: barra inferior, actualizar deslizando ---------- */
+    const TABS = [
+      { href: "#inicio", t: "Inicio", ico: '<path d="M4 11l8-6.5 8 6.5V20h-5v-5h-6v5H4z"/>' },
+      { href: "#cronograma", t: "El día", ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>' },
+      { href: "#mesas", t: "Mi lugar", ico: '<circle cx="12" cy="12" r="5"/><circle cx="12" cy="3.5" r="1.3"/><circle cx="12" cy="20.5" r="1.3"/><circle cx="3.5" cy="12" r="1.3"/><circle cx="20.5" cy="12" r="1.3"/>' },
+      { href: "#fotos", t: "Fotos", ico: '<rect x="3.5" y="7" width="17" height="12" rx="1"/><circle cx="12" cy="13" r="3.3"/><path d="M8.5 7l1.4-2.5h4.2L15.5 7"/>' },
+      { href: "", t: "Más", ico: '<circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/>' }
+    ];
+    function initModoApp() {
+      if (!esApp()) return;
+      document.documentElement.classList.add("modo-app");
+      const nav = document.createElement("nav");
+      nav.className = "tabbar"; nav.setAttribute("aria-label", "Secciones de la app");
+      nav.innerHTML = TABS.map(x => x.href
+        ? `<a href="${x.href}"><svg viewBox="0 0 24 24">${x.ico}</svg><span>${x.t}</span></a>`
+        : `<button type="button" id="tab-mas"><svg viewBox="0 0 24 24">${x.ico}</svg><span>${x.t}</span></button>`).join("");
+      document.body.appendChild(nav);
+      nav.addEventListener("click", e => { if (e.target.closest("a,button")) vibrar(8); });
+      $("#tab-mas").addEventListener("click", abrirMas);
+      const marcar = () => {
+        const y = scrollY + innerHeight * 0.35;
+        let actual = "#inicio";
+        ["#cronograma", "#mesas", "#fotos"].forEach(h => { const s = $(h); if (s && s.offsetTop <= y) actual = h; });
+        const tope = ["#mesas", "#fotos"].includes(actual) ? actual : $("#cronograma").offsetTop + $("#cronograma").offsetHeight < y ? "" : actual;
+        $$(".tabbar a").forEach(a => a.classList.toggle("activo", a.getAttribute("href") === tope));
+      };
+      addEventListener("scroll", marcar, { passive: true }); marcar();
+      initDeslizarActualizar();
+    }
+    function abrirMas() {
+      const items = $$(".mobile-menu a[href^='#']").map(a => {
+        const bloq = a.classList.contains("locked");
+        return `<a href="${a.getAttribute("href")}" data-cerrar>${esc(a.childNodes[0].textContent.trim())}${bloq ? `<small>${esc(($("small", a) || {}).textContent || "")}</small>` : ""}</a>`;
+      }).join("");
+      abrirHoja("hoja-mas", "Más", "", `<div class="menu-mas">
+        <button type="button" id="mas-pasaporte">Tu pasaporte <small>${Object.keys(sellos).length}/${SELLOS.length}</small></button>
+        ${items}
+        <button type="button" role="switch" id="mas-letra" aria-checked="${document.documentElement.classList.contains("letra-grande")}">Letra más grande <span class="interruptor"></span></button>
+      </div>`);
+      $("#mas-pasaporte").addEventListener("click", abrirPasaporte);
+      $("#mas-letra").addEventListener("click", e => { alternarLetra(); e.currentTarget.setAttribute("aria-checked", document.documentElement.classList.contains("letra-grande")); });
+    }
+    function initDeslizarActualizar() {
+      const ind = document.createElement("div");
+      ind.id = "ptr"; ind.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6M20 4v5h-5"/></svg>';
+      document.body.appendChild(ind);
+      let y0 = null, dy = 0;
+      addEventListener("touchstart", e => { y0 = scrollY <= 0 && !$(".hoja") ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+      addEventListener("touchmove", e => {
+        if (y0 == null) return;
+        dy = Math.max(0, e.touches[0].clientY - y0);
+        const p = Math.min(1, dy / 110);
+        ind.style.opacity = p; ind.style.transform = `translateY(${p * 40 - 30}px) rotate(${p * 270}deg)`;
+        ind.classList.toggle("listo", p >= 1);
+      }, { passive: true });
+      addEventListener("touchend", () => {
+        if (y0 != null && dy >= 110) { vibrar(15); setTimeout(() => location.reload(), 250); }
+        else { ind.style.opacity = 0; ind.style.transform = ""; ind.classList.remove("listo"); }
+        y0 = null;
+      });
+    }
+
+    /* ---------- Letra más grande ---------- */
+    function alternarLetra() {
+      const on = document.documentElement.classList.toggle("letra-grande");
+      LS.set("cyr-letra", on);
+      const b = $("#btn-letra"); if (b) b.setAttribute("aria-checked", on);
+    }
+    function initLetra() {
+      if (LS.get("cyr-letra", false)) document.documentElement.classList.add("letra-grande");
+      const f = $("#btn-ver-sobre");
+      if (f) f.insertAdjacentHTML("afterend", `<button type="button" class="link-btn" id="btn-letra" role="switch" aria-checked="${document.documentElement.classList.contains("letra-grande")}" style="display:inline-flex;align-items:center;gap:10px;margin-top:16px">Letra más grande <span class="interruptor"></span></button>`);
+      $("#btn-letra")?.addEventListener("click", alternarLetra);
+    }
+
+    /* ---------- Barra de lectura ---------- */
+    function initProgresoLectura() {
+      const b = document.createElement("div");
+      b.id = "progreso-lectura"; b.innerHTML = "<span></span>";
+      $(".site-header").appendChild(b);
+      const f = () => { const h = document.documentElement.scrollHeight - innerHeight; b.style.setProperty("--p", h > 0 ? Math.min(1, scrollY / h) : 0); };
+      addEventListener("scroll", f, { passive: true }); f();
+    }
+
+    function initApp() {
+      if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
+      initLetra();
+      initProgresoLectura();
+      initMiPanel();
+      initPerfil();
+      observarSellos();
+      $$("[data-unlock]").forEach(s => { if ($(".lock-card", s)) pintarLacrada(s); });
+      initDesellar();
+      initModoApp();
+      mostrarInstalar();
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       initSobre();
       initCancion();
@@ -3253,6 +3815,7 @@
       alAparecer($("#calendario"));
       alAparecer($("#paleta"));
       aplicarBloqueos();
+      initApp();
       initScrollSpy();
     });
   </script>

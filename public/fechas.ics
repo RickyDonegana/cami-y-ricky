@@ -1,0 +1,98 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cami y Ricky//Fechas//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Boda Cami & Ricky
+X-WR-TIMEZONE:America/Argentina/Buenos_Aires
+BEGIN:VEVENT
+UID:cyr-hito-0@camiyricky.vercel.app
+DTSTAMP:20261209T120000Z
+DTSTART:20270214T130000Z
+DTEND:20270214T131500Z
+SUMMARY:Quedan 3 días para confirmar · Boda Cami & Ricky
+DESCRIPTION:¿Ya nos confirmaste? Tenés tiempo hasta el 17 de febrero. https://camiyricky.vercel.app/#confirmar
+URL:https://camiyricky.vercel.app/#confirmar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quedan 3 días para confirmar · Boda Cami & Ricky
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cyr-hito-1@camiyricky.vercel.app
+DTSTAMP:20261209T120000Z
+DTSTART:20270217T130000Z
+DTEND:20270217T131500Z
+SUMMARY:Se revela el cronograma · Boda Cami & Ricky
+DESCRIPTION:Ya podés ver cómo va a ser nuestro día\, momento por momento. https://camiyricky.vercel.app/#cronograma
+URL:https://camiyricky.vercel.app/#cronograma
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Se revela el cronograma · Boda Cami & Ricky
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cyr-hito-2@camiyricky.vercel.app
+DTSTAMP:20261209T120000Z
+DTSTART:20270317T130000Z
+DTEND:20270317T131500Z
+SUMMARY:Falta un mes · Fotos de la preboda
+DESCRIPTION:Te mostramos las fotos de nuestra preboda. https://camiyricky.vercel.app/#preboda
+URL:https://camiyricky.vercel.app/#preboda
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta un mes · Fotos de la preboda
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cyr-hito-3@camiyricky.vercel.app
+DTSTAMP:20261209T120000Z
+DTSTART:20270403T130000Z
+DTEND:20270403T131500Z
+SUMMARY:¡Ya podés ver tu mesa! · Boda Cami & Ricky
+DESCRIPTION:Entrá y descubrí con quién vas a compartir la tarde. https://camiyricky.vercel.app/#mesas
+URL:https://camiyricky.vercel.app/#mesas
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¡Ya podés ver tu mesa! · Boda Cami & Ricky
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cyr-hito-4@camiyricky.vercel.app
+DTSTAMP:20261209T120000Z
+DTSTART:20270410T130000Z
+DTEND:20270410T131500Z
+SUMMARY:Falta una semana · Música de la boda
+DESCRIPTION:Escuchá las tres tandas de baile y llegá con los pasos practicados. https://camiyricky.vercel.app/#musica
+URL:https://camiyricky.vercel.app/#musica
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta una semana · Música de la boda
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cyr-boda@camiyricky.vercel.app
+DTSTAMP:20261209T120000Z
+DTSTART:20270417T160000Z
+DTEND:20270417T230000Z
+SUMMARY:Casamiento de Cami & Ricky
+LOCATION:Quinta Querandí\, Azcuénaga 1318\, General Rodríguez\, Buenos Aires
+DESCRIPTION:Recepción 13 hs. Ceremonia 14 hs en punto. Todo en https://camiyricky.vercel.app
+URL:https://camiyricky.vercel.app
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¡Mañana nos casamos!
+TRIGGER:-PT19H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoy es el día: salí con tiempo
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

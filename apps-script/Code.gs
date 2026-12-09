@@ -13,7 +13,17 @@ const HOJA_REGALOS = "Regalos";
 const HOJA_CATALOGO = "Catálogo";
 const CARPETA_COMPROBANTES = "Comprobantes Boda Cami y Ricky";
 
-const COLUMNAS_CONFIRMACIONES = ["Fecha", "Nombre", "Apellido", "Asiste", "Teléfono", "WhatsApp", "Menú", "Mensaje", "Confirmó junto con"];
+const COLUMNAS_CONFIRMACIONES = ["Fecha", "Nombre", "Apellido", "Asiste", "Teléfono", "WhatsApp", "Menú", "Mensaje", "Confirmó junto con", "Código"];
+const HOJA_FIRMAS = "Libro de firmas";
+const COLUMNAS_FIRMAS = ["Fecha", "Nombre", "Mensaje", "Estado", "Código"];
+const HOJA_TRIVIA = "Trivia";
+const COLUMNAS_TRIVIA = ["Fecha", "Nombre", "Puntos", "Segundos", "Código"];
+const HOJA_VIAJES = "Viajes";
+const COLUMNAS_VIAJES = ["Fecha", "Nombre", "Ofrece o busca", "Zona", "Lugares", "Nota", "WhatsApp (si lo quiso mostrar)", "Estado", "Código"];
+// Las mesas se muestran desde esta fecha (en el buscador y en el perfil).
+const MESAS_DESDE = new Date("2027-04-03T00:00:00-03:00");
+// Clave del panel de los novios y clave de OneSignal: se cargan en
+// Configuración del proyecto > Propiedades de la secuencia de comandos (CLAVE_PANEL, ONESIGNAL_APP_ID, ONESIGNAL_API_KEY).
 const COLUMNAS_REGALOS = ["Fecha", "Nombre", "Moneda", "Monto", "Monto en pesos", "Estado", "Comprobante", "Mensaje", "Regalo", "Tipo"];
 // Pestaña "Catálogo": Categoría | Producto | Precio | Foto (link) | Visible
 
@@ -30,6 +40,11 @@ function doGet(e) {
   if (accion === "catalogo") {
     return json_({ ok: true, recaudado: totalAprobado_(), productos: catalogo_() });
   }
+  if (accion === "perfil") return json_(perfil_(String(e.parameter.i || "")));
+  if (accion === "firmas") return json_({ ok: true, firmas: firmasAprobadas_() });
+  if (accion === "trivia") return json_({ ok: true, ranking: rankingTrivia_() });
+  if (accion === "viajes") return json_({ ok: true, viajes: viajesVisibles_() });
+  if (accion === "panel") return json_(panel_(String(e.parameter.clave || "")));
   return json_({ ok: true });
 }
 
@@ -39,6 +54,10 @@ function doPost(e) {
     const datos = JSON.parse(e.postData.contents);
     if (datos.tipo === "confirmacion") return json_(guardarConfirmacion_(datos));
     if (datos.tipo === "regalo") return json_(guardarRegalo_(datos));
+    if (datos.tipo === "firma") return json_(guardarFirma_(datos));
+    if (datos.tipo === "trivia") return json_(guardarTrivia_(datos));
+    if (datos.tipo === "viaje") return json_(guardarViaje_(datos));
+    if (datos.tipo === "aviso") return json_(enviarAviso_(datos));
     return json_({ ok: false, error: "Tipo desconocido" });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
@@ -57,6 +76,7 @@ function guardarConfirmacion_(d) {
 
   const hoja = hoja_(HOJA_CONFIRMACIONES, COLUMNAS_CONFIRMACIONES);
   asegurarEncabezado_(hoja, COLUMNAS_CONFIRMACIONES);
+  asegurarColumnas_(hoja, COLUMNAS_CONFIRMACIONES);
   const principal = limpiar_(personas[0].nombre) + " " + limpiar_(personas[0].apellido);
   const ahora = new Date();
 
@@ -65,7 +85,7 @@ function guardarConfirmacion_(d) {
     const menu = limpiar_(p.menu || (i === 0 ? (d.restricciones || d.menu) : "") || "Sin restricciones");
     hoja.appendRow([ahora, limpiar_(p.nombre), limpiar_(p.apellido), p.asiste === "Sí" ? "Sí" : "No",
                     tel ? "'" + formatearTel_(tel) : "", "", menu,
-                    i === 0 ? limpiar_(d.mensaje) : "", i === 0 ? "" : principal.trim()]);
+                    i === 0 ? limpiar_(d.mensaje) : "", i === 0 ? "" : principal.trim(), limpiar_(d.codigo || "")]);
     if (tel) {
       // Link al chat de WhatsApp con un mensaje que usa el nombre de la persona.
       // Se guarda como enlace (no como fórmula) para que funcione con cualquier configuración regional.
@@ -170,6 +190,7 @@ function catalogo_() {
  * Nunca devuelve la lista completa: solo la mesa de esa persona y quiénes la comparten.
  */
 function buscarMesa_(q, id) {
+  if (new Date() < MESAS_DESDE) return { ok: true, estado: "aun_no" };
   const norm = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9ñ ]/g, " ").trim();
   const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Invitados");
   if (!hoja) return { ok: true, estado: "no" };
@@ -258,4 +279,168 @@ function limpiar_(v) {
 
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+
+/* =====================================================================
+   PERFIL POR CÓDIGO (link personal de WhatsApp: ?i=CODIGO)
+   Devuelve solo los datos de esa persona y de su grupo familiar.
+   ===================================================================== */
+function invitados_() {
+  const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Invitados");
+  if (!hoja) return [];
+  const ap = a => /^\(/.test(String(a || "").trim()) ? "" : String(a || "").trim();
+  return hoja.getDataRange().getValues().slice(1).map(f => ({
+    nombre: String(f[2] || "").trim(), apellido: ap(f[1]), estado: String(f[8] || "").trim(),
+    categoria: String(f[9] || "").trim(), menu: String(f[10] || "").trim(), mesa: String(f[11] || "").trim(),
+    codigo: String(f[15] || "").trim(), grupo: String(f[16] || "").trim()
+  })).filter(x => x.nombre);
+}
+function perfil_(codigo) {
+  if (!/^[A-Za-z0-9]{6}$/.test(codigo)) return { ok: true, encontrado: false };
+  const todos = invitados_();
+  const yo = todos.find(x => x.codigo === codigo);
+  if (!yo) return { ok: true, encontrado: false };
+  const grupo = todos.filter(x => yo.grupo && x.grupo === yo.grupo);
+  const codigosGrupo = grupo.map(x => x.codigo);
+  // ¿Alguien del grupo ya confirmó desde la página?
+  const conf = hoja_(HOJA_CONFIRMACIONES, COLUMNAS_CONFIRMACIONES).getDataRange().getValues();
+  const iCod = COLUMNAS_CONFIRMACIONES.indexOf("Código");
+  const respuestas = conf.slice(1).filter(f => codigosGrupo.indexOf(String(f[iCod] || "")) >= 0)
+    .map(f => ({ nombre: String(f[1]), apellido: String(f[2]), asiste: String(f[3]), menu: String(f[6]) }));
+  const mesasAbiertas = new Date() >= MESAS_DESDE;
+  const conMesa = x => mesasAbiertas && x.mesa ? x.mesa : "";
+  const companeros = conMesa(yo) ? todos.filter(x => x !== yo && x.mesa === yo.mesa && x.estado !== "No asiste")
+    .map(x => (x.nombre + " " + x.apellido).trim()) : [];
+  return {
+    ok: true, encontrado: true,
+    nombre: yo.nombre, apellido: yo.apellido, mesa: conMesa(yo), companeros: companeros,
+    grupo: grupo.map(x => ({ nombre: x.nombre, apellido: x.apellido, yo: x === yo, chico: /menor|beb/i.test(x.categoria), mesa: conMesa(x) })),
+    confirmo: respuestas.length > 0, respuestas: respuestas
+  };
+}
+
+/* =====================================================================
+   LIBRO DE FIRMAS (se publican solo las aprobadas)
+   ===================================================================== */
+function hojaConEstado_(nombre, columnas, opciones, porDefecto) {
+  const hoja = hoja_(nombre, columnas);
+  const col = columnas.indexOf("Estado") + 1;
+  if (hoja.getRange(2, col).getDataValidation() == null) {
+    hoja.getRange(2, col, 1000, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(opciones, true).build());
+  }
+  return hoja;
+}
+function guardarFirma_(d) {
+  const nombre = limpiar_(d.nombre).slice(0, 60), mensaje = limpiar_(d.mensaje).slice(0, 600);
+  if (!nombre || !mensaje) return { ok: false, error: "Faltan datos" };
+  hojaConEstado_(HOJA_FIRMAS, COLUMNAS_FIRMAS, ["Pendiente", "Aprobado", "Rechazado"])
+    .appendRow([new Date(), nombre, mensaje, "Pendiente", limpiar_(d.codigo || "")]);
+  return { ok: true };
+}
+function firmasAprobadas_() {
+  const v = hoja_(HOJA_FIRMAS, COLUMNAS_FIRMAS).getDataRange().getValues().slice(1);
+  return v.filter(f => String(f[3]).trim().toLowerCase() === "aprobado")
+    .map(f => ({ nombre: String(f[1]), mensaje: String(f[2]), fecha: f[0] instanceof Date ? f[0].toISOString() : "" }))
+    .reverse();
+}
+
+/* =====================================================================
+   TRIVIA (queda el mejor intento de cada persona)
+   ===================================================================== */
+function guardarTrivia_(d) {
+  const puntos = Math.max(0, Math.min(10, Math.round(Number(d.puntos) || 0)));
+  const segundos = Math.max(0, Math.round(Number(d.segundos) || 0));
+  const nombre = limpiar_(d.nombre).slice(0, 60), codigo = limpiar_(d.codigo || "");
+  if (!nombre) return { ok: false, error: "Falta el nombre" };
+  const hoja = hoja_(HOJA_TRIVIA, COLUMNAS_TRIVIA);
+  const v = hoja.getDataRange().getValues();
+  const clave = codigo || nombre;
+  for (let i = 1; i < v.length; i++) {
+    if ((String(v[i][4]) || String(v[i][1])) === clave) {
+      const mejor = puntos > v[i][2] || (puntos === v[i][2] && segundos < v[i][3]);
+      if (mejor) hoja.getRange(i + 1, 1, 1, 5).setValues([[new Date(), nombre, puntos, segundos, codigo]]);
+      return { ok: true };
+    }
+  }
+  hoja.appendRow([new Date(), nombre, puntos, segundos, codigo]);
+  return { ok: true };
+}
+function rankingTrivia_() {
+  return hoja_(HOJA_TRIVIA, COLUMNAS_TRIVIA).getDataRange().getValues().slice(1)
+    .map(f => ({ nombre: String(f[1]), puntos: Number(f[2]) || 0, segundos: Number(f[3]) || 0 }))
+    .sort((a, b) => b.puntos - a.puntos || a.segundos - b.segundos).slice(0, 10);
+}
+
+/* =====================================================================
+   ¿COMPARTIMOS VIAJE? (el WhatsApp se muestra solo si la persona lo eligió)
+   ===================================================================== */
+function guardarViaje_(d) {
+  const tipo = d.tipoViaje === "Ofrece" ? "Ofrece" : "Busca";
+  const nombre = limpiar_(d.nombre).slice(0, 60), zona = limpiar_(d.zona).slice(0, 80);
+  if (!nombre || !zona) return { ok: false, error: "Faltan datos" };
+  const tel = d.mostrarWhatsapp ? String(d.telefono || "").replace(/\D/g, "").slice(0, 15) : "";
+  hojaConEstado_(HOJA_VIAJES, COLUMNAS_VIAJES, ["Visible", "Oculto"])
+    .appendRow([new Date(), nombre, tipo, zona, Math.max(0, Math.min(8, Number(d.lugares) || 0)), limpiar_(d.nota).slice(0, 200),
+                tel ? "'" + tel : "", "Visible", limpiar_(d.codigo || "")]);
+  return { ok: true };
+}
+function viajesVisibles_() {
+  return hoja_(HOJA_VIAJES, COLUMNAS_VIAJES).getDataRange().getValues().slice(1)
+    .filter(f => String(f[7]).trim() !== "Oculto")
+    .map(f => ({ nombre: String(f[1]).split(" ")[0], tipo: String(f[2]), zona: String(f[3]), lugares: Number(f[4]) || 0,
+                 nota: String(f[5]), whatsapp: String(f[6]).replace(/\D/g, "") }))
+    .reverse();
+}
+
+/* =====================================================================
+   PANEL DE LOS NOVIOS (pide la clave guardada en CLAVE_PANEL)
+   ===================================================================== */
+function claveOk_(clave) {
+  const real = PropertiesService.getScriptProperties().getProperty("CLAVE_PANEL");
+  return !!real && clave === real;
+}
+function panel_(clave) {
+  if (!claveOk_(clave)) return { ok: false, error: "clave" };
+  const conf = hoja_(HOJA_CONFIRMACIONES, COLUMNAS_CONFIRMACIONES).getDataRange().getValues().slice(1);
+  const si = conf.filter(f => String(f[3]) === "Sí");
+  const menus = {};
+  si.forEach(f => { const m = String(f[6] || "Sin restricciones"); menus[m] = (menus[m] || 0) + 1; });
+  const firmas = hoja_(HOJA_FIRMAS, COLUMNAS_FIRMAS).getDataRange().getValues().slice(1);
+  const regalos = hoja_(HOJA_REGALOS, COLUMNAS_REGALOS).getDataRange().getValues().slice(1);
+  const iEst = COLUMNAS_REGALOS.indexOf("Estado");
+  const todos = invitados_();
+  const activos = todos.filter(x => x.estado !== "No asiste");
+  return {
+    ok: true,
+    respuestas: conf.length, asisten: si.length, noAsisten: conf.length - si.length, menus: menus,
+    ultimas: conf.slice(-8).reverse().map(f => ({ nombre: (String(f[1]) + " " + String(f[2])).trim(), asiste: String(f[3]), menu: String(f[6]) })),
+    firmasPendientes: firmas.filter(f => String(f[3]) === "Pendiente").length, firmasAprobadas: firmas.filter(f => String(f[3]) === "Aprobado").length,
+    regalosPendientes: regalos.filter(f => String(f[iEst]).trim() === "Pendiente").length,
+    recaudado: totalAprobado_(), trivia: rankingTrivia_().slice(0, 5), viajes: viajesVisibles_().length,
+    lista: activos.length, conMesa: activos.filter(x => x.mesa).length,
+    avisos: !!PropertiesService.getScriptProperties().getProperty("ONESIGNAL_API_KEY")
+  };
+}
+
+/* =====================================================================
+   AVISOS (notificaciones de la app, por OneSignal)
+   ===================================================================== */
+function enviarAviso_(d) {
+  if (!claveOk_(String(d.clave || ""))) return { ok: false, error: "clave" };
+  return mandarAviso_(String(d.titulo || "").slice(0, 60), String(d.texto || "").slice(0, 180), String(d.url || ""), "");
+}
+function mandarAviso_(titulo, texto, url, cuando) {
+  const props = PropertiesService.getScriptProperties();
+  const appId = props.getProperty("ONESIGNAL_APP_ID"), key = props.getProperty("ONESIGNAL_API_KEY");
+  if (!appId || !key) return { ok: false, error: "Faltan las claves de OneSignal" };
+  if (!titulo || !texto) return { ok: false, error: "Faltan título o texto" };
+  const cuerpo = { app_id: appId, included_segments: ["Total Subscriptions"], headings: { en: titulo, es: titulo }, contents: { en: texto, es: texto },
+                   url: url || "https://camiyricky.vercel.app" };
+  if (cuando) cuerpo.send_after = cuando;
+  const r = UrlFetchApp.fetch("https://api.onesignal.com/notifications", {
+    method: "post", contentType: "application/json", muteHttpExceptions: true,
+    headers: { Authorization: "Key " + key }, payload: JSON.stringify(cuerpo)
+  });
+  return { ok: r.getResponseCode() < 300, respuesta: r.getContentText().slice(0, 300) };
 }

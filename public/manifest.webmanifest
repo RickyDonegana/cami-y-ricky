@@ -1,0 +1,17 @@
+{
+  "name": "Cami & Ricky · Nos casamos",
+  "short_name": "Cami & Ricky",
+  "description": "La invitación al casamiento de Cami y Ricky · 17 de abril de 2027",
+  "lang": "es-AR",
+  "start_url": "/?app=1",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF9F4",
+  "theme_color": "#FBF9F4",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
