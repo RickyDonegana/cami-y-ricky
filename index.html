@@ -73,7 +73,8 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html, body { overflow-x: clip; max-width: 100%; }
     body {
       margin: 0;
       background: var(--paper);
@@ -1152,13 +1153,14 @@
     /* Barra inferior (solo en la app instalada) */
     .tabbar { display: none; }
     .modo-app .tabbar {
-      display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; max-width: 100vw; box-sizing: border-box;
       background: rgba(251,249,244,.96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     }
     .tabbar a, .tabbar button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; border: 0; background: none; color: var(--soft); font: inherit; cursor: pointer; text-decoration: none; position: relative; -webkit-tap-highlight-color: transparent; }
     .tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
-    .tabbar span { font-family: var(--caps); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
+    .tabbar span { font-family: var(--caps); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tabbar a, .tabbar button { min-width: 0; }
     .tabbar .activo { color: var(--ink); }
     .tabbar .activo svg { transform: translateY(-2px); }
     .tabbar .activo::before { content: ""; position: absolute; top: -7px; left: 30%; right: 30%; height: 2px; background: var(--ink); }
@@ -2044,11 +2046,7 @@
             <div class="cat-filtros faq-cats" id="faq-cats" aria-label="Temas"></div>
             <div class="faq" id="faq-lista"></div>
             <p class="faq-vacio hidden" id="faq-vacio">No encontramos nada con eso. Probá con otra palabra o escribinos acá abajo.</p>
-            <div class="faq-ayuda">
-              <p class="caps muted" style="margin:0">¿No encontraste tu respuesta?</p>
-              <p class="display" style="font-size:22px;margin:6px 0 14px">Escribile a nuestros maestros de ceremonia</p>
-              <div class="faq-ayuda-btns" id="faq-ayuda-btns"></div>
-            </div>
+            <p class="hint center" style="margin-top:22px">¿No encontraste tu respuesta? <a href="#consultas">Escribinos acá abajo</a>.</p>
           </div>
 </div>
         </div>
@@ -3334,11 +3332,6 @@
         $$("#faq-lista details.abierta").forEach(o => { if (o !== d) cerrarPregunta(o); });
         abrir ? abrirPregunta(d) : cerrarPregunta(d);
       });
-      $("#faq-ayuda-btns").innerHTML = CONFIG.contactos.map(c => {
-        const nombre = c.nombre.split(" ")[0];
-        const texto = encodeURIComponent(`Hola ${nombre}, tengo una consulta por la boda de Cami y Ricky.`);
-        return `<a class="btn btn-light" href="https://wa.me/${c.whatsapp}?text=${texto}" target="_blank" rel="noopener">Escribirle a ${nombre}</a>`;
-      }).join("");
       pintarPreguntas();
     }
     function abrirPregunta(d) { d.open = true; requestAnimationFrame(() => d.classList.add("abierta")); }
@@ -4076,7 +4069,7 @@
     /* ---------- Modo app: barra inferior, actualizar deslizando ---------- */
     const TABS = [
       { href: "#inicio", t: "Inicio", ico: '<path d="M4 11l8-6.5 8 6.5V20h-5v-5h-6v5H4z"/>' },
-      { href: "#cronograma", t: "Cronograma", ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>' },
+      { href: "#cronograma", t: "Horarios", ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>' },
       { href: "", id: "tab-midia", t: "Mi día", ico: '<path d="M3.5 7.5h17v3a2 2 0 000 3v3h-17v-3a2 2 0 000-3z"/><path d="M14.5 7.5v9" stroke-dasharray="1.5 2"/>' },
       { href: "#fotos", t: "Fotos", ico: '<rect x="3.5" y="7" width="17" height="12" rx="1"/><circle cx="12" cy="13" r="3.3"/><path d="M8.5 7l1.4-2.5h4.2L15.5 7"/>' },
       { href: "", t: "Más", ico: '<circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/>' }
