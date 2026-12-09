@@ -3931,10 +3931,10 @@
 
     function initApp() {
       if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/OneSignalSDKWorker.js", { scope: "/" }).catch(() => {});
-      initAvisos();
       initLetra();
       initProgresoLectura();
       initMiPanel();
+      initAvisos();
       initPerfil();
       observarSellos();
       $$("[data-unlock]").forEach(s => { if ($(".lock-card", s)) pintarLacrada(s); });
