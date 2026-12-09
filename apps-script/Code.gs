@@ -442,7 +442,10 @@ function mandarAviso_(titulo, texto, url, cuando) {
     method: "post", contentType: "application/json", muteHttpExceptions: true,
     headers: { Authorization: "Key " + key }, payload: JSON.stringify(cuerpo)
   });
-  return { ok: r.getResponseCode() < 300, respuesta: r.getContentText().slice(0, 300) };
+  let cuerpoResp = {};
+  try { cuerpoResp = JSON.parse(r.getContentText()); } catch (e) {}
+  const sinSuscriptos = (cuerpoResp.errors || []).some(x => /not subscribed/i.test(String(x)));
+  return { ok: r.getResponseCode() < 300 && !cuerpoResp.errors, sinSuscriptos: sinSuscriptos, respuesta: r.getContentText().slice(0, 300) };
 }
 
 
@@ -468,9 +471,30 @@ const AVISOS = [
   ["2027-04-17T20:30-03:00", "¡Gracias por ser parte de nuestro día! 🤍", "Fue un día soñado y fue así porque estuviste. Los queremos, Cami y Ricky", ""],
   ["2027-04-18T11:00-03:00", "¿Sacaste fotos o videos? 📸", "Subilos al álbum compartido así los vemos todos 👇🏻", "#fotos"]
 ];
-function programarAvisos() {
-  const ahora = new Date();
-  const res = AVISOS.filter(a => new Date(a[0]) > ahora).map(a =>
-    mandarAviso_(a[1], a[2], "https://camiyricky.vercel.app/" + a[3], new Date(a[0]).toUTCString()));
-  Logger.log(JSON.stringify(res));
+/* OneSignal no deja programar avisos mientras nadie se suscribió, así que
+   la planilla los revisa sola cada 5 minutos y manda los que ya tocan.
+   Ejecutar instalarAvisos() UNA sola vez desde el editor. */
+function instalarAvisos() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === "revisarAvisos").forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger("revisarAvisos").timeBased().everyMinutes(5).create();
+  Logger.log("Listo: los avisos salen solos en su fecha y hora (" + AVISOS.length + " en total).");
+}
+function revisarAvisos() {
+  const props = PropertiesService.getScriptProperties();
+  const enviados = JSON.parse(props.getProperty("AVISOS_ENVIADOS") || "[]");
+  const ahora = Date.now();
+  AVISOS.forEach((a, i) => {
+    const cuando = new Date(a[0]).getTime();
+    if (enviados.indexOf(a[0]) >= 0 || cuando > ahora) return;
+    // Si se pasó por más de 6 horas (por ejemplo, porque nadie estaba suscripto), no se manda tarde.
+    if (ahora - cuando > 6 * 3600 * 1000) { enviados.push(a[0]); return; }
+    const r = mandarAviso_(a[1], a[2], "https://camiyricky.vercel.app/" + a[3], "");
+    if (r.ok || r.sinSuscriptos) enviados.push(a[0]);
+    Logger.log(a[1] + " → " + JSON.stringify(r));
+  });
+  props.setProperty("AVISOS_ENVIADOS", JSON.stringify(enviados));
+}
+/* Para probar: manda un aviso ya mismo a todos los que activaron los avisos. */
+function avisoDePrueba() {
+  Logger.log(JSON.stringify(mandarAviso_("Prueba 🤍", "Si te llegó esto, los avisos funcionan. Los queremos, Cami y Ricky", "https://camiyricky.vercel.app", "")));
 }
