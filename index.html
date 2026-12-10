@@ -35,6 +35,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet" />
 
   <script>
+    /* ?reiniciar: borra todo lo que la página guardó en este celular (sobre visto, sellos, trivia, confirmación…) y arranca de cero */
+    (function () {
+      if (!/[?&]reiniciar(=[^&]*)?(&|$)/.test(location.search)) return;
+      try {
+        Object.keys(localStorage).forEach(function (k) { if (/^(cyr|rsvp-)/.test(k)) localStorage.removeItem(k); });
+        sessionStorage.clear();
+      } catch (e) {}
+      var q = location.search.replace(/([?&])reiniciar(=[^&]*)?(&|$)/, "$1").replace(/[?&]$/, "");
+      location.replace(location.pathname + q + location.hash);
+    })();
     (function () {
       var d = document.documentElement, q = location.search;
       try {
