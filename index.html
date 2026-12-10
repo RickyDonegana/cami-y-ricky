@@ -231,15 +231,13 @@
     .agendar-menu a:hover, .agendar-menu button:hover { background: var(--paper); }
     /* Botón «Cerrar» para replegar lo desplegado: el mismo en toda la página, sutil pero fácil de ver */
     .replegar { display: inline-flex; align-items: center; gap: 8px; margin: 14px auto 0; padding: 8px 12px; background: none; border: 0; cursor: pointer; font-family: var(--caps); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); -webkit-tap-highlight-color: transparent; }
-    /* El triangulito: apunta hacia donde se va lo que se cierra (arriba al replegar, abajo en hojas y ventanas) */
-    .replegar i { position: relative; display: inline-block; width: 7px; height: 7px; border-left: 1.4px solid currentColor; border-top: 1.4px solid currentColor; transform: translateY(2px) rotate(45deg); transition: transform .3s; color: var(--ink); }
-    .replegar:hover i, .replegar:focus-visible i { transform: translateY(0) rotate(45deg); }
-    .hoja-x .replegar i, .modal-x i { transform: translateY(-2px) rotate(225deg); }
-    .hoja-x .replegar:hover i, .modal-x:hover i { transform: translateY(0) rotate(225deg); }
+    /* El triangulito de «Cerrar»: igual en todos lados, rojo y bajando suave */
+    .replegar i { position: relative; display: inline-block; width: 7px; height: 7px; border-right: 1.4px solid #B3261E; border-bottom: 1.4px solid #B3261E; transform: translateY(-2px) rotate(45deg); animation: cerrarBaja 2.8s ease-in-out 1s infinite; }
+    @keyframes cerrarBaja { 0%, 60%, 100% { transform: translateY(-2px) rotate(45deg); } 30% { transform: translateY(2px) rotate(45deg); } }
+    @media (prefers-reduced-motion: reduce) { .replegar i { animation: none; } }
     .replegar-fila { display: flex; justify-content: center; }
     .agendar-menu .replegar { display: flex; width: auto; margin: 0 auto; padding: 10px 12px; border-top: 1px solid var(--line-2); font-family: var(--caps); font-size: 10px; text-align: center; justify-content: center; width: 100%; }
     .agendar-menu .replegar:hover { background: none; }
-    .faq .fq-r .replegar { display: flex; margin: -6px 0 14px auto; padding-right: 0; }
 
     /* Video save the date */
     .std { display: grid; gap: 22px; align-items: center; max-width: 880px; margin: 0 auto; padding: 0 20px 64px; }
@@ -506,7 +504,9 @@
     .faq .fq-r .btn { margin: 0 0 20px 16px; opacity: 0; transition: opacity .35s ease .25s; }
     .faq details.abierta .fq-r .btn { opacity: 1; }
     .faq summary::after { content: ""; width: 9px; height: 9px; border-right: 1px solid var(--muted); border-bottom: 1px solid var(--muted); transform: rotate(45deg) translateY(-3px); transition: transform .35s cubic-bezier(.3,.7,.2,1); margin-right: 4px; }
-    .faq details.abierta summary::after, .faq details[open].abierta summary::after { transform: rotate(-135deg) translateY(-3px); }
+    .faq details.abierta summary::after, .faq details[open].abierta summary::after { transform: rotate(-135deg) translateY(-3px); border-color: #B3261E; animation: fqFlecha 2.8s ease-in-out .6s infinite; }
+    @keyframes fqFlecha { 0%, 60%, 100% { transform: rotate(-135deg) translate(0, -3px); } 30% { transform: rotate(-135deg) translate(-3px, -6px); } }
+    @media (prefers-reduced-motion: reduce) { .faq details.abierta summary::after { animation: none; } }
     .faq details[open]:not(.abierta) summary::after { transform: rotate(45deg) translateY(-3px); }
     @media (max-width: 420px) { .faq .fq-r > div { padding-left: 14px; } }
 
@@ -1209,10 +1209,6 @@
     .hoja-x .replegar { pointer-events: auto; margin: 0; padding: 8px 6px 8px 14px; background: var(--paper); border-radius: 20px; box-shadow: 0 0 0 6px var(--paper); }
     .hoja-box.arrastrando { transition: none; }
     /* En las hojas informativas, el triangulito baja suave y en rojo para que se vea dónde cerrar (en los formularios no) */
-    .hoja.latir .hoja-x .replegar { color: var(--ink); }
-    .hoja.latir .hoja-x i { color: #B3261E; animation: cerrarBaja 4.2s ease-in-out 1.5s infinite; }
-    @keyframes cerrarBaja { 0%, 60%, 100% { transform: translateY(-2px) rotate(225deg); } 30% { transform: translateY(2px) rotate(225deg); } }
-    @media (prefers-reduced-motion: reduce) { .hoja.latir .hoja-x i { animation: none; } }
     .hoja h3 { font-family: var(--script); font-weight: 400; font-size: 42px; line-height: 1.1; margin: 0; text-align: center; }
     .hoja .sub { text-align: center; font-family: var(--caps); font-size: 10px; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; margin: 6px 0 20px; }
     @media (min-width: 700px) { .hoja { align-items: center; } .hoja-box { border: 1px solid var(--ink); } }
@@ -3485,8 +3481,6 @@
         if (e.target.closest("[data-faq-menos]")) { faq.todas = false; pintarPreguntas(); $("#preguntas").scrollIntoView({ behavior: "smooth" }); }
       });
       $("#faq-lista").addEventListener("click", e => {
-        const c = e.target.closest("[data-fq-cerrar]");
-        if (c) { const d = c.closest("details"); cerrarPregunta(d); d.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
         const s = e.target.closest("summary"); if (!s) return;
         e.preventDefault();
         const d = s.parentElement, abrir = !d.classList.contains("abierta");
@@ -3523,7 +3517,7 @@
       $("#faq-lista").innerHTML = mostrar.map(p => `
         <details${q && lista.length <= 3 ? " open class=\"abierta\"" : ""}>
           <summary><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${(TEMAS_FAQ[p.tema] || TEMAS_FAQ.dia)[1]}</svg></span><span class="q">${marcar(p.q)}</span></summary>
-          <div class="fq-r"><div><p>${marcar(p.a)}</p>${p.accion ? `<a class="btn btn-light btn-small" href="${p.accion[1]}">${p.accion[0]}</a>` : ""}<button type="button" class="replegar" data-fq-cerrar>Cerrar <i aria-hidden="true"></i></button></div></div>
+          <div class="fq-r"><div><p>${marcar(p.a)}</p>${p.accion ? `<a class="btn btn-light btn-small" href="${p.accion[1]}">${p.accion[0]}</a>` : ""}</div></div>
         </details>`).join("");
       $("#faq-vacio").classList.toggle("hidden", lista.length > 0);
     }
