@@ -229,6 +229,14 @@
     }
     .agendar-menu a + button, .agendar-menu button + a { border-top: 1px solid var(--line-2); }
     .agendar-menu a:hover, .agendar-menu button:hover { background: var(--paper); }
+    /* Botón «Cerrar» para replegar lo desplegado: el mismo en toda la página, sutil pero fácil de ver */
+    .replegar { display: inline-flex; align-items: center; gap: 8px; margin: 14px auto 0; padding: 8px 12px; background: none; border: 0; cursor: pointer; font-family: var(--caps); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); -webkit-tap-highlight-color: transparent; }
+    .replegar i { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: 1px solid var(--line); border-radius: 50%; font-style: normal; font-family: var(--body); font-size: 15px; line-height: 1; letter-spacing: 0; color: var(--ink); transition: border-color .25s, background .25s, color .25s; }
+    .replegar:hover i, .replegar:focus-visible i { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .replegar-fila { display: flex; justify-content: center; }
+    .agendar-menu .replegar { display: flex; width: auto; margin: 0 auto; padding: 10px 12px; border-top: 1px solid var(--line-2); font-family: var(--caps); font-size: 10px; text-align: center; justify-content: center; width: 100%; }
+    .agendar-menu .replegar:hover { background: none; }
+    .faq .fq-r .replegar { display: flex; margin: -6px 0 14px auto; padding-right: 0; }
 
     /* Video save the date */
     .std { display: grid; gap: 22px; align-items: center; max-width: 880px; margin: 0 auto; padding: 0 20px 64px; }
@@ -393,7 +401,7 @@
 
     .modal { position: fixed; inset: 0; z-index: 70; background: rgba(20,20,20,.55); display: flex; align-items: flex-end; justify-content: center; }
     .modal-box { position: relative; background: var(--paper); width: 100%; max-width: 520px; max-height: 92vh; overflow: auto; padding: 30px 20px 24px; border-top: 1px solid var(--ink); }
-    .modal-x { position: absolute; top: 6px; right: 8px; background: none; border: 0; font-size: 30px; line-height: 1; padding: 6px 10px; cursor: pointer; color: var(--ink); }
+    .modal-x { position: absolute; top: 6px; right: 8px; background: none; border: 0; font-size: 26px; line-height: 1; padding: 6px 10px; cursor: pointer; color: var(--muted); }
     .rm-head { text-align: center; }
     .rm-head .prod-ico { margin: 0 auto 10px; }
     .rm-head h3 { font-family: var(--display); font-weight: 500; font-size: 30px; margin: 0; }
@@ -1197,9 +1205,9 @@
     /* En las hojas informativas, la × late suave en rojo para que se vea dónde cerrar (en los formularios no) */
     .hoja-x::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 1px solid transparent; pointer-events: none; }
     .hoja.latir .hoja-x { color: var(--ink); }
-    .hoja.latir .hoja-x::after { border-color: rgba(179,38,30,.45); animation: xLate 2.6s ease-out 1.2s infinite; }
+    .hoja.latir .hoja-x::after { border-color: rgba(179,38,30,.32); animation: xLate 4.2s ease-out 1.5s infinite; }
     .hoja.latir .hoja-cerrar { color: var(--ink); }
-    .hoja.latir .hoja-cerrar svg { stroke: #B3261E; animation: cerrarBaja 2.6s ease-in-out 1.2s infinite; }
+    .hoja.latir .hoja-cerrar svg { stroke: #B3261E; animation: cerrarBaja 4.2s ease-in-out 1.5s infinite; }
     @keyframes xLate { 0% { transform: scale(.8); opacity: 0; } 25% { opacity: 1; } 70%, 100% { transform: scale(1.35); opacity: 0; } }
     @keyframes cerrarBaja { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(3px); } }
     @media (prefers-reduced-motion: reduce) { .hoja.latir .hoja-x::after, .hoja.latir .hoja-cerrar svg { animation: none; } }
@@ -1725,6 +1733,7 @@
             <div id="agendar-menu" class="agendar-menu hidden">
               <a id="link-google-calendar" href="#" target="_blank" rel="noopener">Google Calendar (Android)</a>
               <a id="link-ics" href="/boda.ics">iPhone y otros calendarios</a>
+              <button type="button" class="replegar">Cerrar <i aria-hidden="true">×</i></button>
             </div>
           </div>
         </div>
@@ -3142,7 +3151,7 @@
       const largo = vis.length > tope + 1;
       const mostrar = largo && !catalogo.expandido ? vis.slice(0, tope) : vis;
       $("#cat-mas").innerHTML = !largo ? "" : catalogo.expandido
-        ? `<button type="button" class="btn btn-light" data-cat-menos>Ver menos</button>`
+        ? `<button type="button" class="replegar" data-cat-menos>Cerrar la lista <i aria-hidden="true">×</i></button>`
         : `<button type="button" class="btn btn-light" data-cat-mas>${todos ? `Ver todos los regalos (${vis.length})` : `Ver los ${vis.length} de ${esc(catalogo.filtro)}`}</button>`;
       $("#cat-grid").innerHTML = vis.length ? mostrar.map(p => {
         const i = catalogo.productos.indexOf(p);
@@ -3462,6 +3471,8 @@
         if (e.target.closest("[data-faq-menos]")) { faq.todas = false; pintarPreguntas(); $("#preguntas").scrollIntoView({ behavior: "smooth" }); }
       });
       $("#faq-lista").addEventListener("click", e => {
+        const c = e.target.closest("[data-fq-cerrar]");
+        if (c) { const d = c.closest("details"); cerrarPregunta(d); d.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
         const s = e.target.closest("summary"); if (!s) return;
         e.preventDefault();
         const d = s.parentElement, abrir = !d.classList.contains("abierta");
@@ -3491,14 +3502,14 @@
       const acotar = !q && !faq.todas && lista.length > FAQ_VISIBLES + 1;
       const mostrar = acotar ? lista.slice(0, FAQ_VISIBLES) : lista;
       $("#faq-mas").innerHTML = acotar ? `<button type="button" class="btn btn-light" data-faq-mas>Ver todas las preguntas (${lista.length})</button>`
-        : (!q && faq.todas && lista.length > FAQ_VISIBLES + 1 ? `<button type="button" class="btn btn-light" data-faq-menos>Ver menos</button>` : "");
+        : (!q && faq.todas && lista.length > FAQ_VISIBLES + 1 ? `<button type="button" class="replegar" data-faq-menos>Ver menos preguntas <i aria-hidden="true">×</i></button>` : "");
       const cuenta = $("#faq-cuenta");
       cuenta.classList.toggle("hidden", !q || !lista.length);
       cuenta.textContent = lista.length === 1 ? "1 respuesta" : `${lista.length} respuestas`;
       $("#faq-lista").innerHTML = mostrar.map(p => `
         <details${q && lista.length <= 3 ? " open class=\"abierta\"" : ""}>
           <summary><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${(TEMAS_FAQ[p.tema] || TEMAS_FAQ.dia)[1]}</svg></span><span class="q">${marcar(p.q)}</span></summary>
-          <div class="fq-r"><div><p>${marcar(p.a)}</p>${p.accion ? `<a class="btn btn-light btn-small" href="${p.accion[1]}">${p.accion[0]}</a>` : ""}</div></div>
+          <div class="fq-r"><div><p>${marcar(p.a)}</p>${p.accion ? `<a class="btn btn-light btn-small" href="${p.accion[1]}">${p.accion[0]}</a>` : ""}<button type="button" class="replegar" data-fq-cerrar>Cerrar <i aria-hidden="true">×</i></button></div></div>
         </details>`).join("");
       $("#faq-vacio").classList.toggle("hidden", lista.length > 0);
     }
@@ -4812,7 +4823,7 @@
       const N = matchMedia("(min-width: 720px)").matches ? 6 : 30;
       const ver = todas ? firmasCache : firmasCache.slice(0, N);
       box.innerHTML = `<p class="x-kicker">Lo que nos dejaron · ${firmasCache.length}</p><div class="firmas">${ver.map(firmaHTML).join("")}</div>
-        ${firmasCache.length > N ? `<p class="center" style="margin:6px 0 0"><button type="button" class="link-btn" id="firmas-mas">${todas ? "Ver menos" : `Ver todas las firmas (${firmasCache.length})`}</button></p>` : ""}`;
+        ${firmasCache.length > N ? `<p class="center" style="margin:6px 0 0"><button type="button" class="${todas ? "replegar" : "link-btn"}" id="firmas-mas">${todas ? `Cerrar <i aria-hidden="true">×</i>` : `Ver todas las firmas (${firmasCache.length})`}</button></p>` : ""}`;
       $("#firmas-mas")?.addEventListener("click", () => { pintarFirmas(!todas); if (todas) $("#firmas").scrollIntoView({ behavior: "smooth" }); });
     }
 
@@ -5021,13 +5032,16 @@
         <p class="hint" style="margin:10px 0 0">Tocá el color de tu ropa y te decimos.</p>
         <div class="pr-grilla" role="group" aria-label="Colores">${TONOS_PROBADOR.map(([n, c]) => `<button type="button" class="pr-tono" style="--c:${c}" data-c="${c}" data-n="${n}" aria-label="${n}" aria-pressed="false" title="${n}"></button>`).join("")}
           <label class="pr-tono pr-otro" title="Otro color"><span class="sr-only">Elegir otro color</span><input type="color" id="pr-otro" value="#3a6ea5"></label></div>
-        <div class="pr-res" id="pr-res" aria-live="polite"><span>Elegí un color para probar.</span></div></div>`;
+        <div class="pr-res" id="pr-res" aria-live="polite"><span>Elegí un color para probar.</span></div>
+        <div class="replegar-fila"><button type="button" class="replegar" id="pr-cerrar">Cerrar <i aria-hidden="true">×</i></button></div></div>`;
       pal.after(box);
-      $("#pr-abrir").addEventListener("click", e => {
-        const abrir = $("#pr-cuerpo").classList.toggle("hidden") === false;
-        e.currentTarget.setAttribute("aria-expanded", String(abrir));
-        e.currentTarget.classList.toggle("abierto", abrir);
-      });
+      const prSet = abrir => {
+        $("#pr-cuerpo").classList.toggle("hidden", !abrir);
+        $("#pr-abrir").setAttribute("aria-expanded", String(abrir));
+        $("#pr-abrir").classList.toggle("abierto", abrir);
+      };
+      $("#pr-abrir").addEventListener("click", () => prSet($("#pr-cuerpo").classList.contains("hidden")));
+      $("#pr-cerrar").addEventListener("click", () => { prSet(false); box.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
       const mostrar = (hex, nombre) => {
         const [k, t, x] = evaluarColor(hex);
         const r = $("#pr-res");
@@ -5277,7 +5291,10 @@
         const b = card.nextElementSibling, f = b.nextElementSibling;
         b.addEventListener("click", () => {
           const abrir = f.classList.contains("hidden");
-          if (abrir && !f.firstChild) f.innerHTML = `<iframe title="Playlist ${esc(m.titulo)}" src="https://open.spotify.com/embed/playlist/${id}?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+          if (abrir && !f.firstChild) {
+            f.innerHTML = `<iframe title="Playlist ${esc(m.titulo)}" src="https://open.spotify.com/embed/playlist/${id}?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe><div class="replegar-fila"><button type="button" class="replegar">Cerrar el reproductor <i aria-hidden="true">×</i></button></div>`;
+            $(".replegar", f).addEventListener("click", () => { b.click(); card.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+          }
           f.classList.toggle("hidden", !abrir);
           b.setAttribute("aria-expanded", String(abrir));
           $("span", b).textContent = abrir ? "Cerrar el reproductor" : "Escuchar acá, sin salir";
