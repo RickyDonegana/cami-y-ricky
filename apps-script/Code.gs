@@ -432,11 +432,13 @@ function mandarAviso_(titulo, texto, url, cuando) {
    una sola vez desde el editor: deja todos los avisos agendados.
    ===================================================================== */
 const AVISOS = [
+  ["2027-01-17T12:00-03:00", "¡Ya llegó la invitación! 💌", "Entrá a ver todo y confirmanos si venís 🤍", "#confirmar"],
   ["2027-02-14T10:00-03:00", "¿Ya nos confirmaste? 👀", "El 17 de febrero cierra la confirmación. Es un minuto y nos ayuda un montón 🤍", "#confirmar"],
   ["2027-02-17T10:00-03:00", "Se reveló el cronograma ⏳", "Ya podés ver cómo va a ser nuestro día, momento a momento 👇🏻", "#cronograma"],
-  ["2027-03-17T10:00-03:00", "¡Falta un mes! 💍", "Te mostramos las fotos de nuestra preboda 📸🤍", "#preboda"],
+  ["2027-03-17T10:00-03:00", "¡Falta un mes! 💍", "Ya están las fotos de la preboda, las tandas de baile y el álbum compartido 📸🎶🤍", "#preboda"],
+  ["2027-03-21T11:00-03:00", "¿Tenés una foto con nosotros? 📸", "Subila al álbum compartido, así lo vamos llenando antes del gran día 🤍", "#fotos"],
   ["2027-04-03T10:00-03:00", "¡Ya falta nada! ⏳", "Ya están armadas las mesas. Entrá y fijate dónde te toca 🤍", "#mesas"],
-  ["2027-04-10T10:00-03:00", "Falta una semana 🎶", "Escuchá las tres tandas de baile y llegá con los pasos practicados 💃🏻🕺🏻", "#musica"],
+  ["2027-04-10T10:00-03:00", "Falta una semana 🎶", "¿Ya practicaste los pasos? Las tres tandas te esperan 💃🏻🕺🏻", "#musica"],
   ["2027-04-16T18:00-03:00", "¡Mañana es el gran día! 💍", "Te esperamos a las 13 hs en Quinta Querandí. La ceremonia empieza a las 14 en punto 🤍", ""],
   ["2027-04-17T11:30-03:00", "¡Hoy nos casamos! 🤍", "Salí con tiempo: la recepción arranca a las 13 hs. Cómo llegar 👇🏻", "#ubicacion"],
   ["2027-04-17T13:55-03:00", "En 5 minutos empieza la ceremonia", "Te pedimos el celu en silencio para vivirlo juntos 🙏🏻🤍", "#cronograma"],

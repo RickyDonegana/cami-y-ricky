@@ -856,9 +856,17 @@
     .gracias-firma { font-family: var(--script); font-size: 34px; line-height: 1.2; margin: 18px 0 0; white-space: pre-line; }
     .hero.despues .countdown, .hero.despues .cd-msg, .hero.despues #hero-acciones { display: none; }
     /* Después de la fiesta: queda solo la portada con el agradecimiento y el álbum */
-    .post-boda main > section:not(#inicio), .post-boda .nav-desktop, .post-boda #header-cta, .post-boda #btn-menu,
+    .post-boda main > section:not(#inicio):not(#fotos):not(#firmas):not(#preboda):not(#regalos), .post-boda:not(.regalos-tarde) main > #regalos, .post-boda .nav-desktop, .post-boda #header-cta, .post-boda #btn-menu,
     .post-boda .scroll-cue, .post-boda #mobile-menu, .post-boda #gracias-std, .post-boda #preview-bar + .site-header .menu-btn { display: none !important; }
     .post-boda .site-header .inner { justify-content: center; }
+    /* Orden de las secciones el día de la boda y después */
+    .dia-boda main, .post-boda main { display: flex; flex-direction: column; }
+    .dia-boda main > *, .post-boda main > * { order: 20; }
+    .dia-boda main > #inicio, .post-boda main > #inicio { order: 0; }
+    .dia-boda main > #fotos { order: 1; } .dia-boda main > #mesas { order: 2; } .dia-boda main > #cronograma { order: 3; } .dia-boda main > #ubicacion { order: 4; }
+    .post-boda main > #fotos { order: 1; } .post-boda main > #firmas { order: 2; } .post-boda main > #preboda { order: 3; } .post-boda main > #regalos { order: 4; }
+    .dia-boda #confirmar, .dia-boda #save-the-date, .dia-boda a[href="#confirmar"], .dia-boda a[href="#save-the-date"] { display: none !important; }
+    .dia-boda .sec-num, .post-boda .sec-num { display: none; }
     .post-boda .hero { padding-bottom: 48px; }
 
     /* ---------- Preguntas frecuentes ---------- */
@@ -1665,7 +1673,7 @@
     <a href="#mesas">Mesas</a>
     <a href="#musica">Música</a>
     <a href="#preboda">Nuestra preboda</a>
-    <a href="#fotos">Fotos del día</a>
+    <a href="#fotos">Fotos</a>
     <a href="#trivia">Trivia</a>
     <a href="#firmas">Libro de firmas</a>
     <a href="#preguntas">Preguntas frecuentes</a>
@@ -2051,7 +2059,7 @@
     <!-- =====================================================================
          VI · MÚSICA
          ===================================================================== -->
-    <section id="musica" class="section" data-unlock="2027-04-10">
+    <section id="musica" class="section" data-unlock="2027-03-17">
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-num">VI</div>
@@ -2088,11 +2096,11 @@
     <!-- =====================================================================
          VIII · FOTOS DEL DÍA
          ===================================================================== -->
-    <section id="fotos" class="section" data-unlock="2027-04-17">
+    <section id="fotos" class="section" data-unlock="2027-03-17">
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-num">VIII</div>
-          <h2 class="sec-title">Fotos del día</h2>
+          <h2 class="sec-title">Fotos</h2>
           <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
           <p class="phrase">Queremos ver este día también a través de sus ojos. Cada foto que compartan la vamos a guardar para siempre.</p>
           <p class="verse">«Grandes cosas ha hecho Jehová con nosotros; estaremos alegres.»<cite>Salmo 126:3</cite></p>
@@ -2100,7 +2108,7 @@
         <div class="module-content">
           <div class="card framed center">
             <p class="caps muted" style="margin:0;font-size:11px;letter-spacing:.2em">Álbum compartido</p>
-            <p class="phrase" style="font-size:21px;margin:12px auto 20px;max-width:30ch">Subí todas tus fotos y videos del día. ¡Todo suma! 🤍</p>
+            <p class="phrase" id="album-frase" style="font-size:21px;margin:12px auto 20px;max-width:30ch">Subí todas tus fotos y videos del día. ¡Todo suma! 🤍</p>
             <a id="btn-album" class="btn btn-dark" target="_blank" rel="noopener" aria-disabled="true" data-pronto="El álbum se habilita muy pronto.">Ir al álbum compartido</a>
           </div>
           <div class="card framed misiones" id="misiones">
@@ -2317,7 +2325,7 @@
         { tema: "dia", q: "¿Puedo pedir canciones?", a: "La música la elegimos nosotros junto al DJ, pensando en todos. Lo que sí podés hacer es escuchar las tres tandas de baile antes y llegar con los pasos practicados.", accion: ["Escuchar la música", "#musica"] },
         { tema: "fotos", q: "¿Hay código de vestimenta?", a: "Sí, formal. Nada de rojo, las mujeres con vestido largo, y el blanco y sus tonos quedan para la novia.", accion: ["Ver la vestimenta", "#ubicacion"] },
         { tema: "fotos", q: "¿Se pueden sacar fotos en la ceremonia?", a: "¡Sí! Solo les pedimos que en los momentos más íntimos guarden el celular y los vivan con nosotros." },
-        { tema: "fotos", q: "¿Dónde veo las fotos del día?", a: "En el álbum compartido de la sección Fotos del día. Se habilita el 17 de abril y ahí podés ver y sumar las tuyas.", accion: ["Ir a Fotos del día", "#fotos"] },
+        { tema: "fotos", q: "¿Dónde veo las fotos del día?", a: "En el álbum compartido de la sección Fotos. Se abre el 17 de marzo para que subas una foto con nosotros, y el día de la boda sumamos todas las de la fiesta.", accion: ["Ir a Fotos", "#fotos"] },
         { tema: "confirmar", q: "¿Hasta cuándo puedo confirmar?", a: "Hasta el 17 de febrero de 2027. Si podés hacerlo antes, mejor: nos ayuda muchísimo a organizarnos.", accion: ["Confirmar ahora", "#confirmar"] },
         { tema: "confirmar", q: "Confirmé, pero al final no puedo ir. ¿Qué hago?", a: "Avisanos a nosotros lo antes posible." },
         { tema: "confirmar", q: "¿Cómo sé en qué mesa me toca?", a: "Buscá tu nombre en la sección Mesas y vas a ver tu lugar. Las vamos acomodando hasta el 3 de abril, así que si algo cambia, lo vas a ver ahí mismo.", accion: ["Ir a Mesas", "#mesas"] },
@@ -2461,7 +2469,7 @@
         "Un abrazo de reencuentro", "Quien viajó desde más lejos", "Los zapatos que más bailaron",
         "El cielo de la tarde en la quinta", "Un gesto de los novios que nadie más vio", "Una foto con el DJ"
       ],
-      albumAbre: "2027-04-17", // el botón del álbum se activa el día de la boda
+      albumAbre: "2027-03-17", // el álbum se abre un mes antes (con la consigna de subir una foto con nosotros)
 
       // Contactos para consultas (WhatsApp, número en formato internacional sin + ni espacios)
       contactos: [
@@ -3564,6 +3572,9 @@
       const despues = ahora >= new Date(CONFIG.fin);
       hero.classList.toggle("despues", despues);
       raiz.classList.toggle("post-boda", despues);
+      // El día de la boda: arriba lo que sirve en la fiesta. Después: el fondo de regalos sigue abierto un mes.
+      raiz.classList.toggle("dia-boda", !despues && esDiaOMas());
+      raiz.classList.toggle("regalos-tarde", despues && ahora < new Date(new Date(CONFIG.fin).getTime() + 30 * 864e5));
       $(".hero .kicker").textContent = despues ? "Ya nos casamos" : "Nos casamos";
       $("#gracias-album").textContent = "Subí tus fotos al álbum";
       $("#gracias").classList.toggle("hidden", !despues);
@@ -3938,11 +3949,21 @@
       $("#preboda-gallery").innerHTML = fotos.map((src, i) => `<img src="${src}" alt="Cami y Ricky, preboda ${i + 1}" loading="lazy" />`).join("");
     }
 
+    const esDiaOMas = () => ahoraReal() >= new Date(CONFIG.inicio.slice(0, 10) + "T00:00:00-03:00");
     function initFotos() {
       const abierto = modoPrevia || ahoraReal() >= new Date(CONFIG.albumAbre + "T00:00:00-03:00");
       setLink($("#btn-album"), abierto ? CONFIG.albumUrl : "");
-      // Cada vez que tocan «Ir al álbum», primero aparece el pedido de los novios como una cartita.
-      const carta = () => abrirHoja("hoja-pedido", "Un pedido de nosotros", "Para el álbum compartido", `<div class="carta-pedido">
+      const antes = !esDiaOMas();
+      if (antes) $("#album-frase").textContent = "Mientras esperamos el gran día, subí una foto tuya con nosotros 📸🤍";
+      // Cada vez que tocan «Ir al álbum», primero aparece una cartita: antes del día, la consigna; desde el día, el pedido.
+      const carta = () => antes
+        ? abrirHoja("hoja-pedido", "Una foto con nosotros", "Para el álbum compartido", `<div class="carta-pedido">
+          <p>Faltan pocas semanas y queremos ir llenando el álbum desde ya.</p>
+          <p>Buscá una foto tuya con nosotros: de un cumple, de un viaje, de la iglesia, de cuando éramos chicos. <b>La que más te guste.</b></p>
+          <p>El día de la boda vamos a seguir sumando todas las de la fiesta.</p>
+          <p class="firma">Cami y Ricky</p></div>
+        ${CONFIG.albumUrl && abierto ? `<a class="btn btn-dark btn-block" href="${CONFIG.albumUrl}" target="_blank" rel="noopener" data-cerrar>Ir al álbum</a>` : ""}`)
+        : abrirHoja("hoja-pedido", "Un pedido de nosotros", "Para el álbum compartido", `<div class="carta-pedido">
           <p>Ese día vamos a estar tan metidos en vivirlo que muchas cosas no las vamos a ver.</p>
           <p>Por eso les pedimos algo: antes de irse a dormir, suban todo lo que hayan sacado. Las fotos lindas, las movidas, las del baile, los videos. <b>Todo.</b></p>
           <p>Así, cuando lo miremos, vamos a revivir el día a través de ustedes.</p>
@@ -4004,10 +4025,10 @@
       preboda: { nombre: "Las fotos de la preboda", frase: "Un pedacito de nuestra historia, antes del gran día.", sello: "Preboda" },
       mesas: { nombre: "Tu mesa", frase: "Con quién vas a compartir la tarde.", sello: "Mi mesa" },
       musica: { nombre: "La música", frase: "Las tres tandas de baile, para llegar con los pasos practicados.", sello: "Música" },
-      fotos: { nombre: "El álbum del día", frase: "Para que entre todos guardemos cada momento.", sello: "Álbum" }
+      fotos: { nombre: "El álbum compartido", frase: "Para que entre todos guardemos cada momento.", sello: "Álbum" }
     };
     // Texto de los avisos de calendario: el mismo tono que los mensajes de WhatsApp
-    const AVISOS_WEB = {"cronograma": ["Se reveló el cronograma ⏳", "Ya podés ver cómo va a ser nuestro día, momento a momento 👇🏻"], "preboda": ["¡Falta un mes! 💍", "Te mostramos las fotos de nuestra preboda 📸🤍"], "mesas": ["¡Ya falta nada! ⏳", "Ya están armadas las mesas. Entrá y fijate dónde te toca 🤍"], "musica": ["Falta una semana 🎶", "Escuchá las tres tandas de baile y llegá con los pasos practicados 💃🏻🕺🏻"], "fotos": ["¡Hoy nos casamos! 🤍", "Hoy se abre el álbum y las misiones de fotos 📸"]};
+    const AVISOS_WEB = {"cronograma": ["Se reveló el cronograma ⏳", "Ya podés ver cómo va a ser nuestro día, momento a momento 👇🏻"], "preboda": ["¡Falta un mes! 💍", "Te mostramos las fotos de nuestra preboda 📸🤍"], "mesas": ["¡Ya falta nada! ⏳", "Ya están armadas las mesas. Entrá y fijate dónde te toca 🤍"], "musica": ["Ya están las tandas de baile 🎶", "Escuchalas y llegá con los pasos practicados 💃🏻🕺🏻"], "fotos": ["Se abrió el álbum compartido 📸", "Subí una foto tuya con nosotros 🤍"]};
     function proximosHitos() {
       const t = ahoraReal();
       return $$("[data-unlock]").map(s => ({ id: s.id, iso: s.dataset.unlock, abre: new Date(s.dataset.unlock + "T00:00:00-03:00") }))
@@ -4353,7 +4374,9 @@
       document.documentElement.classList.add("modo-app");
       const nav = document.createElement("nav");
       nav.className = "tabbar"; nav.setAttribute("aria-label", "Secciones de la app");
-      nav.innerHTML = TABS.map(x => x.href
+      const tabs = TABS.slice();
+      if (esDiaOMas() && ahoraReal() < new Date(CONFIG.fin)) [tabs[2], tabs[3]] = [tabs[3], tabs[2]];
+      nav.innerHTML = tabs.map(x => x.href
         ? `<a href="${x.href}"><svg viewBox="0 0 24 24">${x.ico}</svg><span>${x.t}</span></a>`
         : `<button type="button" id="${x.id || "tab-mas"}"${x.id === "tab-midia" ? " data-midia" : ""}><svg viewBox="0 0 24 24">${x.ico}</svg><span>${x.t}</span></button>`).join("");
       document.body.appendChild(nav);
@@ -4650,6 +4673,12 @@
     function initMisiones() {
       const box = $("#mis-box");
       if (!box || !CONFIG.misiones) return;
+      if (!mostrarTodo && !esDiaOMas()) {
+        box.innerHTML = `<p class="caps muted" style="margin:0;font-size:11px;letter-spacing:.2em">Misiones de fotos</p>
+          <p class="mis-titulo">El 17 de abril</p>
+          <p class="mis-intro">${CONFIG.misiones.length} fotos para cazar durante la fiesta, una por una. Se activan el día de la boda 🤍</p>`;
+        return;
+      }
       const total = CONFIG.misiones.length;
       let hechas = LS.get("cyr-misiones", []).filter(k => k < total);
       // Orden del camino: primero las cumplidas, después el resto (las salteadas van al final)
@@ -4850,7 +4879,7 @@
       ["Recordatorio", "¿Ya nos confirmaste? 👀", "Es un minuto y nos ayuda un montón 🤍", "#confirmar"]
     ];
     const DESTINOS_AVISO = [["", "Inicio"], ["#ubicacion", "Ubicación"], ["#confirmar", "Confirmar"], ["#regalos", "Regalos"], ["#cronograma", "Cronograma"],
-      ["#mesas", "Mesas"], ["#musica", "Música"], ["#preboda", "Preboda"], ["#fotos", "Fotos del día"], ["#trivia", "Trivia"], ["#firmas", "Libro de firmas"]];
+      ["#mesas", "Mesas"], ["#musica", "Música"], ["#preboda", "Preboda"], ["#fotos", "Fotos"], ["#trivia", "Trivia"], ["#firmas", "Libro de firmas"]];
     function abrirPanel() {
       abrirHoja("hoja-panel", "Panel de novios", "Solo para Cami y Ricky", `<div id="panel-cuerpo"></div>`);
       const clave = LS.get("cyr-panel-clave", "");
