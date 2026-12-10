@@ -1486,6 +1486,10 @@
 
     /* Historias y certificado */
     .prev-img { display: block; margin: 0 auto 16px; width: min(62%, 240px); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .hist-disenos { justify-content: center; margin: 0 0 16px; }
+    .hist-foto { display: flex; justify-content: center; gap: 18px; margin: -4px 0 14px; }
+    .hist-foto label { cursor: pointer; }
+    #hoja-historia-prev.cargando .prev-img { opacity: .45; transition: opacity .3s; }
     .prev-img.ancha { width: min(86%, 340px); }
     .prev-carga { text-align: center; padding: 40px 0; color: var(--muted); font-style: italic; }
     .cert-pide { max-width: 360px; margin: 0 auto; }
@@ -5147,33 +5151,138 @@
       g.moveTo(x, y - s); g.lineTo(x + s * .28, y - s * .28); g.lineTo(x + s, y); g.lineTo(x + s * .28, y + s * .28);
       g.lineTo(x, y + s); g.lineTo(x - s * .28, y + s * .28); g.lineTo(x - s, y); g.lineTo(x - s * .28, y - s * .28); g.closePath(); g.fill();
     }
-    async function imagenHistoria() {
+    /* Imagen para historias: tres diseños (clásico, calendario, sobre) y, si quieren, con su propia foto */
+    const HIST_DISENOS = [["clasico", "Clásico"], ["calendario", "Calendario"], ["sobre", "Sobre"]];
+    function textoFaltan() {
+      const dias = Math.ceil((new Date(CONFIG.inicio) - ahoraReal()) / 864e5);
+      return dias > 1 ? `Faltan ${dias} días` : dias === 1 ? "¡Es mañana!" : dias >= -1 && ahoraReal() < new Date(CONFIG.fin) ? "¡Es hoy!" : "¡Ya nos casamos!";
+    }
+    // Foto tipo polaroid: borde blanco, sombra suave y un poquito girada
+    function polaroid(g, img, cx, cy, lado, giro) {
+      const borde = lado * 0.06, pie = lado * 0.2;
+      g.save(); g.translate(cx, cy); g.rotate(giro * Math.PI / 180);
+      const w = lado + borde * 2, h = lado + borde + pie;
+      g.shadowColor = "rgba(20,20,20,.22)"; g.shadowBlur = 40; g.shadowOffsetY = 14;
+      g.fillStyle = "#FFFFFF"; g.fillRect(-w / 2, -h / 2, w, h);
+      g.shadowColor = "transparent";
+      const s = Math.min(img.width, img.height), sx = (img.width - s) / 2, sy = (img.height - s) / 2;
+      g.drawImage(img, sx, sy, s, s, -lado / 2, -h / 2 + borde, lado, lado);
+      g.strokeStyle = "rgba(20,20,20,.08)"; g.lineWidth = 1; g.strokeRect(-lado / 2, -h / 2 + borde, lado, lado);
+      g.fillStyle = "#141414"; g.font = `400 ${pie * 0.52}px "Pinyon Script"`; g.textAlign = "center";
+      g.fillText("17 · 04 · 27", 0, h / 2 - pie * 0.32);
+      g.restore();
+    }
+    function lacreCanvas(g, x, y, r) {
+      g.save();
+      g.shadowColor = "rgba(0,0,0,.3)"; g.shadowBlur = r * 0.25; g.shadowOffsetY = r * 0.08;
+      g.fillStyle = "#1c1c1c"; g.beginPath();
+      for (let k = 0; k <= 48; k++) { const a = k / 48 * Math.PI * 2, rr = r + (k % 2 ? r * 0.06 : -r * 0.03); g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+      g.fill(); g.restore();
+      g.strokeStyle = "rgba(255,255,255,.3)"; g.lineWidth = r * 0.03; g.beginPath(); g.arc(x, y, r * 0.74, 0, 7); g.stroke();
+      g.fillStyle = "#F4EFE5"; g.font = `500 ${r * 0.56}px "Cormorant Garamond"`; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText("C&R", x, y + r * 0.03); g.textBaseline = "alphabetic";
+    }
+    function calendarioCanvas(g, x, y, w, giro) {
+      const h = w * 1.12;
+      g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(giro * Math.PI / 180); g.translate(-w / 2, -h / 2);
+      g.shadowColor = "rgba(20,20,20,.16)"; g.shadowBlur = 36; g.shadowOffsetY = 12;
+      g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, w, h); g.shadowColor = "transparent";
+      g.strokeStyle = "#E4DDD0"; g.lineWidth = 1.5; g.strokeRect(14, 14, w - 28, h - 28);
+      [w / 2 - 70, w / 2 + 70].forEach(ax => { g.fillStyle = "#FBF9F4"; g.strokeStyle = "#141414"; g.lineWidth = 3; g.beginPath(); g.roundRect(ax - 10, -24, 20, 46, 10); g.fill(); g.stroke(); });
+      g.textAlign = "center"; g.fillStyle = "#141414"; g.font = `400 ${w * 0.16}px "Pinyon Script"`; g.fillText("Abril", w / 2, w * 0.2);
+      g.fillStyle = "#6B665E"; g.font = `500 ${w * 0.032}px "Cinzel"`; textoEspaciado(g, "2027", w / 2, w * 0.27, 8);
+      const col = (w - w * 0.16) / 7, x0 = w * 0.08 + col / 2, y0 = w * 0.37, fila = w * 0.115;
+      g.font = `500 ${w * 0.03}px "Cinzel"`; g.fillStyle = "#9A948A";
+      ["L", "M", "M", "J", "V", "S", "D"].forEach((d, i) => g.fillText(d, x0 + i * col, y0));
+      g.font = `500 ${w * 0.052}px "Cormorant Garamond"`;
+      for (let d = 1; d <= 30; d++) {
+        const pos = d + 2, cx = x0 + (pos % 7) * col, cy = y0 + fila * (1 + Math.floor(pos / 7));
+        g.fillStyle = d === 17 ? "#141414" : "#3A3835"; g.fillText(String(d), cx, cy);
+        if (d === 17) {
+          g.strokeStyle = "#B3261E"; g.lineWidth = 3; g.beginPath();
+          g.ellipse(cx, cy - w * 0.017, col * 0.52, fila * 0.48, -0.15, 0.2, Math.PI * 2.05); g.stroke();
+        }
+      }
+      g.restore();
+    }
+    function sobreCanvas(g, x, y, w) {
+      const h = w * 0.66;
+      g.save();
+      g.shadowColor = "rgba(20,20,20,.18)"; g.shadowBlur = 40; g.shadowOffsetY = 14;
+      g.fillStyle = "#F4EFE5"; g.fillRect(x, y, w, h); g.shadowColor = "transparent";
+      g.strokeStyle = "#CFC7B8"; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(x, y + h); g.lineTo(x + w / 2, y + h * 0.5); g.lineTo(x + w, y + h); g.stroke();
+      g.fillStyle = "#EDE6D8"; g.beginPath(); g.moveTo(x, y); g.lineTo(x + w / 2, y + h * 0.58); g.lineTo(x + w, y); g.closePath(); g.fill();
+      g.strokeStyle = "#CFC7B8"; g.stroke();
+      g.restore();
+      lacreCanvas(g, x + w / 2, y + h * 0.58, w * 0.11);
+    }
+    function cargarImagen(url) { return new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = url; }); }
+    async function imagenHistoria(op = {}) {
       await fuentesListas();
       const W = 1080, H = 1920, c = document.createElement("canvas");
       c.width = W; c.height = H;
-      const g = c.getContext("2d");
+      const g = c.getContext("2d"), foto = op.foto || null, dis = op.diseno || "clasico";
       g.fillStyle = "#FBF9F4"; g.fillRect(0, 0, W, H);
       marcoDoble(g, W, H, 56);
-      logoAro(g, W / 2, 330, 96);
-      g.fillStyle = "#6B665E"; g.font = '500 30px "Cinzel"'; g.textAlign = "center";
-      textoEspaciado(g, "VOY AL CASAMIENTO DE", W / 2, 560, 7);
-      g.fillStyle = "#141414"; g.font = '400 230px "Pinyon Script"';
-      g.fillText("Cami", W / 2, 800);
-      g.font = 'italic 400 110px "Cormorant Garamond"'; g.fillText("&", W / 2, 925);
-      g.font = '400 230px "Pinyon Script"'; g.fillText("Ricky", W / 2, 1120);
-      estrella(g, W / 2, 1200, 16);
-      g.font = '500 58px "Cormorant Garamond"'; g.fillText("Sábado 17 de abril de 2027", W / 2, 1310);
-      g.fillStyle = "#3A3835"; g.font = '500 26px "Cinzel"';
-      textoEspaciado(g, "QUINTA QUERANDÍ · GENERAL RODRÍGUEZ", W / 2, 1375, 4);
-      const dias = Math.ceil((new Date(CONFIG.inicio) - ahoraReal()) / 864e5);
-      g.fillStyle = "#141414"; g.font = 'italic 400 64px "Cormorant Garamond"';
-      g.fillText(dias > 1 ? `Faltan ${dias} días` : dias === 1 ? "¡Es mañana!" : dias >= -1 && ahoraReal() < new Date(CONFIG.fin) ? "¡Es hoy!" : "¡Ya nos casamos!", W / 2, 1520);
+      g.textAlign = "center";
       const nom = perfil && !esNovios(perfil) ? perfil.nombre : "";
-      if (nom) {
-        g.fillStyle = "#6B665E"; g.font = '500 24px "Cinzel"'; textoEspaciado(g, "CON CARIÑO,", W / 2, 1630, 6);
-        g.fillStyle = "#141414"; g.font = '400 96px "Pinyon Script"'; g.fillText(nom, W / 2, 1730);
+      const cierre = (yFalta, yNom) => {
+        g.fillStyle = "#141414"; g.font = 'italic 400 64px "Cormorant Garamond"'; g.fillText(textoFaltan(), W / 2, yFalta);
+        if (nom && yNom) {
+          g.fillStyle = "#6B665E"; g.font = '500 24px "Cinzel"'; textoEspaciado(g, "CON CARIÑO,", W / 2, yNom, 6);
+          g.fillStyle = "#141414"; g.font = '400 92px "Pinyon Script"'; g.fillText(nom, W / 2, yNom + 96);
+        }
+        g.fillStyle = "#9A948A"; g.font = '500 22px "Cinzel"'; textoEspaciado(g, "CAMIYRICKY.VERCEL.APP", W / 2, 1810, 5);
+      };
+      const fecha = (y) => {
+        g.fillStyle = "#141414"; g.font = '500 58px "Cormorant Garamond"'; g.fillText("Sábado 17 de abril de 2027", W / 2, y);
+        g.fillStyle = "#3A3835"; g.font = '500 26px "Cinzel"'; textoEspaciado(g, "QUINTA QUERANDÍ · GENERAL RODRÍGUEZ", W / 2, y + 65, 4);
+      };
+      const titulo = (yKick, yNombres, tam) => {
+        g.fillStyle = "#6B665E"; g.font = '500 30px "Cinzel"'; textoEspaciado(g, "VOY AL CASAMIENTO DE", W / 2, yKick, 7);
+        g.fillStyle = "#141414"; g.font = `400 ${tam}px "Pinyon Script"`; g.fillText("Cami & Ricky", W / 2, yNombres);
+      };
+      if (dis === "clasico" && !foto) {
+        logoAro(g, W / 2, 330, 96);
+        g.fillStyle = "#6B665E"; g.font = '500 30px "Cinzel"'; g.textAlign = "center";
+        textoEspaciado(g, "VOY AL CASAMIENTO DE", W / 2, 560, 7);
+        g.fillStyle = "#141414"; g.font = '400 230px "Pinyon Script"'; g.fillText("Cami", W / 2, 800);
+        g.font = 'italic 400 110px "Cormorant Garamond"'; g.fillText("&", W / 2, 925);
+        g.font = '400 230px "Pinyon Script"'; g.fillText("Ricky", W / 2, 1120);
+        estrella(g, W / 2, 1200, 16);
+        fecha(1310); cierre(1520, 1630);
+      } else if (dis === "clasico") {
+        logoAro(g, W / 2, 200, 62);
+        polaroid(g, foto, W / 2, 690, 600, -2.5);
+        titulo(1180, 1330, 150);
+        estrella(g, W / 2, 1385, 12);
+        fecha(1470); cierre(1640, 0);
+      } else if (dis === "calendario") {
+        titulo(210, 360, 150);
+        if (foto) {
+          calendarioCanvas(g, 150, 470, 600, -3);
+          polaroid(g, foto, 790, 1060, 330, 6);
+        } else {
+          calendarioCanvas(g, 190, 470, 700, -2);
+        }
+        fecha(1390); cierre(1560, foto ? 0 : 1640);
+      } else {
+        // Sobre: la foto (o la tarjeta) asoma desde adentro del sobre
+        titulo(210, 360, 150);
+        const sx = 170, sy = 860, sw = 740;
+        if (foto) polaroid(g, foto, W / 2, 700, 440, -3);
+        else {
+          g.save(); g.translate(W / 2, 760); g.rotate(-2 * Math.PI / 180);
+          g.shadowColor = "rgba(20,20,20,.15)"; g.shadowBlur = 30; g.fillStyle = "#FFFFFF"; g.fillRect(-300, -250, 600, 420); g.shadowColor = "transparent";
+          g.strokeStyle = "#E4DDD0"; g.lineWidth = 1.5; g.strokeRect(-282, -232, 564, 384);
+          logoAro(g, 0, -120, 70);
+          g.fillStyle = "#141414"; g.font = 'italic 400 46px "Cormorant Garamond"'; g.textAlign = "center"; g.fillText("¡Nos casamos!", 0, 10);
+          g.restore();
+        }
+        sobreCanvas(g, sx, sy, sw);
+        fecha(1480); cierre(1640, 0);
       }
-      g.fillStyle = "#9A948A"; g.font = '500 22px "Cinzel"'; textoEspaciado(g, "CAMIYRICKY.VERCEL.APP", W / 2, 1810, 5);
       return new Promise(r => c.toBlob(r, "image/png"));
     }
     async function imagenCertificado(nombre) {
@@ -5224,8 +5333,53 @@
       bd.addEventListener("click", bajar);
     }
     function abrirHistoria() {
-      hojaImagen("hoja-historia", "Para tus historias", "Compartí que venís", imagenHistoria, "cami-y-ricky-historia.png", false,
-        "Tocá Compartir y elegí Instagram. Si no aparece, descargala y subila a tus historias.");
+      const id = "hoja-historia", st = { diseno: LS.get("cyr-hist-diseno", "clasico"), foto: null };
+      const h = abrirHoja(id, "Para tus historias", "Compartí que venís", `
+        <div class="hist-disenos chips" role="group" aria-label="Diseño">${HIST_DISENOS.map(([k, t]) => `<button type="button" class="chip" data-hd="${k}" aria-pressed="${k === st.diseno}">${t}</button>`).join("")}</div>
+        <div id="${id}-prev"><p class="prev-carga">Preparando la imagen…</p></div>
+        <div class="hist-foto"><label class="link-btn" for="hist-archivo" id="hist-foto-l">Sumar mi foto</label><input type="file" id="hist-archivo" accept="image/*" hidden>
+          <button type="button" class="link-btn hidden" id="hist-sin">Sacar la foto</button></div>
+        <div class="md-acciones"><button type="button" class="btn btn-dark btn-block" id="${id}-compartir" disabled>Compartir</button>
+        <button type="button" class="btn btn-light btn-block" id="${id}-bajar" disabled>Descargar</button></div>
+        <p class="hint center">Tocá Compartir y elegí Instagram. Si no aparece, descargala y subila a tus historias.</p>`);
+      const bc = $(`#${id}-compartir`, h), bd = $(`#${id}-bajar`, h);
+      let url = null, file = null, vuelta = 0;
+      const archivo = "cami-y-ricky-historia.png";
+      const bajar = () => { const a = document.createElement("a"); a.href = url; a.download = archivo; document.body.appendChild(a); a.click(); a.remove(); toast("Imagen guardada 🤍"); };
+      async function pintar() {
+        const yo = ++vuelta;
+        bc.disabled = bd.disabled = true;
+        $(`#${id}-prev`, h).classList.add("cargando");
+        const blob = await imagenHistoria(st);
+        if (!blob || !h.isConnected || yo !== vuelta) return;
+        if (url) URL.revokeObjectURL(url);
+        url = URL.createObjectURL(blob); file = new File([blob], archivo, { type: "image/png" });
+        $(`#${id}-prev`, h).classList.remove("cargando");
+        $(`#${id}-prev`, h).innerHTML = `<img class="prev-img" src="${url}" alt="Imagen para historias">`;
+        bc.disabled = bd.disabled = false;
+        if (!(navigator.canShare && navigator.canShare({ files: [file] }))) bc.classList.add("hidden");
+      }
+      bc.addEventListener("click", async () => { try { await navigator.share({ files: [file], title: "Cami & Ricky" }); } catch (e) { if (e.name !== "AbortError") bajar(); } });
+      bd.addEventListener("click", bajar);
+      h.addEventListener("click", e => {
+        const b = e.target.closest("[data-hd]"); if (!b) return;
+        st.diseno = b.dataset.hd; LS.set("cyr-hist-diseno", st.diseno);
+        $$("[data-hd]", h).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        pintar();
+      });
+      $("#hist-archivo", h).addEventListener("change", async e => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        try {
+          const u = URL.createObjectURL(f); st.foto = await cargarImagen(u); URL.revokeObjectURL(u);
+          $("#hist-foto-l", h).textContent = "Cambiar la foto"; $("#hist-sin", h).classList.remove("hidden");
+          pintar();
+        } catch (err) { toast("No pudimos abrir esa foto. Probá con otra 🤍"); }
+        e.target.value = "";
+      });
+      $("#hist-sin", h).addEventListener("click", () => {
+        st.foto = null; $("#hist-foto-l", h).textContent = "Sumar mi foto"; $("#hist-sin", h).classList.add("hidden"); pintar();
+      });
+      pintar();
     }
     function abrirCertificado() {
       const completo = SELLOS.every(s => sellos[s.id]);
