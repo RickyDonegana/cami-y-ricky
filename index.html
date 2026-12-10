@@ -1054,9 +1054,9 @@
     .cal-pila { display: grid; width: min(100%, 360px); margin: 26px auto 0; padding: 0 6px; }
     .cal-pila > .calendario { grid-area: 1 / 1; align-self: start; margin: 0; width: min(100%, 296px); min-height: 400px; cursor: pointer; -webkit-tap-highlight-color: transparent;
       transition: transform .9s cubic-bezier(.3,.7,.2,1), box-shadow .9s, z-index 0s .45s, filter .9s; }
-    .cal-pila .cal-hoy { justify-self: start; z-index: 2; transform: rotate(-5deg) translate(-4px, 8px); }
+    .cal-pila .cal-hoy { justify-self: start; z-index: 2; transform: rotate(-3deg) translate(4px, 8px); }
     .cal-pila .cal-boda { justify-self: end; z-index: 1; transform: rotate(4deg) translate(6px, -6px); filter: brightness(.985); }
-    .cal-pila.boda-adelante .cal-hoy { z-index: 1; transform: rotate(-6deg) translate(-12px, -4px); filter: brightness(.985); }
+    .cal-pila.boda-adelante .cal-hoy { z-index: 1; transform: rotate(-4deg) translate(0, -4px); filter: brightness(.985); }
     .cal-pila.boda-adelante .cal-boda { z-index: 2; transform: rotate(2deg) translate(2px, 10px); filter: none; }
     .cal-pila.solo .cal-boda { justify-self: center; transform: rotate(-1.4deg); cursor: default; }
     .cal-hoja { transform-origin: 50% -12px; }
@@ -1068,8 +1068,7 @@
     .cal-grilla .es-hoy svg { position: absolute; left: 50%; top: 50%; width: 40px; height: 36px; transform: translate(-50%, -52%) rotate(10deg); overflow: visible; pointer-events: none; }
     .cal-grilla .es-hoy path { fill: none; stroke: #B3261E; stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 130; stroke-dashoffset: 130; animation: trazoHoy 1.1s cubic-bezier(.6,0,.3,1) .4s forwards; }
     @keyframes trazoHoy { to { stroke-dashoffset: 0; } }
-    .cal-grilla .paso { color: var(--soft); text-decoration: line-through; text-decoration-color: rgba(20,20,20,.25); }
-    .cal-hoy-tag { display: block; font-family: var(--caps); font-size: 9px; letter-spacing: .25em; color: #B3261E; margin: -6px 0 10px; }
+    .cal-grilla .cal-paso { color: var(--soft); text-decoration: line-through; text-decoration-color: rgba(20,20,20,.25); }
     .cal-pie { text-align: center; margin-top: 18px; }
     .cal-cinta { display: inline-block; margin: 0; padding: 7px 22px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-family: var(--caps); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; }
     .cal-cinta b { font-family: var(--display); font-size: 20px; font-weight: 500; letter-spacing: .02em; margin: 0 4px; }
@@ -1752,7 +1751,7 @@
         <div class="ornament" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg></div>
         <p class="phrase" style="margin:0 auto">Hay días que se esperan toda una vida. Este es uno de ellos, y no lo imaginamos sin vos.</p>
         <div class="cal-pila" id="cal-pila">
-          <div class="calendario cal-hoy hidden" id="cal-hoy" role="button" tabindex="0" aria-label="Calendario de este mes, con hoy marcado">
+          <div class="calendario cal-hoy hidden" id="cal-hoy" role="button" tabindex="0" aria-label="Calendario de este mes. Tocalo para pasar las hojas hasta abril">
             <div class="anillas" aria-hidden="true"><i></i><i></i></div>
             <div class="cal-hoja" id="cal-hoy-hoja"></div>
           </div>
@@ -1766,7 +1765,6 @@
         </div>
         <div class="cal-pie hidden" id="cal-pie">
           <p class="cal-cinta" id="cal-cinta"></p>
-          <button type="button" class="lc-link" id="cal-ver">Ver cuánto falta</button>
         </div>
         <p class="hint" id="std-pending" style="margin-top:14px">El video se suma muy pronto.</p>
       </div>
@@ -3728,10 +3726,10 @@
       for (let i = 0; i < primero; i++) celdas.push("<span></span>");
       for (let d = 1; d <= dias; d++) {
         const col = (primero + d - 1) % 7, esHoy = hoy && d === hoy;
-        const cl = [col >= 5 ? "finde" : "", esHoy ? "es-hoy" : "", hoy && d < hoy ? "paso" : ""].join(" ").trim();
+        const cl = [col >= 5 ? "finde" : "", esHoy ? "es-hoy" : "", hoy && d < hoy ? "cal-paso" : ""].join(" ").trim();
         celdas.push(`<span${cl ? ` class="${cl}"` : ""}>${d}${esHoy ? `<svg viewBox="0 0 44 40"><path d="M30 5C19 1 5 8 5 20c0 10 12 15 22 12 10-3 13-12 9-20-3-6-11-8-19-4"/></svg>` : ""}</span>`);
       }
-      return `<p class="cal-mes">${MESES_CAL[mes]}</p><p class="cal-anio">${anio}</p>${hoy ? `<span class="cal-hoy-tag">Hoy</span>` : ""}<div class="cal-grilla" aria-hidden="true">${celdas.join("")}</div>`;
+      return `<p class="cal-mes">${MESES_CAL[mes]}</p><p class="cal-anio">${anio}</p><div class="cal-grilla" aria-hidden="true">${celdas.join("")}</div>`;
     }
     function initCalendarioHoy() {
       const pila = $("#cal-pila"), hoyEl = $("#cal-hoy"), hoja = $("#cal-hoy-hoja"), boda = new Date(CONFIG.inicio);
@@ -3746,18 +3744,13 @@
       $("#cal-pie").classList.remove("hidden");
       $("#cal-cinta").innerHTML = faltan === 1 ? "Falta <b>1</b> día" : `Faltan <b>${faltan}</b> días`;
       const traerAdelante = cual => pila.classList.toggle("boda-adelante", cual === "boda");
-      [hoyEl, $("#calendario")].forEach(c => {
-        const ir = () => { if (!pila.classList.contains("pasando")) traerAdelante(pila.classList.contains("boda-adelante") ? "hoy" : "boda"); };
-        c.addEventListener("click", ir);
-        c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ir(); } });
-      });
       const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      $("#cal-ver").addEventListener("click", async () => {
+      // Al tocar el calendario, las hojas pasan solas como un almanaque hasta abril; si abril ya está adelante, vuelve a hoy.
+      const pasar = async () => {
         if (pila.classList.contains("pasando")) return;
+        if (pila.classList.contains("boda-adelante")) { traerAdelante("hoy"); return; }
         pila.classList.add("pasando");
-        traerAdelante("hoy");
         const espera = ms => new Promise(r => setTimeout(r, quieto ? 0 : ms));
-        await espera(700);
         let a = anio, m = mes;
         for (let k = 0; k < mesesHasta - 1; k++) {
           hoja.classList.add("arranca"); await espera(560);
@@ -3769,7 +3762,10 @@
         traerAdelante("boda"); vibrar(15); await espera(600);
         hoja.classList.remove("arranca"); hoja.innerHTML = hojaMes(anio, mes, dia);
         pila.classList.remove("pasando");
-        $("#cal-ver").textContent = "Ver de nuevo";
+      };
+      [hoyEl, $("#calendario")].forEach(c => {
+        c.addEventListener("click", pasar);
+        c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pasar(); } });
       });
     }
     /* Marca un elemento con "in" cuando entra en pantalla (sin moverlo) */
