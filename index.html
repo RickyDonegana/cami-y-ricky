@@ -1106,7 +1106,10 @@
     .hoja-box { position: relative; width: min(100%, 560px); max-height: 88vh; overflow: auto; background: var(--paper); padding: 26px 22px calc(26px + env(safe-area-inset-bottom)); border-top: 1px solid var(--ink); transform: translateY(40px); transition: transform .45s cubic-bezier(.2,.8,.2,1); overscroll-behavior: contain; }
     .hoja.abierta .hoja-box { transform: none; }
     .hoja-box::before { content: ""; display: block; width: 40px; height: 3px; border-radius: 3px; background: var(--line); margin: -10px auto 18px; }
-    .hoja-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; color: var(--ink-2); }
+    .hoja-x { position: sticky; top: -14px; z-index: 3; display: block; margin: -26px -12px -14px auto; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--paper); font-size: 26px; line-height: 1; cursor: pointer; color: var(--ink-2); }
+    .hoja-box.arrastrando { transition: none; }
+    .hoja-cerrar { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 22px auto 0; background: none; border: 0; padding: 10px 14px; cursor: pointer; font-family: var(--caps); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+    .hoja-cerrar svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; }
     .hoja h3 { font-family: var(--script); font-weight: 400; font-size: 42px; line-height: 1.1; margin: 0; text-align: center; }
     .hoja .sub { text-align: center; font-family: var(--caps); font-size: 10px; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; margin: 6px 0 20px; }
     @media (min-width: 700px) { .hoja { align-items: center; } .hoja-box { border: 1px solid var(--ink); } }
@@ -3666,6 +3669,7 @@
           mostrar(`<p>¿Cuál sos vos?</p><div class="mesa-opciones">${d.opciones.map(o =>
             `<button type="button" class="btn btn-light btn-small" data-mesa-id="${esc(o.id)}">${esc(o.nombre)}</button>`).join("")}</div>`);
         } else if (d.estado === "sin_mesa") mostrar(`<p>${provisorias() ? "Todavía estamos armando las mesas y la tuya no está asignada. ¡Volvé a fijarte más cerca de la fecha!" : "Todavía no tenemos tu mesa asignada. ¡Volvé a fijarte en unos días!"}</p>`);
+        else if (d.estado === "aun_no") mostrar(`<p>Las mesas se publican el ${fechaLarga("2027-04-03")}. ¡Ese día buscá tu nombre acá y vas a ver tu lugar! 🤍</p>${modoPrevia ? `<p class="hint">Vista previa: para probarlo antes, entrá al Panel con tu clave y buscá de nuevo.</p>` : ""}`);
         else if (d.estado === "corto") mostrar(`<p>Escribí al menos tres letras de tu nombre.</p>`);
         else if (d.estado === "muchos") mostrar(`<p>Hay muchas personas con ese nombre. Sumá tu apellido.</p>`);
         else mostrar(`<p>No te encontramos. Probá escribiéndolo como figura en tu invitación, o escribinos desde <a href="#consultas">Consultas</a>.</p>`);
@@ -3676,7 +3680,9 @@
         const texto = btn.textContent;
         btn.disabled = true; btn.textContent = "Buscando…";
         try {
-          const r = await fetch(CONFIG.appsScriptUrl + "?accion=mesa&" + params);
+          // Con la clave del panel, los novios pueden probar el buscador antes de que se publiquen las mesas.
+          const clave = LS.get("cyr-panel-clave", "");
+          const r = await fetch(CONFIG.appsScriptUrl + "?accion=mesa&" + params + (clave ? "&clave=" + encodeURIComponent(clave) : ""));
           pintar(await r.json());
         } catch (err) {
           mostrar(`<p>No pudimos buscar tu mesa. Probá de nuevo en un rato.</p>`);
@@ -3975,8 +3981,24 @@
       cerrarHoja();
       const h = document.createElement("div");
       h.className = "hoja"; h.id = id; h.setAttribute("role", "dialog"); h.setAttribute("aria-modal", "true"); h.setAttribute("aria-label", titulo);
-      h.innerHTML = `<div class="hoja-box"><button type="button" class="hoja-x" aria-label="Cerrar">×</button><h3>${titulo}</h3>${sub ? `<p class="sub">${sub}</p>` : ""}${html}</div>`;
+      // Todas las hojas tienen la × fija arriba, un «Cerrar» al final y se pueden bajar con el dedo.
+      const pie = /class="ca-luego"/.test(html) ? "" : `<button type="button" class="hoja-cerrar" data-cerrar><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>Cerrar</button>`;
+      h.innerHTML = `<div class="hoja-box"><button type="button" class="hoja-x" aria-label="Cerrar">×</button><h3>${titulo}</h3>${sub ? `<p class="sub">${sub}</p>` : ""}${html}${pie}</div>`;
       document.body.appendChild(h);
+      const box = $(".hoja-box", h);
+      let y0 = null, dy = 0;
+      box.addEventListener("touchstart", e => { y0 = box.scrollTop <= 0 ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+      box.addEventListener("touchmove", e => {
+        if (y0 === null) return;
+        dy = e.touches[0].clientY - y0;
+        if (dy > 0) { box.classList.add("arrastrando"); box.style.transform = `translateY(${dy}px)`; }
+      }, { passive: true });
+      box.addEventListener("touchend", () => {
+        if (y0 === null) return;
+        box.classList.remove("arrastrando"); box.style.transform = "";
+        if (dy > 90) cerrarHoja();
+        y0 = null;
+      });
       document.body.style.overflow = "hidden";
       requestAnimationFrame(() => h.classList.add("abierta"));
       h.addEventListener("click", e => { if (e.target === h || e.target.closest(".hoja-x") || e.target.closest("[data-cerrar]")) cerrarHoja(); });
