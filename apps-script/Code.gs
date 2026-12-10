@@ -33,7 +33,7 @@ function doGet(e) {
     return json_({ ok: true, recaudado: totalAprobado_() });
   }
   if (accion === "mesa") {
-    return json_(buscarMesa_(String(e.parameter.q || ""), String(e.parameter.id || "")));
+    return json_(buscarMesa_(String(e.parameter.q || ""), String(e.parameter.id || ""), String(e.parameter.clave || "")));
   }
   if (accion === "catalogo") {
     return json_({ ok: true, recaudado: totalAprobado_(), productos: catalogo_() });
@@ -183,10 +183,12 @@ function catalogo_() {
  * Busca la mesa de un invitado (hoja Invitados: B Apellido, C Nombre, I Confirmación, L Mesa).
  * - ?accion=mesa&q=Belén → si hay una sola coincidencia devuelve su mesa; si hay varias, las opciones para elegir.
  * - ?accion=mesa&id=... → la mesa de la opción elegida.
+ * - &clave=... (la del panel) → deja buscar antes de MESAS_DESDE.
  * Nunca devuelve la lista completa: solo la mesa de esa persona y quiénes la comparten.
  */
-function buscarMesa_(q, id) {
-  if (new Date() < MESAS_DESDE) return { ok: true, estado: "aun_no" };
+function buscarMesa_(q, id, clave) {
+  // Antes de que se publiquen, solo responde con la clave del panel (para que los novios lo prueben).
+  if (new Date() < MESAS_DESDE && !claveOk_(clave)) return { ok: true, estado: "aun_no" };
   const norm = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9ñ ]/g, " ").trim();
   const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Invitados");
   if (!hoja) return { ok: true, estado: "no" };
