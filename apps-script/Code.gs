@@ -288,8 +288,11 @@ function invitados_() {
   const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Invitados");
   if (!hoja) return [];
   const ap = a => /^\(/.test(String(a || "").trim()) ? "" : String(a || "").trim();
-  return hoja.getDataRange().getValues().slice(1).map(f => ({
+  const filas = hoja.getDataRange().getValues();
+  const iApodo = filas[0].map(h => String(h).trim().toLowerCase()).indexOf("apodo");
+  return filas.slice(1).map(f => ({
     nombre: String(f[2] || "").trim(), apellido: ap(f[1]), estado: String(f[8] || "").trim(),
+    apodo: iApodo >= 0 ? String(f[iApodo] || "").trim() : "",
     categoria: String(f[9] || "").trim(), menu: String(f[10] || "").trim(), mesa: String(f[11] || "").trim(),
     codigo: String(f[15] || "").trim(), grupo: String(f[16] || "").trim()
   })).filter(x => x.nombre);
@@ -312,8 +315,8 @@ function perfil_(codigo) {
     .map(x => (x.nombre + " " + x.apellido).trim()) : [];
   return {
     ok: true, encontrado: true,
-    nombre: yo.nombre, apellido: yo.apellido, mesa: conMesa(yo), companeros: companeros,
-    grupo: grupo.map(x => ({ nombre: x.nombre, apellido: x.apellido, yo: x === yo, chico: /menor|beb/i.test(x.categoria), mesa: conMesa(x) })),
+    nombre: yo.nombre, apellido: yo.apellido, apodo: yo.apodo, mesa: conMesa(yo), companeros: companeros,
+    grupo: grupo.map(x => ({ nombre: x.nombre, apellido: x.apellido, apodo: x.apodo, yo: x === yo, chico: /menor|beb/i.test(x.categoria), mesa: conMesa(x) })),
     confirmo: respuestas.length > 0, respuestas: respuestas
   };
 }

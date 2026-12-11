@@ -4080,7 +4080,8 @@
         if (!$("#btn-panel-novios") && $("#mi-panel")) $("#mi-panel").insertAdjacentHTML("beforeend", `<button type="button" class="btn btn-light btn-block" id="btn-panel-novios" data-panel style="margin:0">Panel de novios</button>`);
         return;
       }
-      const nombre = perfil.nombre;
+      // Se saluda por el apodo (columna Apodo de la planilla) si lo tiene
+      const nombre = perfil.apodo || perfil.nombre;
       const quien = $("#env-quien");
       if (quien && !document.documentElement.classList.contains("post-boda")) quien.textContent = nombre;
       let s = $("#saludo");
@@ -4088,8 +4089,8 @@
         s = document.createElement("div"); s.id = "saludo"; s.className = "saludo";
         $("#inicio .kicker").before(s);
       }
-      const otros = (perfil.grupo || []).filter(x => !x.yo).map(x => x.nombre);
-      s.innerHTML = `<span class="caps">Querid${/a$/i.test(nombre) ? "a" : "o"}</span><span class="script">${esc(nombre)}</span>${otros.length ? `<span class="caps" style="margin-top:2px">${otros.length === 1 ? "y " + esc(otros[0]) : "y familia"}</span>` : ""}`;
+      const otros = (perfil.grupo || []).filter(x => !x.yo).map(x => x.apodo || x.nombre);
+      s.innerHTML = `<span class="caps">Querid${/a$/i.test(perfil.nombre) ? "a" : "o"}</span><span class="script">${esc(nombre)}</span>${otros.length ? `<span class="caps" style="margin-top:2px">${otros.length === 1 ? "y " + esc(otros[0]) : "y familia"}</span>` : ""}`;
       if (window.__rsvpPerfil) window.__rsvpPerfil(perfil);
       if (perfil.mesa && window.__mesaPintar && !$("#mesas .lock-card")) {
         window.__mesaPintar({ estado: "ok", nombre: (perfil.nombre + " " + perfil.apellido).trim(), mesa: perfil.mesa, companeros: perfil.companeros || [] });
@@ -5265,7 +5266,7 @@
       g.fillStyle = "#FBF9F4"; g.fillRect(0, 0, W, H);
       marcoDoble(g, W, H, 56);
       g.textAlign = "center";
-      const nom = perfil && !esNovios(perfil) ? perfil.nombre : "";
+      const nom = perfil && !esNovios(perfil) ? (perfil.apodo || perfil.nombre) : "";
       const cierre = (yFalta, yNom) => {
         g.fillStyle = "#141414"; g.font = 'italic 400 64px "Cormorant Garamond"'; g.fillText(textoFaltan(), W / 2, yFalta);
         if (nom && yNom) {
