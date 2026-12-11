@@ -2332,7 +2332,7 @@
         { tema: "confirmar", q: "¿Cómo hago un regalo?", a: "En Regalos tenés el fondo común para la fiesta y el catálogo para la casa. Se transfiere al alias, sin comisiones, y subís el comprobante.", accion: ["Ver regalos", "#regalos"] },
         { tema: "confirmar", q: "¿Puedo hacer el regalo en efectivo el día del casamiento?", a: "Sí, claro, no hay ningún problema." }
       ],
-      mesas: { cantidad: 14, definitivas: "2027-04-03" },   // se puede buscar siempre; hasta esta fecha se muestran como provisorias
+      mesas: { cantidad: 15, definitivas: "2027-04-03" },   // se puede buscar siempre; hasta esta fecha se muestran como provisorias
 
       // Foto de la portada (dentro del marco oval). Dejar vacío para mostrar las iniciales.
       // Ejemplo: "/assets/portada.jpg". fotoPortadaByN: true la muestra en blanco y negro.
@@ -3842,12 +3842,12 @@
     }
 
     function initMesas() {
-      // Numeración desde la mesa de los novios hacia la entrada:
-      // la 1 a la derecha, la 2 a la izquierda, la 3 a la derecha, y así.
+      // Numeración por columnas, desde la mesa de los novios hacia la entrada:
+      // a la derecha de la 1 en adelante (lado de la familia) y a la izquierda las que siguen.
       const n = CONFIG.mesas.cantidad, filas = Math.ceil(n / 2);
       const dot = i => i <= n ? `<div class="table-dot" id="mesa-dot-${i}">${String(i).padStart(2, "0")}</div>` : `<div class="table-dot" style="visibility:hidden"></div>`;
       const izq = [], der = [];
-      for (let f = filas - 1; f >= 0; f--) { der.push(dot(2 * f + 1)); izq.push(dot(2 * f + 2)); }
+      for (let f = filas - 1; f >= 0; f--) { der.push(dot(f + 1)); izq.push(dot(filas + f + 1)); }
       $("#tables-left").innerHTML = izq.join("");
       $("#tables-right").innerHTML = der.join("");
       $(".head-table").id = "mesa-dot-novios";
