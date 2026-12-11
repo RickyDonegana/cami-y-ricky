@@ -4072,7 +4072,10 @@
         }).catch(() => {});
     }
     // Los novios también tienen código: para ellos no hay saludo ni sobre dirigido
-    const esNovios = p => { const g = (p.grupo || []).map(x => (x.nombre + " " + x.apellido).toLowerCase()); return g.includes("cami ermacora") && g.includes("ricky donegana"); };
+    const esNovios = p => {
+      const g = (p.grupo || []).flatMap(x => [x.nombre, x.apodo].filter(Boolean).map(n => (n + " " + x.apellido).toLowerCase()));
+      return (g.includes("cami ermacora") || g.includes("camila ermacora")) && (g.includes("ricky donegana") || g.includes("ricardo donegana"));
+    };
     function aplicarPerfil() {
       if (!perfil) return;
       if (esNovios(perfil)) {
