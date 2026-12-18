@@ -58,6 +58,9 @@
         var visto = localStorage.getItem(post ? "cyr-sobre-gracias" : "cyr-sobre") === "1";
         var conHash = location.hash && location.hash.length > 1;
         d.classList.add(!forzar && (visto || conHash) ? "sin-sobre" : "con-sobre");
+        // Link con sección (por ejemplo, desde un aviso): la ubica la página cuando termina de acomodarse,
+        // sin el salto del navegador, que queda corrido mientras se cargan fotos y lacres
+        if (conHash) { window.seccionInicial = location.hash; history.replaceState(null, "", location.pathname + location.search); }
       } catch (e) { d.classList.add("con-sobre"); }
     })();
   </script>
@@ -4330,30 +4333,71 @@
 
     /* ---------- Cambio de sección con vuelta de hoja (barra de la app, menú y «Más») ---------- */
     function initPasarHoja() {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       document.addEventListener("click", e => {
         // Cualquier link a otra sección de la página (barra de la app, menú, «Ir a…», botones del encabezado)
         const a = e.target.closest("a[href^='#']");
-        if (!a || e.defaultPrevented || a.closest("form, .scroll-cue")) return;
+        if (!a) return;
+        ultimoClicAncla = { href: a.getAttribute("href"), t: Date.now() };
+        if (sinMovimiento() || e.defaultPrevented || a.closest("form, .scroll-cue")) return;
         const href = a.getAttribute("href");
         if (href.length < 2) return;
         const destino = document.getElementById(href.slice(1));
         if (!destino || !destino.matches("section, #inicio")) return;
         e.preventDefault();
-        const num = $(".sec-num", destino), tit = $(".sec-title, h2", destino);
-        const ov = document.createElement("div");
-        ov.className = "pasa-hoja"; ov.setAttribute("aria-hidden", "true");
-        ov.innerHTML = `<div class="ph-hoja">${num ? `<span class="ph-num">${esc(num.textContent)}</span>` : ""}<span class="ph-titulo">${esc(tit ? tit.textContent : "Cami & Ricky")}</span></div>`;
-        document.body.appendChild(ov);
-        setTimeout(() => {
-          const y = destino.getBoundingClientRect().top + scrollY - (destino.id === "inicio" ? 0 : 64);
-          document.documentElement.style.scrollBehavior = "auto";
-          scrollTo(0, Math.max(0, y));
-          document.documentElement.style.scrollBehavior = "";
-          history.replaceState(null, "", href);
-          setTimeout(() => { ov.classList.add("sale"); setTimeout(() => ov.remove(), 820); }, 320);
-        }, 720);
+        irASeccion(href);
       }, true);
+    }
+    let ultimoClicAncla = { href: "", t: 0 }, ultimaIda = { href: "", t: 0 };
+    const sinMovimiento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /* Lleva a una sección dando vuelta la hoja. Si la sección no existe o hoy está oculta (por ejemplo
+       Confirmar el día de la boda), va a la portada. Las lacradas se muestran igual, con su cuenta regresiva. */
+    function irASeccion(href, animar = true) {
+      let destino = href && href.length > 1 ? document.getElementById(decodeURIComponent(href.slice(1))) : null;
+      if (!destino || !destino.matches("section, #inicio") || !destino.getClientRects().length) { destino = $("#inicio"); href = "#inicio"; }
+      if (ultimaIda.href === href && Date.now() - ultimaIda.t < 1500) return;   // el mismo aviso llega por dos caminos
+      ultimaIda = { href, t: Date.now() };
+      const saltar = () => {
+        const y = destino.getBoundingClientRect().top + scrollY - (destino.id === "inicio" ? 0 : 64);
+        document.documentElement.style.scrollBehavior = "auto";
+        scrollTo(0, Math.max(0, y));
+        document.documentElement.style.scrollBehavior = "";
+        history.replaceState(null, "", location.pathname + location.search + (destino.id === "inicio" ? "" : href));
+        // Si algo de arriba terminó de cargar y corrió la página, volver a acomodarla (solo si no se tocó nada)
+        const y0 = scrollY;
+        setTimeout(() => {
+          const off = destino.getBoundingClientRect().top - (destino.id === "inicio" ? 0 : 64);
+          if (Math.abs(scrollY - y0) < 4 && Math.abs(off) > 8) { document.documentElement.style.scrollBehavior = "auto"; scrollBy(0, off); document.documentElement.style.scrollBehavior = ""; }
+        }, 700);
+      };
+      if (!animar || sinMovimiento()) { saltar(); return; }
+      const num = $(".sec-num", destino), tit = $(".sec-title, h2", destino);
+      const ov = document.createElement("div");
+      ov.className = "pasa-hoja"; ov.setAttribute("aria-hidden", "true");
+      ov.innerHTML = `<div class="ph-hoja">${num ? `<span class="ph-num">${esc(num.textContent)}</span>` : ""}<span class="ph-titulo">${esc(tit ? tit.textContent : "Cami & Ricky")}</span></div>`;
+      document.body.appendChild(ov);
+      setTimeout(() => {
+        saltar();
+        setTimeout(() => { ov.classList.add("sale"); setTimeout(() => ov.remove(), 820); }, 320);
+      }, 720);
+    }
+    /* Al tocar un aviso: abre la app (o la página) directo en la sección del aviso (#cronograma, #mesas…) */
+    function initAbrirDesdeAviso() {
+      const h = window.seccionInicial || location.hash;
+      if (h.length > 1) {
+        // Esperar a que la página termine de acomodarse (modo del día, lacres, fotos) y recién ahí ubicarla
+        const ubicar = () => setTimeout(() => irASeccion(h, false), 250);
+        document.readyState === "complete" ? ubicar() : addEventListener("load", ubicar, { once: true });
+      }
+      // Con la app ya abierta, el aviso cambia el # de la dirección: dar vuelta la hoja hasta ahí
+      addEventListener("hashchange", () => {
+        const h2 = location.hash;
+        if (ultimoClicAncla.href === h2 && Date.now() - ultimoClicAncla.t < 1500) return;   // fue un link de la página
+        scrollTo({ top: scrollY, behavior: "instant" });   // frena el desplazamiento propio del navegador
+        irASeccion(h2 || "#inicio");
+      });
+    }
+    function seccionDeAviso(url) {
+      try { const u = new URL(url, location.href); return u.origin === location.origin ? (u.hash || "#inicio") : null; } catch (e) { return null; }
     }
     function initSplash() {
       if (!esApp() || document.documentElement.classList.contains("con-sobre") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -4466,9 +4510,15 @@
           try {
             await OneSignal.init({ appId: CONFIG.oneSignalAppId, safari_web_id: "web.onesignal.auto.2bc028a8-3e83-466a-979b-b4e85ca9934f",
               serviceWorkerPath: "OneSignalSDKWorker.js", serviceWorkerParam: { scope: "/" }, notifyButton: { enable: false }, autoResubscribe: true,
+              // Al tocar un aviso con la app abierta, usar esa misma ventana y llevarla a la sección del aviso
+              notificationClickHandlerMatch: "origin", notificationClickHandlerAction: "navigate",
               welcomeNotification: { disable: false, title: "Cami & Ricky", message: "¡Listo! 🤍 Te vamos a avisar cada novedad hasta el gran día.", url: "https://camiyricky.vercel.app" } });
             const cod = codigoInvitado(); if (cod) OneSignal.login(cod).catch(() => {});
             OneSignal.Notifications.addEventListener("permissionChange", pintarAvisos);
+            OneSignal.Notifications.addEventListener("click", ev => {
+              const h = seccionDeAviso((ev.result && ev.result.url) || (ev.notification && ev.notification.launchURL) || "");
+              if (h) setTimeout(() => irASeccion(h), 150);
+            });
             res(OneSignal);
           } catch (e) { res(null); }
         });
@@ -4548,6 +4598,7 @@
       const intentar = async () => {
         if (mostrado || $(".hoja") || document.documentElement.classList.contains("con-sobre") || document.documentElement.classList.contains("post-boda")) return;
         if (scrollY < innerHeight * 0.9) return;
+        if (window.seccionInicial) return;   // entró directo a una sección (por ejemplo, desde un aviso): no taparla con el cartel
         const instalada = esApp();
         if (!instalada && esMovil && LS.get("cyr-cartel-instalar", 0) < Date.now()) {
           mostrado = true; posponer("cyr-cartel-instalar", 3);
@@ -4883,7 +4934,8 @@
       ["Recordatorio", "¿Ya nos confirmaste? 👀", "Es un minuto y nos ayuda un montón 🤍", "#confirmar"]
     ];
     const DESTINOS_AVISO = [["", "Inicio"], ["#ubicacion", "Ubicación"], ["#confirmar", "Confirmar"], ["#regalos", "Regalos"], ["#cronograma", "Cronograma"],
-      ["#mesas", "Mesas"], ["#musica", "Música"], ["#preboda", "Preboda"], ["#fotos", "Fotos"], ["#trivia", "Trivia"], ["#firmas", "Libro de firmas"]];
+      ["#mesas", "Mesas"], ["#musica", "Música"], ["#preboda", "Preboda"], ["#fotos", "Fotos"], ["#trivia", "Trivia"], ["#firmas", "Libro de firmas"],
+      ["#preguntas", "Preguntas frecuentes"], ["#consultas", "Consultas"]];
     function abrirPanel() {
       abrirHoja("hoja-panel", "Panel de novios", "Solo para Cami y Ricky", `<div id="panel-cuerpo"></div>`);
       const clave = LS.get("cyr-panel-clave", "");
@@ -5512,6 +5564,7 @@
       initSobre();
       initSplash();
       initPasarHoja();
+      initAbrirDesdeAviso();
       initCancion();
       initCamafeo();
       initCalendario();
